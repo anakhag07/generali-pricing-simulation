@@ -289,3 +289,46 @@ Their checksum/relocation index is
 `scratch/retired_experiments/generali_residual_basis_trimmed_checkpoints_20261027.json`,
 with a copy in the result directory. All final fit, network and policy artifacts
 remain current, and the original untrimmed study and source worktree are intact.
+
+## Customer–action interaction comparison
+
+`scratch/generali_residual_wild_basis_interactions.json` is a band-only revision
+of this family. It uses the frozen spline acceptance plus XGBoost loss predictor,
+the same ten exclusions, original customer-disjoint 40/40/20 split, original
+1,999 paired full-length Rademacher draws (seed root 20261026), and delta 0.05
+coefficient ellipsoid. There is no new random process or policy optimization.
+The signed residual target remains observed profit minus frozen prediction.
+
+The bases are `[1,x,a,xa]` (24 columns), `[1,x,a,xa,a²]` (25), and
+`[1,x,a,xa,a²,a⁴]` (26). Here x contains all 11 saved GLM-whitened customer
+coordinates, and xa includes all 11 products. Representation-pool input
+normalization and beta-pool column scaling preserve these function spaces.
+The action powers are formed from raw a, not centered action. The new terms
+allow customer-dependent slopes; the quadratic/quartic coefficients remain
+shared. The exact formulas and derivatives are in MATH section 7.20.
+
+`fit_only: true` stops each task after fitting and calibration. `comparison_cache`
+and `comparison_mlp_fit` configure collection of the three specified interaction
+bases against the existing MLP, with checksums and row/split/multiplier equality
+checked before comparison. No MLP evaluation or training is needed: its mean
+and three norm curves are copied from the saved CSVs, and the frozen prediction
+is reused at the identical coordinates. Exact polynomial evaluation produces
+the new curves on those grids; display grids never select optima. Transfer
+precedes averaging over all 715,013 retained contexts. Cached batch evaluation
+is checked against direct feature evaluation. Holdout residual RMSE is replayed.
+
+```bash
+conda activate simulation_env
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 python scratch/plot_generali_profit_residuals.py \
+  --fit-wild-bases scratch/generali_residual_wild_basis_interactions.json \
+  --replay /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/residuals-20261026 \
+  --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-interaction-basis-study \
+  --launch local
+```
+
+Use the same command with `--collect` for figure replay (no fitting). The three
+PDFs show mean lower bands and their components, overlaid customer lower bands
+and components, and full customer profit bands. CSV coordinates and
+`comparison_provenance.json` make the MLP reuse and source inputs traceable.
+The band is conditional on each feature representation and does not include
+approximation bias; a wider band is not evidence of better true coverage.

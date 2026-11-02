@@ -35,6 +35,7 @@ from scratch.generali_wild_policy import _Responses, _AcceptanceBandObjective, _
 
 ROOT = Path(__file__).resolve().parents[1]
 DEGREES = {"affine": 1, "quadratic": 2, "cubic": 3}
+INTERACTION_POWERS = {"interaction": (), "interaction_a2": (2,), "interaction_a2_a4": (2, 4)}
 
 
 def _load(path):
@@ -71,11 +72,25 @@ class _Basis:
         self.kind, self.input_mean, self.input_scale = kind, input_mean, input_scale
         self.hidden, self.weights = hidden, weights
         self.feature_mean, self.feature_scale = feature_mean, feature_scale
+        self.interaction_powers = INTERACTION_POWERS.get(kind)
+        if kind not in DEGREES and kind not in INTERACTION_POWERS and kind != "mlp":
+            raise ValueError(f"Unknown residual basis: {kind}")
         self.poly = PolynomialFeatures(DEGREES[kind], include_bias=True).fit(
             np.zeros((1, len(input_mean)))) if kind in DEGREES else None
 
     def raw(self, inputs, derivative=False):
         z = (inputs-self.input_mean)/self.input_scale
+        if self.interaction_powers is not None:
+            # Raw action powers preserve the requested span without a cubic term.
+            a, x = np.asarray(inputs)[:, -1], z[:, :-1]
+            out = np.column_stack((np.ones(len(a)), x, a, x*a[:, None],
+                                   *[a**k for k in self.interaction_powers]))
+            if not derivative:
+                return out
+            d = np.column_stack((np.zeros((len(a), len(self.input_mean))),
+                                 np.ones(len(a)), x,
+                                 *[k*a**(k-1) for k in self.interaction_powers]))
+            return out, d
         if self.poly is not None:
             out = self.poly.transform(z)
             if not derivative:
@@ -309,17 +324,25 @@ class _FeatureFibers:
                 "upper_adjustment_derivative": (upper > 0)*(dg+dw)}
 
     def prepare(self, positions):
-        if self.basis.poly is None:
+        if self.basis.interaction_powers is not None:
+            x = self.inputs[positions].copy()
+            x[:, -1] = 1.
+            base = self.basis.raw(x)/self.basis.feature_scale
+            d = len(self.basis.input_mean)
+            action_powers = np.r_[np.zeros(d), np.ones(d), self.basis.interaction_powers]
+            degree = int(action_powers.max())
+        elif self.basis.poly is None:
             return
-        # Exact coefficients in standardized action t; no sampled interpolation.
-        powers = self.basis.poly.powers_
-        degree = DEGREES[self.basis.kind]
-        z = (self.inputs[positions]-self.basis.input_mean)/self.basis.input_scale
-        z[:, -1] = 1.
-        base = self.basis.poly.transform(z)/self.basis.feature_scale
+        else:
+            # Exact coefficients in standardized action t; no interpolation.
+            action_powers = self.basis.poly.powers_[:, -1]
+            degree = DEGREES[self.basis.kind]
+            z = (self.inputs[positions]-self.basis.input_mean)/self.basis.input_scale
+            z[:, -1] = 1.
+            base = self.basis.poly.transform(z)/self.basis.feature_scale
         vectors, g = [], []
         for k in range(degree+1):
-            phi = base*(powers[:, -1] == k)
+            phi = base*(action_powers == k)
             if k == 0:
                 phi -= self.basis.feature_mean/self.basis.feature_scale
             g.append(phi@self.beta)
@@ -338,15 +361,17 @@ class _FeatureFibers:
         if self.prepared is None or not np.array_equal(positions, self.prepared[0]):
             return self.direct(positions, actions)
         _, g, q = self.prepared
-        t = (np.asarray(actions)-self.basis.input_mean[-1])/self.basis.input_scale[-1]
+        scale = 1. if self.basis.interaction_powers is not None else self.basis.input_scale[-1]
+        center = 0. if self.basis.interaction_powers is not None else self.basis.input_mean[-1]
+        t = (np.asarray(actions)-center)/scale
         def evaluate(c):
             return np.polynomial.polynomial.polyval(t, c.T, tensor=False)
         qvalue = evaluate(q)
         if np.any(qvalue <= 0):
             raise ValueError("Nonpositive cached polynomial norm.")
         root = np.sqrt(qvalue)
-        dg = evaluate(g[:, 1:]*np.arange(1, g.shape[1]))/self.basis.input_scale[-1]
-        dq = evaluate(q[:, 1:]*np.arange(1, q.shape[1]))/self.basis.input_scale[-1]
+        dg = evaluate(g[:, 1:]*np.arange(1, g.shape[1]))/scale
+        dq = evaluate(q[:, 1:]*np.arange(1, q.shape[1]))/scale
         return self._parts(evaluate(g), self.critical*root, dg, self.critical*dq/(2*root))
 
 
@@ -609,14 +634,19 @@ def _run_task(config, source, config_path, output, index):
     write_json_atomic(contract_path, contract)
     if (folder/"summary.json").exists():
         saved = json.loads((folder/"summary.json").read_text())
-        _verify(saved["policy"])
+        if not config.get("fit_only", False):
+            _verify(saved["policy"])
         _verify(saved["fit"]["artifact"])
         return {"status": "replayed_completed_task", "summary": file_record(folder/"summary.json")}
     started = time.monotonic()
     try:
         arrays, inputs, split, provenance, seeds = _inputs(config, source)
         basis, state, fit_info = _fit(config, kind, name, arrays, inputs, split, seeds, folder)
-        summary = _policies(config, kind, name, arrays, inputs, basis, state, fit_info, provenance, folder)
+        if config.get("fit_only", False):
+            summary = {"model": name, "basis": kind, "fit": fit_info, "fit_only": True,
+                       "metrics": [], "new_policy_optimization": False}
+        else:
+            summary = _policies(config, kind, name, arrays, inputs, basis, state, fit_info, provenance, folder)
         summary["total_seconds"] = time.monotonic()-started
         write_json_atomic(folder/"summary.json", summary)
         return {"status": "complete", "summary": file_record(folder/"summary.json")}
@@ -640,29 +670,40 @@ def _collect(config, output):
             outcomes.append({"basis": kind, "model": name, "beta_features": saved["fit"]["beta_features"],
                 "max_leverage": saved["fit"]["max_leverage"], "condition_number": saved["fit"]["condition_number"],
                 "critical": saved["fit"]["critical"], "total_seconds": saved["total_seconds"],
-                "optimizer_success": saved["optimizer"]["success"], "optimizer_message": saved["optimizer"]["message"]})
-    pd.DataFrame(metrics).to_csv(output/"policy_metrics.csv", index=False)
+                "optimizer_success": saved.get("optimizer", {}).get("success"),
+                "optimizer_message": saved.get("optimizer", {}).get("message", "No policy optimization requested")})
+    if not config.get("fit_only", False):
+        pd.DataFrame(metrics).to_csv(output/"policy_metrics.csv", index=False)
     pd.DataFrame(fits).to_csv(output/"residual_fit_metrics.csv", index=False)
     pd.DataFrame(outcomes).to_csv(output/"solver_and_geometry.csv", index=False)
     write_json_atomic(output/"summary.json", {"family": config["family"], "config": config,
         "completed": len(outcomes), "missing": missing, "outcomes": outcomes, "metrics": metrics,
-        "coverage": None, "evaluation": "equal-weight all-row scores at personalized actions",
+        "coverage": None, "evaluation": ("residual fitting and frozen-band curves" if config.get("fit_only", False)
+                                         else "equal-weight all-row scores at personalized actions"),
         "split": "40% representation / 40% beta and bootstrap / original 20% residual validation",
         "historical_baseline": config["baseline_policy"]})
     (output/"EXPERIMENT.md").write_text((ROOT/"docs/generali_residual_basis_study.md").read_text())
     if config.get("cohort_filter"):
         (output/"excluded_rows.json").write_text((ROOT/config["cohort_filter"]).read_text())
+    if config.get("comparison_cache") and not missing:
+        from scratch.generali_slide_report import run_interaction_comparison
+        run_interaction_comparison(config, output)
     print(f"Collected {len(outcomes)}/{len(config['bases'])*len(config['models'])} residual-basis tasks; missing={missing}", flush=True)
 
 
 def run_basis_study(args, argv):
     config_path = args.fit_wild_bases.resolve()
     config = json.loads(config_path.read_text())
+    if config.get("comparison_cache") and (not config.get("fit_only") or config["models"] != ["spline_xgb"]
+            or config["bases"] != list(INTERACTION_POWERS)):
+        raise ValueError("Cached MLP comparison requires the three spline/XGBoost interaction fits only.")
     if (config["family"] != "glm-spline-profit-dispersion"
             or config["representation_fraction_of_saved_train"] != .5
             or config["bootstrap"]["calibration"] != "coefficient_ellipsoid"):
         raise ValueError("Use the approved family, 40/40/20 split and common calibration.")
     output, source = args.output_dir.resolve(), args.replay.resolve()
+    if config.get("comparison_cache") and source != (results_root()/config["residuals"]).resolve():
+        raise ValueError("Fit and cached-curve comparison must use the same residual source.")
     output.mkdir(parents=True, exist_ok=True)
     plan = LaunchPlan(name="generali-residual-bases", task_count=len(config["bases"])*len(config["models"]),
         requires_jax=False, runs_root=str(output), default_array=True,

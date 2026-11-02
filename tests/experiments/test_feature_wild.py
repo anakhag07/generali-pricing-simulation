@@ -66,7 +66,7 @@ def test_coefficient_bootstrap_matches_independent_refits_and_bounds_new_queries
     np.testing.assert_allclose(design.leverage.sum(), matrix.shape[1], atol=1e-12)
 
 
-@pytest.mark.parametrize("kind", ["affine", "quadratic", "cubic", "mlp"])
+@pytest.mark.parametrize("kind", ["affine", "quadratic", "cubic", "mlp", *study.INTERACTION_POWERS])
 def test_basis_action_derivative_and_exact_polynomial_cache(kind):
     rng = np.random.default_rng(411)
     x = rng.normal(size=(240, 4))
@@ -102,6 +102,30 @@ def test_basis_action_derivative_and_exact_polynomial_cache(kind):
                                    rtol=2e-7, atol=2e-8)
     restored = _Basis.restore(basis.state())
     np.testing.assert_array_equal(restored.evaluate(x), basis.evaluate(x))
+
+
+def test_interaction_columns_use_raw_action_powers_and_all_context_interactions():
+    inputs = np.array([[2., -3., .2], [5., 1., -.1], [-2., 4., .08]])
+    mean, scale = np.array([1., 2., .07]), np.array([2., 3., .04])
+    x, a = (inputs[:, :-1]-mean[:-1])/scale[:-1], inputs[:, -1]
+    expected = np.column_stack((np.ones(3), x, a, x*a[:, None], a*a, a**4))
+    for kind, size in (("interaction", 6), ("interaction_a2", 7), ("interaction_a2_a4", 8)):
+        basis = _Basis(kind, mean, scale)
+        np.testing.assert_array_equal(basis.raw(inputs), expected[:, :size])
+
+
+def test_fit_only_task_never_calls_policy_optimizer(tmp_path, monkeypatch):
+    config = {"bases": ["interaction"], "models": ["spline_xgb"], "fit_only": True}
+    monkeypatch.setattr(study, "_contract", lambda *a: {})
+    monkeypatch.setattr(study, "_inputs", lambda *a: (None, None, None, None, None))
+    monkeypatch.setattr(study, "_fit", lambda *a: (None, None, {"artifact": {}}))
+    monkeypatch.setattr(study, "_policies", lambda *a: pytest.fail("Fit-only mode must not optimize"))
+    monkeypatch.setattr(study, "_verify", lambda *a: None)
+    result = study._run_task(config, tmp_path, tmp_path/"config.json", tmp_path, 0)
+    assert result["status"] == "complete"
+    saved = json.loads((tmp_path/"interaction/spline_xgb/summary.json").read_text())
+    assert saved["fit_only"] and not saved["new_policy_optimization"]
+    assert study._run_task(config, tmp_path, tmp_path/"config.json", tmp_path, 0)["status"] == "replayed_completed_task"
 
 
 def test_customer_split_preserves_holdout_and_repeated_id_groups():

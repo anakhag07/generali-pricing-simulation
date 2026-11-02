@@ -777,6 +777,172 @@ def run_lower_band_comparison(config_path, output, *, norm_slices=False):
         "outputs": [file_record(output/name) for name in outputs]})
 
 
+def run_interaction_comparison(config, output):
+    """Compare three new interaction bands with checksummed, cached MLP curves."""
+    from scratch.generali_residual_basis_study import _inputs
+    evidence = _Evidence()
+    cached = results_root()/config["comparison_cache"]
+    mlp_folder = results_root()/config["comparison_mlp_fit"]
+    mlp_fit = evidence.json(mlp_folder/"fit.json")
+    mlp_band = evidence.npz(mlp_folder/"band.npz", mlp_fit["artifact"])
+    cache_meta = evidence.json(cached/"mlp_mean_lower_band.json")
+    if cache_meta["contract"]["band"]["sha256"] != mlp_fit["artifact"]["sha256"]:
+        raise ValueError("Cached MLP mean belongs to another band.")
+    mean_columns = ["basis", "action", "mean_prediction", "mean_residual_fit", "mean_half_width",
+                    "mean_lower_penalty", "mean_lower"]
+    mean_old = pd.read_csv(evidence.reported(cached, "mean_lower_band_comparison.csv",
+                                            "lower_band_provenance.json"), float_precision="round_trip")
+    mean_mlp = mean_old.loc[mean_old.basis.eq("mlp"), mean_columns].copy()
+    cached_mean = pd.read_csv(evidence.read(cached/"mlp_mean_lower_band.csv", cache_meta["artifact"]),
+                              float_precision="round_trip")
+    for key in cached_mean:
+        np.testing.assert_array_equal(mean_mlp[key], cached_mean[key])
+    norm_old = pd.read_csv(evidence.reported(cached, "customer_norm_band_curves.csv",
+                                            "customer_norm_provenance.json"), float_precision="round_trip")
+    norm_mlp = norm_old[norm_old.basis.eq("mlp")].copy()
+    selection = pd.read_csv(evidence.reported(cached, "customer_norm_selection.csv",
+                                             "customer_norm_provenance.json"), float_precision="round_trip")
+    # The saved norm report must refer to this same frozen MLP band.
+    norm_provenance = evidence.json(cached/"customer_norm_provenance.json")
+    if not any(r["sha256"] == mlp_fit["artifact"]["sha256"] for r in norm_provenance["inputs"]):
+        raise ValueError("Customer curves do not reference the requested MLP band.")
+    arrays, inputs, split, _, seeds = _inputs(config, results_root()/config["residuals"])
+    rows = arrays["row_indices"]
+    np.testing.assert_array_equal(rows, mlp_band["row_indices"])
+    np.testing.assert_array_equal(seeds[:config["bootstrap"]["count"]], mlp_band["draw_seeds"])
+    np.testing.assert_array_equal(selection.retained_position, _slice_indices(inputs[:, :-1]))
+    np.testing.assert_array_equal(rows[selection.retained_position], selection.source_row)
+    if cache_meta["contract"]["n"] != len(rows):
+        raise ValueError("Cached population mean uses a different cohort.")
+    grid = mean_mlp.action.to_numpy()
+    np.testing.assert_array_equal(grid, cache_meta["contract"]["grid"])
+    labels = {"interaction": r"$1,x,a,xa$", "interaction_a2": r"$1,x,a,xa,a^2$",
+              "interaction_a2_a4": r"$1,x,a,xa,a^2,a^4$", "mlp": "MLP (cached)"}
+    means, norms, holdout, fits = [mean_mlp], [norm_mlp], [], {"mlp": mlp_fit}
+    for kind in config["bases"]:
+        folder = output/kind/MODEL
+        contract = evidence.json(folder/"contract.json")
+        for record in [contract["config_file"], contract["residuals"], contract["baseline_fit"], *contract["sources"]]:
+            evidence.read(record["path"], record)
+        fit = evidence.json(folder/"fit.json")
+        band = evidence.npz(folder/"band.npz", fit["artifact"])
+        fits[kind] = fit
+        for key in ("row_indices", "original_positions", "beta_row_indices", "draw_seeds",
+                    "representation_positions", "beta_positions", "holdout_positions"):
+            np.testing.assert_array_equal(band[key], mlp_band[key])
+        if fit["full_row_multiplier_sha256"] != mlp_fit["full_row_multiplier_sha256"]:
+            raise ValueError("Bootstrap draws are not paired with the cached MLP.")
+        fibers = _FeatureFibers(inputs, _Basis.restore(band), band["beta"], band["triangular"], band["critical"])
+        # Cache exact polynomial coefficients by context batch, then average
+        # transferred endpoints. Never select an action from this display grid.
+        def evaluate_mean():
+            totals = np.zeros((len(grid), 3))
+            for first in range(0, len(rows), config["evaluation_batch_size"]):
+                ids = np.arange(first, min(first+config["evaluation_batch_size"], len(rows)))
+                fibers.prepare(ids)
+                for j, action in enumerate(grid):
+                    values = fibers.evaluate(ids, np.full(len(ids), action))
+                    totals[j] += [values[k].sum() for k in ("residual_fit", "width", "radius_lower")]
+            data = pd.DataFrame(totals/len(rows), columns=["mean_residual_fit", "mean_half_width", "mean_lower_penalty"])
+            data["basis"], data["action"] = kind, grid
+            data["mean_prediction"] = mean_mlp.mean_prediction.to_numpy()
+            data["mean_lower"] = data.mean_prediction-data.mean_lower_penalty
+            return data[mean_columns]
+        means.append(_cached_csv(folder/"mean_curves.csv", {"band": fit["artifact"],
+            "grid": grid.tolist(), "n": len(rows), "frozen_mean": file_record(cached/"mean_lower_band_comparison.csv"),
+            "evaluator": file_record(ROOT/"scratch/generali_residual_basis_study.py")}, evaluate_mean))
+        data = norm_mlp.copy()
+        ids = np.searchsorted(rows, data.source_row.to_numpy())
+        values = fibers.values(ids, data.action.to_numpy())
+        data["basis"] = kind
+        data["residual_fit"], data["half_width"] = values["residual_fit"], values["width"]
+        data["geometry"] = values["width"]/float(band["critical"])
+        data["lower_penalty"] = values["radius_lower"]
+        data["lower"], data["upper"] = data.prediction-values["radius_lower"], data.prediction+values["radius_upper"]
+        norms.append(data)
+        ids = split["holdout"]
+        fitted = np.concatenate([fibers.values(batch, arrays["a"][batch])["residual_fit"]
+            for first in range(0, len(ids), config["evaluation_batch_size"])
+            for batch in [ids[first:first+config["evaluation_batch_size"]]]])
+        target, actions = arrays[f"{MODEL}_residual"][ids], arrays["a"][ids]
+        expected = next(m for m in fit["fit_metrics"] if m["stage"] == "holdout" and m["group"] == "All")
+        np.testing.assert_allclose(np.sqrt(np.mean((target-fitted)**2)), expected["fit_rmse"], rtol=1e-12)
+        edges = [-np.inf, 0., .05, .1, .15, .2, np.inf]
+        for low, high in zip(edges[:-1], edges[1:]):
+            mask = (actions >= low) & (actions < high)
+            holdout.append({"basis": kind, "action_low": low, "action_high": high, "n": int(mask.sum()),
+                "mean_observed_residual": float(target[mask].mean()), "mean_fitted_residual": float(fitted[mask].mean()),
+                "residual_rmse": float(np.sqrt(np.mean((target[mask]-fitted[mask])**2)))})
+        print(f"Interaction comparison: evaluated {kind} on {len(rows):,} contexts", flush=True)
+    means, norms = pd.concat(means, ignore_index=True), pd.concat(norms, ignore_index=True)
+    old_holdout = pd.read_csv(evidence.reported(cached, "holdout_residual_fit_by_action.csv",
+                                               "customer_norm_provenance.json"), float_precision="round_trip")
+    pd.concat([pd.DataFrame(holdout), old_holdout[old_holdout.basis.eq("mlp")]], ignore_index=True).to_csv(
+        output/"holdout_residual_fit_by_action.csv", index=False)
+    means.to_csv(output/"mean_lower_band_comparison.csv", index=False)
+    norms.to_csv(output/"customer_norm_band_curves.csv", index=False)
+    selection[["selection", "source_row", "retained_position", "feature_norm", "split"]].to_csv(
+        output/"customer_norm_selection.csv", index=False)
+    components = [("residual_fit", "Fitted residual, g"), ("half_width", "Half-width, w"),
+                  ("lower_penalty", "Lower penalty, max(w − g, 0)")]
+    with plt.rc_context(_STYLE):
+        fig, axes = plt.subplots(2, 2, figsize=(12, 8), constrained_layout=True)
+        for ax, (key, title) in zip(axes.flat, [("lower", "Mean lower profit band"), *components]):
+            for kind, label in labels.items():
+                data = means[means.basis.eq(kind)]
+                ax.plot(data.action, data[f"mean_{key}"], label=label)
+            if key == "lower":
+                ax.plot(mean_mlp.action, mean_mlp.mean_prediction, "--", color="C4", label="Frozen prediction")
+            ax.axvline(.1, color=".5", linestyle=":", linewidth=1)
+            ax.set(title=title, xlabel="Price change, a", ylabel="Mean profit units", xlim=(grid[0], grid[-1]))
+        fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncol=3)
+        _save(fig, output/"mean_lower_bands.pdf")
+        fig, axes = plt.subplots(4, 3, figsize=(15, 12), constrained_layout=True)
+        for j, row in enumerate(selection.itertuples()):
+            for i, (key, label) in enumerate([("lower", "Lower profit band"), *components]):
+                ax = axes[i, j]
+                for kind, basis_label in labels.items():
+                    data = norms[norms.basis.eq(kind) & norms.selection.eq(row.selection)]
+                    ax.plot(data.action, data[key], label=basis_label)
+                if key == "lower":
+                    ax.plot(data.action, data.prediction, "--", color="C4", label="Frozen prediction")
+                ax.axvline(.1, color=".5", linestyle=":", linewidth=1)
+                ax.set(title=f"{row.selection}: row {row.source_row}; norm={row.feature_norm:.3g}",
+                       xlabel="Price change, a", ylabel=label, xlim=(grid[0], grid[-1]))
+        fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncol=3)
+        _save(fig, output/"customer_norm_lower_bands_and_components.pdf")
+        fig, axes = plt.subplots(4, 3, figsize=(15, 12), sharey="col", constrained_layout=True)
+        for i, (kind, label) in enumerate(labels.items()):
+            for j, row in enumerate(selection.itertuples()):
+                data = norms[norms.basis.eq(kind) & norms.selection.eq(row.selection)]
+                ax = axes[i, j]
+                ax.fill_between(data.action, data.lower, data.upper, color=f"C{i}", alpha=.2, label="Transferred profit band")
+                ax.plot(data.action, data.prediction, color="C4", label="Frozen profit prediction")
+                ax.plot(data.action, data.prediction+data.residual_fit, "--", color=f"C{i}", label="Prediction + fitted residual")
+                ax.axvline(.1, color=".5", linestyle=":", linewidth=1)
+                ax.set(title=f"{label}: {row.selection.lower()}\nrow {row.source_row}; norm={row.feature_norm:.3g}",
+                       xlabel="Price change, a", ylabel="Profit", xlim=(grid[0], grid[-1]))
+        fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside lower center", ncol=3)
+        _save(fig, output/"customer_norm_profit_bands.pdf")
+    summary = {"model": MODEL, "n": len(rows), "new_fits": config["bases"], "mlp_retrained": False,
+        "policy_optimization": False, "new_randomness": False, "paired_original_bootstrap_draws": len(mlp_band["draw_seeds"]),
+        "features": {k: v["beta_features"] for k, v in fits.items()},
+        "critical": {k: v["critical"] for k, v in fits.items()},
+        "holdout_rmse": {k: next(m["fit_rmse"] for m in v["fit_metrics"] if m["stage"] == "holdout" and m["group"] == "All")
+                         for k, v in fits.items()},
+        "lower_at_point_two": means[means.action.eq(.2)].to_dict("records"),
+        "coverage": "Unknown; coefficient uncertainty conditional on each representation, excluding approximation bias",
+        "validation": "Identical split, rows and full-length bootstrap signs; exact cached MLP curves; direct/cache parity per batch; holdout RMSE replay"}
+    write_provenance(output/"comparison_summary.json", summary)
+    outputs = ["mean_lower_band_comparison.csv", "customer_norm_band_curves.csv", "customer_norm_selection.csv",
+               "holdout_residual_fit_by_action.csv", "mean_lower_bands.pdf", "customer_norm_profit_bands.pdf",
+               "customer_norm_lower_bands_and_components.pdf", "comparison_summary.json"]
+    write_provenance(output/"comparison_provenance.json", {"family": config["family"],
+        "inputs": list(evidence.records.values()), "sources": [file_record(Path(__file__)),
+            file_record(ROOT/"scratch/generali_residual_basis_study.py")],
+        "outputs": [file_record(output/name) for name in outputs]})
+
+
 def run_slide_report(config_path, output):
     """Generate PDF slide assets and Beamer text from verified saved experiments."""
     config = json.loads(config_path.read_text())

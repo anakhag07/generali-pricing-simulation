@@ -111,6 +111,21 @@ residual-basis source worktrees remain. The latter two contain uncommitted sourc
 required by immutable experiment contracts and must not be discarded merely
 because the corresponding PRs merged. No experiment artifacts were relocated.
 
+After PRs #193 and #194 merged on 2026-11-02, the two integration worktrees and
+eight merged/superseded local branch names were removed. The remote PR branches
+had already been deleted. Five source checkouts remain detached at their exact
+original paths: both residual-basis studies, the action-power source and report
+replay, and the slideshow source. Their source bytes, data links, and saved
+contracts remain unchanged. Design-Bench and the unmerged interaction-bands
+branch are retained.
+
+[worktrees_20261102.json](worktrees_20261102.json) records branch tips, source
+snapshots, original paths, data symlinks, hashes, and process/job checks. Local
+refs under `refs/archive/worktree-cleanup-20261102/` retain all retired branch
+tips and exact dirty-source snapshots without creating active feature branches.
+No experiment outputs were moved or deleted. The canonical checkout's
+`chore/cleanup-merged-worktrees-20261102` branch records this cleanup.
+
 The synthetic cleanup started on 2026-11-15 and completed on 2026-11-18 is recorded
 in [worktrees_20261115.json](worktrees_20261115.json). It removed eight merged
 synthetic/review worktrees and eight local branches. The index records removal

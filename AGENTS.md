@@ -236,8 +236,10 @@ the inherited-source index in the pinned original worktree's
 See MATH section 7.21 for action powers and section 7.20 for the underlying
 frozen-feature ellipsoid, plus the existing study documentation.
 All six tasks completed and converged. Preserve the original source worktree
-`feature-generali-action-powers` pinned at df19ad5; active code continues in
-`feature-generali-action-powers-replay`. Report replay must read width CSVs with
+`feature-generali-action-powers` pinned at df19ad5 and the report-source checkout
+`feature-generali-action-powers-replay` detached at 56b40f4. Both remain at their
+original paths after PR #194 merged; current development uses the canonical
+checkout. Report replay must read width CSVs with
 round-trip floating precision, since merged action grids contain distinct nearby
 coordinates. Numerical cache provenance stays attached to the original verified
 query source; the active rendering source is recorded separately. The first
@@ -449,6 +451,14 @@ git worktree add ../worktrees/feature-policy-grid -b feature/policy-grid
   pre-rebase histories under local `refs/archive/worktree-cleanup-20261028/`.
   The two dirty residual-basis source worktrees remain required by saved
   contracts even though their implementation PRs have merged.
+  The 2026-11-02 cleanup is indexed in
+  `scratch/retired_experiments/worktrees_20261102.json`: the two PR #193/#194
+  integration worktrees and eight merged/superseded branch names were removed.
+  Five exact-source checkouts remain detached at their original paths: both
+  residual-basis sources, the action-power source and reporter, and the slide
+  source. Local `refs/archive/worktree-cleanup-20261102/` preserve branch tips
+  and exact snapshots of dirty source files. Keep Design-Bench and the unmerged
+  interaction-bands branch. No experiment outputs or source contracts changed.
 - Gitignored data artifacts (`src/data/dataset.csv` and `src/data/models/`)
   exist only in the canonical checkout, so real-data tests fail in a fresh
   worktree until they are symlinked in:
@@ -553,11 +563,10 @@ When modifying or adding code that implements a mathematical formula:
 ## Source of Truth
 
 The 2026-11-02 branch audit and suggested integration sequence are in
-`docs/branch_merge_20261102.md`. The current order is PR #193 (reporting), then
-PR #194 (action powers); Design-Bench remains deferred. Preserve the dirty source
-worktrees. Action-power integration applies only `df19ad5` and `56b40f4` onto
-current main, retaining the newer interrupted-solver behavior and excluding
-duplicated history.
+`docs/branch_merge_20261102.md`. PR #193 (reporting) and PR #194 (action powers)
+merged in that order; Design-Bench remains deferred. Preserve the detached source
+worktrees listed in the cleanup index above. Action-power integration retained
+the newer interrupted-solver behavior and excluded duplicated history.
 The residual driver's `--slide-report ... --mlp-heldout-residuals` view replays
 the latest trimmed spline/XGBoost MLP into one test-residual scatter at shared
 `glm-spline-profit-dispersion/mlp-heldout-residuals/`. Its x-axis is saved

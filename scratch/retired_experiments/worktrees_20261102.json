@@ -1,0 +1,459 @@
+{
+  "date": "2026-11-02",
+  "started_at_utc": "2026-11-02T20:42:03.174189+00:00",
+  "canonical_repository": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation",
+  "retained_main_commit": "6ac47599ccdc31a5227a5c58afa381b68733fc30",
+  "merged_prs": [
+    {
+      "number": 193,
+      "merge_commit": "91149f8abfe8e5d8f6d8f68ed068757c2eda2f38"
+    },
+    {
+      "number": 194,
+      "merge_commit": "6ac47599ccdc31a5227a5c58afa381b68733fc30"
+    }
+  ],
+  "archive_refs": {
+    "refs/archive/worktree-cleanup-20261102/feature-generali-action-powers": "56b40f4f09fbbbaf048ad1609b562ae23d6a38e8",
+    "refs/archive/worktree-cleanup-20261102/feature-generali-mlp-action-diagnostics": "c6ed3f807e7f0420de60a779eaf649ddfb0eb5af",
+    "refs/archive/worktree-cleanup-20261102/feature-generali-residual-bases": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+    "refs/archive/worktree-cleanup-20261102/feature-generali-residual-bases-trimmed": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+    "refs/archive/worktree-cleanup-20261102/feature-generali-slide-figures": "ac635a957dc60b46ad3553cae7fe1dd38c633638",
+    "refs/archive/worktree-cleanup-20261102/feature-generali-wild-elasticity-slices": "acc49ab9a9b42e177e0dd07e1ce29aac33994526",
+    "refs/archive/worktree-cleanup-20261102/pr-generali-action-powers": "65b0696945098c50ba6a9726110259496d4fc3f8",
+    "refs/archive/worktree-cleanup-20261102/pr-generali-reporting-stack": "6348486086bf2780548dcd11307472f806c0dcd8",
+    "refs/archive/worktree-cleanup-20261102/source-feature-generali-action-powers": "df19ad54751ede3f7f3c7a74a2a45ddb188be9a8",
+    "refs/archive/worktree-cleanup-20261102/source-feature-generali-action-powers-replay": "56b40f4f09fbbbaf048ad1609b562ae23d6a38e8",
+    "refs/archive/worktree-cleanup-20261102/source-feature-generali-residual-bases": "6c310473999af4e08314d02fac6d77cee4fbbb45",
+    "refs/archive/worktree-cleanup-20261102/source-feature-generali-residual-bases-trimmed": "e337f5eea77a316459caee6f527e3c59b747e02b",
+    "refs/archive/worktree-cleanup-20261102/source-feature-generali-slide-figures": "24e809e5895448e8da753717f3a9d5ff0f1c65b1"
+  },
+  "checks": {
+    "local_processes": {
+      "matches": [],
+      "inaccessible_owned_processes": [
+        "3536155"
+      ],
+      "audit_queries": []
+    },
+    "slurm": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "retained_symlinks_into_removed_worktrees": [],
+    "simulation_env_editable_references_into_removed_worktrees": [],
+    "unique_ignored_artifacts_in_removed_worktrees": "none; only caches and data symlinks",
+    "remote_branches": "Merged PR branches already deleted on GitHub; git fetch --prune removed stale local tracking refs",
+    "post_cleanup_reachability_and_registration": "verified",
+    "preserved_dirty_source_and_snapshot_hashes": "all unchanged and matching",
+    "preserved_data_symlinks": "all original targets unchanged and resolving",
+    "active_report_source_hashes": [
+      {
+        "provenance": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/slideshow-spline-xgboost/policy_shading_replay.json",
+        "field": "source",
+        "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-slide-figures/scratch/generali_slide_report.py",
+        "sha256": "6819166dffadcd2e09dd9c3f428559343ac195d012a7e946880099e761b15912"
+      },
+      {
+        "provenance": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/slideshow-spline-xgboost/policy_shading_replay.json",
+        "field": "recipe",
+        "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-slide-figures/scratch/generali_slideshow.json",
+        "sha256": "210419f595fb53147ffb3c69b5ce6cb14e518e38f45dd45a24eb7788864cdacf"
+      },
+      {
+        "provenance": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/slideshow-spline-xgboost/policy_shading_replay.json",
+        "field": "archive_index",
+        "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-slide-figures/scratch/retired_experiments/generali_slideshow_policy_shading_20261030.json",
+        "sha256": "69105b458ae00b0d5a15d5977c01bc9da7ad2d3041bcb8d83c8d3e4e4819b936"
+      },
+      {
+        "provenance": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-power-basis-study/report_provenance.json",
+        "field": "report_source",
+        "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-action-powers-replay/scratch/generali_action_power_reporting.py",
+        "sha256": "b80fc9e8a3a4a377d2e0a48a532efcd6146eded28e8c6d3f5fa886295637b070"
+      }
+    ],
+    "design_bench_and_interaction_branches": "unchanged",
+    "documentation_recovery_links": "resolve",
+    "application_tests": "not run; only Git metadata and cleanup documentation changed",
+    "inaccessible_process_followup": "previously inaccessible process 3536155 exited before cleanup"
+  },
+  "worktrees": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/pr-generali-action-powers",
+      "branch": "refs/heads/pr/generali-action-powers",
+      "commit": "65b0696945098c50ba6a9726110259496d4fc3f8",
+      "tree": "5ae83d8274546294079af4a9a60e46e156bfcab8",
+      "status": [],
+      "modified_and_untracked_sha256": {},
+      "data_links": [
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        },
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        }
+      ],
+      "discardable_cache_files": 98,
+      "other_ignored": [],
+      "removed": true,
+      "retained_ref": "refs/heads/main",
+      "removed_at_utc": "2026-11-02T20:42:48.950432+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/pr-generali-reporting-stack",
+      "branch": "refs/heads/pr/generali-reporting-stack",
+      "commit": "6348486086bf2780548dcd11307472f806c0dcd8",
+      "tree": "15e35224f0cf262fd3da4eec756eac37c83a8868",
+      "status": [],
+      "modified_and_untracked_sha256": {},
+      "data_links": [
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        },
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        }
+      ],
+      "discardable_cache_files": 98,
+      "other_ignored": [],
+      "removed": true,
+      "retained_ref": "refs/heads/main",
+      "removed_at_utc": "2026-11-02T20:42:49.504607+00:00"
+    }
+  ],
+  "branches": [
+    {
+      "name": "feature/generali-action-powers",
+      "commit": "56b40f4f09fbbbaf048ad1609b562ae23d6a38e8",
+      "merged_into_main": false,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/feature-generali-action-powers",
+      "removed": true,
+      "integration_evidence": "Extension/replay integrated in PR #194; report module and config match main; main retains newer solver interruption handling",
+      "removed_at_utc": "2026-11-02T20:42:49.574444+00:00"
+    },
+    {
+      "name": "feature/generali-mlp-action-diagnostics",
+      "commit": "c6ed3f807e7f0420de60a779eaf649ddfb0eb5af",
+      "merged_into_main": true,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/feature-generali-mlp-action-diagnostics",
+      "removed": true,
+      "integration_evidence": "Commit reachable from merged main",
+      "removed_at_utc": "2026-11-02T20:42:49.652540+00:00"
+    },
+    {
+      "name": "feature/generali-residual-bases",
+      "commit": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+      "merged_into_main": false,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/feature-generali-residual-bases",
+      "removed": true,
+      "integration_evidence": "Residual-basis patches already merged in PRs #188/#189/#191; dirty source preserved",
+      "removed_at_utc": "2026-11-02T20:42:49.716302+00:00"
+    },
+    {
+      "name": "feature/generali-residual-bases-trimmed",
+      "commit": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+      "merged_into_main": false,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/feature-generali-residual-bases-trimmed",
+      "removed": true,
+      "integration_evidence": "Residual-basis patches already merged in PRs #188/#189/#191; dirty source preserved",
+      "removed_at_utc": "2026-11-02T20:42:49.776908+00:00"
+    },
+    {
+      "name": "feature/generali-slide-figures",
+      "commit": "ac635a957dc60b46ad3553cae7fe1dd38c633638",
+      "merged_into_main": true,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/feature-generali-slide-figures",
+      "removed": true,
+      "integration_evidence": "Commit reachable from merged main",
+      "removed_at_utc": "2026-11-02T20:42:49.847975+00:00"
+    },
+    {
+      "name": "feature/generali-wild-elasticity-slices",
+      "commit": "acc49ab9a9b42e177e0dd07e1ce29aac33994526",
+      "merged_into_main": true,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/feature-generali-wild-elasticity-slices",
+      "removed": true,
+      "integration_evidence": "Commit reachable from merged main",
+      "removed_at_utc": "2026-11-02T20:42:49.915445+00:00"
+    },
+    {
+      "name": "pr/generali-action-powers",
+      "commit": "65b0696945098c50ba6a9726110259496d4fc3f8",
+      "merged_into_main": true,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/pr-generali-action-powers",
+      "removed": true,
+      "integration_evidence": "Commit reachable from merged main",
+      "removed_at_utc": "2026-11-02T20:42:49.980009+00:00"
+    },
+    {
+      "name": "pr/generali-reporting-stack",
+      "commit": "6348486086bf2780548dcd11307472f806c0dcd8",
+      "merged_into_main": true,
+      "retained_ref": "refs/archive/worktree-cleanup-20261102/pr-generali-reporting-stack",
+      "removed": true,
+      "integration_evidence": "Commit reachable from merged main",
+      "removed_at_utc": "2026-11-02T20:42:50.044039+00:00"
+    }
+  ],
+  "preserved_source_worktrees": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-action-powers",
+      "branch": null,
+      "commit": "df19ad54751ede3f7f3c7a74a2a45ddb188be9a8",
+      "tree": "957e37bf8e9c91678859e35c009c3030dc5bf233",
+      "status": [],
+      "modified_and_untracked_sha256": {},
+      "data_links": [
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        },
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        }
+      ],
+      "discardable_cache_files": 105,
+      "other_ignored": [],
+      "detached": true,
+      "reason": "Exact source path/content retained for saved experiment/report provenance",
+      "snapshot_ref": "refs/archive/worktree-cleanup-20261102/source-feature-generali-action-powers",
+      "snapshot_commit": "df19ad54751ede3f7f3c7a74a2a45ddb188be9a8",
+      "snapshot_tree": "957e37bf8e9c91678859e35c009c3030dc5bf233",
+      "detached_at_utc": "2026-11-02T20:42:47.549397+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-action-powers-replay",
+      "branch": "refs/heads/feature/generali-action-powers",
+      "commit": "56b40f4f09fbbbaf048ad1609b562ae23d6a38e8",
+      "tree": "04a069fc82f42ea08367eabb4673b864b4500e63",
+      "status": [],
+      "modified_and_untracked_sha256": {},
+      "data_links": [
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        },
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        }
+      ],
+      "discardable_cache_files": 97,
+      "other_ignored": [],
+      "detached": true,
+      "reason": "Exact source path/content retained for saved experiment/report provenance",
+      "snapshot_ref": "refs/archive/worktree-cleanup-20261102/source-feature-generali-action-powers-replay",
+      "snapshot_commit": "56b40f4f09fbbbaf048ad1609b562ae23d6a38e8",
+      "snapshot_tree": "04a069fc82f42ea08367eabb4673b864b4500e63",
+      "detached_at_utc": "2026-11-02T20:42:47.773993+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-residual-bases",
+      "branch": "refs/heads/feature/generali-residual-bases",
+      "commit": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+      "tree": "a1901fe4bc9db0ee73cb50cf8ae4167eb53c1765",
+      "status": [
+        " M AGENTS.md",
+        " M README.md",
+        " M docs/data/dataset_metadata.html",
+        " M docs/experiment_workflow.md",
+        " M docs/experiments/configs/band_policy.html",
+        " M docs/experiments/configs/real_data_factory.html",
+        " M docs/experiments/envelopes.html",
+        " M docs/index.html",
+        " M docs/search.js",
+        " M scratch/plot_generali_profit_residuals.py",
+        " M src/experiments/envelopes/__init__.py",
+        "?? docs/experiments/envelopes/feature_wild.html",
+        "?? docs/generali_residual_basis_study.md",
+        "?? scratch/generali_residual_basis_study.py",
+        "?? scratch/generali_residual_wild_basis_study.json",
+        "?? scratch/retired_experiments/generali_residual_basis_checkpoints_20261027.json",
+        "?? src/experiments/envelopes/feature_wild.py",
+        "?? tests/experiments/test_feature_wild.py"
+      ],
+      "modified_and_untracked_sha256": {
+        "AGENTS.md": "a1567f5cd193bb983019eb3a2bd2c231bad01f826656d9957793dcafbfeddb9c",
+        "README.md": "0a781b36175460df1d1ef54333c69fa1a14f6eda8fde2f0cc41566e6cd368c75",
+        "docs/data/dataset_metadata.html": "22f5e5025525907784247e56a6dbfafeb3d844d9a5d273267146bf76896aab3e",
+        "docs/experiment_workflow.md": "f0b143e47dbee7678db84c032e18031eecf73f96ec8abc71c741a3d1ba9d177e",
+        "docs/experiments/configs/band_policy.html": "95219b1da64e4e27da62d79cafa6f96c03dfb33d3e26df1fd3280f1fbe3b7c1c",
+        "docs/experiments/configs/real_data_factory.html": "8c07e449311cad3a57ac45fb089b77b9f5379d0d085630e46e6b4064569e854e",
+        "docs/experiments/envelopes.html": "9f2d60b2b23799249f4aff44f9905a523ebe5bc950bdf2d15b2963a7a1da9b85",
+        "docs/index.html": "978d20d8cedb3607d5ed501261953e26e800baaf87614f66e6593b2d5cc037f6",
+        "docs/search.js": "76f03303730fc8a3351ade6cb6564621a3823b4b6c3d54cbc9ba640bb4ca348d",
+        "scratch/plot_generali_profit_residuals.py": "c50dd175d2f70c94da0c897ccb78957def59edae39a2293203d1fef9defa8306",
+        "src/experiments/envelopes/__init__.py": "ef1efe619012765b6ee578d2e538c5fbf8f38bacc1804f103f2281df0ecf2bf7",
+        "docs/experiments/envelopes/feature_wild.html": "d11af0de00b20baef3d574a0ba07013bf859e52e12f56c67bc3d3e9c65b8d0af",
+        "docs/generali_residual_basis_study.md": "5532fd3c209dd48d037ec585b1da2c5f6a3e2676542c1f0180f79a52fa0f6612",
+        "scratch/generali_residual_basis_study.py": "bd73ade9a5d00bb0023ddce05ed5b2cdbaac9e13e6173c51eac00ff88572a098",
+        "scratch/generali_residual_wild_basis_study.json": "5a817927a96ecab0d240e4390694354941d2267f01251c6da5f49a7365c5cd29",
+        "scratch/retired_experiments/generali_residual_basis_checkpoints_20261027.json": "a60e2d4e9f498b9cd922c0dc0937c5b7bd149b5aec8b4393736290f760d0c64f",
+        "src/experiments/envelopes/feature_wild.py": "b9ddbc3c0a5e041d7570c1bde05caeba3e582866d5768e11462ccb8804eb8048",
+        "tests/experiments/test_feature_wild.py": "95e550476b65ab37b09ff6849168e7fd2f5e4b11d8e1c69aaeb1772a28c47507"
+      },
+      "data_links": [
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        },
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        }
+      ],
+      "discardable_cache_files": 112,
+      "other_ignored": [],
+      "detached": true,
+      "reason": "Exact source path/content retained for saved experiment/report provenance",
+      "snapshot_ref": "refs/archive/worktree-cleanup-20261102/source-feature-generali-residual-bases",
+      "snapshot_commit": "6c310473999af4e08314d02fac6d77cee4fbbb45",
+      "snapshot_tree": "f6295037e6866cdb76fea33e6b14a22204f10588",
+      "detached_at_utc": "2026-11-02T20:42:47.985879+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-residual-bases-trimmed",
+      "branch": "refs/heads/feature/generali-residual-bases-trimmed",
+      "commit": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+      "tree": "a1901fe4bc9db0ee73cb50cf8ae4167eb53c1765",
+      "status": [
+        " M AGENTS.md",
+        " M README.md",
+        " M docs/data/dataset_metadata.html",
+        " M docs/experiment_workflow.md",
+        " M docs/experiments/configs/band_policy.html",
+        " M docs/experiments/configs/real_data_factory.html",
+        " M docs/experiments/envelopes.html",
+        " M docs/index.html",
+        " M docs/search.js",
+        " M scratch/plot_generali_profit_residuals.py",
+        " M src/experiments/envelopes/__init__.py",
+        "?? docs/experiments/envelopes/feature_wild.html",
+        "?? docs/generali_residual_basis_study.md",
+        "?? scratch/generali_residual_basis_flagged_rows.json",
+        "?? scratch/generali_residual_basis_study.py",
+        "?? scratch/generali_residual_wild_basis_study.json",
+        "?? scratch/generali_residual_wild_basis_study_trimmed.json",
+        "?? scratch/retired_experiments/generali_residual_basis_checkpoints_20261027.json",
+        "?? scratch/retired_experiments/generali_residual_basis_trimmed_checkpoints_20261027.json",
+        "?? src/experiments/envelopes/feature_wild.py",
+        "?? tests/experiments/test_feature_wild.py"
+      ],
+      "modified_and_untracked_sha256": {
+        "AGENTS.md": "315fd878574edb609720958391e819e4ef9d1afc5d9fade68260b9059b724631",
+        "README.md": "e2cbbcee668980e5fcab80419f4fb36278649042c052442cceb1451dbc38a960",
+        "docs/data/dataset_metadata.html": "22f5e5025525907784247e56a6dbfafeb3d844d9a5d273267146bf76896aab3e",
+        "docs/experiment_workflow.md": "d5648a7af1b14f85e008e5b7e4a36f0c882b395b37ef19b66cee832922f976fc",
+        "docs/experiments/configs/band_policy.html": "95219b1da64e4e27da62d79cafa6f96c03dfb33d3e26df1fd3280f1fbe3b7c1c",
+        "docs/experiments/configs/real_data_factory.html": "8c07e449311cad3a57ac45fb089b77b9f5379d0d085630e46e6b4064569e854e",
+        "docs/experiments/envelopes.html": "9f2d60b2b23799249f4aff44f9905a523ebe5bc950bdf2d15b2963a7a1da9b85",
+        "docs/index.html": "978d20d8cedb3607d5ed501261953e26e800baaf87614f66e6593b2d5cc037f6",
+        "docs/search.js": "76f03303730fc8a3351ade6cb6564621a3823b4b6c3d54cbc9ba640bb4ca348d",
+        "scratch/plot_generali_profit_residuals.py": "c50dd175d2f70c94da0c897ccb78957def59edae39a2293203d1fef9defa8306",
+        "src/experiments/envelopes/__init__.py": "ef1efe619012765b6ee578d2e538c5fbf8f38bacc1804f103f2281df0ecf2bf7",
+        "docs/experiments/envelopes/feature_wild.html": "d11af0de00b20baef3d574a0ba07013bf859e52e12f56c67bc3d3e9c65b8d0af",
+        "docs/generali_residual_basis_study.md": "75a8116e746db1c0d809f2f8d63fe1814060a3083879d8ec08aca0b3e4559e35",
+        "scratch/generali_residual_basis_flagged_rows.json": "ad363b77de9c484e475df231d14548c040d50b00c8367b2c73bab1d4d9e76e8b",
+        "scratch/generali_residual_basis_study.py": "d81d1742730a344229ca9ac652d868af7bb1efe2a6f016c6f494b773603719d7",
+        "scratch/generali_residual_wild_basis_study.json": "5a817927a96ecab0d240e4390694354941d2267f01251c6da5f49a7365c5cd29",
+        "scratch/generali_residual_wild_basis_study_trimmed.json": "f1880d38a29be67bb0e1724d116cb29ed70a8c08f7cbeccfd0f68c9d59e28d4b",
+        "scratch/retired_experiments/generali_residual_basis_checkpoints_20261027.json": "a60e2d4e9f498b9cd922c0dc0937c5b7bd149b5aec8b4393736290f760d0c64f",
+        "scratch/retired_experiments/generali_residual_basis_trimmed_checkpoints_20261027.json": "676381a2e92b127dbe61bb93861adebd6b41c72ac7743df00d984f309a8e6d36",
+        "src/experiments/envelopes/feature_wild.py": "b9ddbc3c0a5e041d7570c1bde05caeba3e582866d5768e11462ccb8804eb8048",
+        "tests/experiments/test_feature_wild.py": "9de3d9b7504a74cb22d9bac3b8c2d05f1bb33f1d7ce2c2a1fc294e20518d62aa"
+      },
+      "data_links": [
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        },
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        }
+      ],
+      "discardable_cache_files": 103,
+      "other_ignored": [],
+      "detached": true,
+      "reason": "Exact source path/content retained for saved experiment/report provenance",
+      "snapshot_ref": "refs/archive/worktree-cleanup-20261102/source-feature-generali-residual-bases-trimmed",
+      "snapshot_commit": "e337f5eea77a316459caee6f527e3c59b747e02b",
+      "snapshot_tree": "f70a0b648030e0145d13426e0f06b47397163f0b",
+      "detached_at_utc": "2026-11-02T20:42:48.198394+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-slide-figures",
+      "branch": "refs/heads/feature/generali-slide-figures",
+      "commit": "ac635a957dc60b46ad3553cae7fe1dd38c633638",
+      "tree": "9b30b38dbd2f34dc94de8519dfc34174d4923bc9",
+      "status": [
+        " M AGENTS.md",
+        " M MATH.md",
+        " M README.md",
+        " M docs/experiment_workflow.md",
+        " M scratch/generali_slide_report.py",
+        " M scratch/generali_slideshow.json",
+        "?? scratch/retired_experiments/generali_slideshow_layout_20261030.json",
+        "?? scratch/retired_experiments/generali_slideshow_policy_shading_20261030.json"
+      ],
+      "modified_and_untracked_sha256": {
+        "AGENTS.md": "137d499cdff4a6a06ab6d4ca43d0cfb5cba54fbe2c720d391728249ce6208980",
+        "MATH.md": "d612e08d4f6c69508fe0033ab28bac98908ebd5d15697cc99d346dcbdbbe565a",
+        "README.md": "14be39df3a8e601e0c2b31cdbe6a014b2316e5204582c26d65ebc78c4d8d1aff",
+        "docs/experiment_workflow.md": "22721aebfb6f8e6bbabfd00dd5ab125b0e9b7809b4954f4922a1cfa7e7e12c6a",
+        "scratch/generali_slide_report.py": "6819166dffadcd2e09dd9c3f428559343ac195d012a7e946880099e761b15912",
+        "scratch/generali_slideshow.json": "210419f595fb53147ffb3c69b5ce6cb14e518e38f45dd45a24eb7788864cdacf",
+        "scratch/retired_experiments/generali_slideshow_layout_20261030.json": "982f4bface67844969394afe077f6359c305f523ee6a6516539b810991114922",
+        "scratch/retired_experiments/generali_slideshow_policy_shading_20261030.json": "69105b458ae00b0d5a15d5977c01bc9da7ad2d3041bcb8d83c8d3e4e4819b936"
+      },
+      "data_links": [
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        },
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        }
+      ],
+      "discardable_cache_files": 107,
+      "other_ignored": [],
+      "detached": true,
+      "reason": "Exact source path/content retained for saved experiment/report provenance",
+      "snapshot_ref": "refs/archive/worktree-cleanup-20261102/source-feature-generali-slide-figures",
+      "snapshot_commit": "24e809e5895448e8da753717f3a9d5ff0f1c65b1",
+      "snapshot_tree": "96e564cab4b40abc7c2305f9b045d7e3308ee8cb",
+      "detached_at_utc": "2026-11-02T20:42:48.403358+00:00"
+    }
+  ],
+  "other_retained_branches": [
+    "main",
+    "feature/design-bench-bridge",
+    "feature/generali-interaction-bands",
+    "chore/cleanup-merged-worktrees-20261102"
+  ],
+  "recovery": "For a removed clean worktree, git worktree add --detach <recorded path> <recorded commit>, then restore its data symlinks. Recreate branch names with git branch <name> <commit>. Preserved source worktrees remain at their original paths with original HEAD and dirty contents. Their snapshot refs retain exact tracked/untracked source contents: recover at the recorded original commit, then git restore --source=<snapshot ref> --worktree -- . to reproduce source bytes. Saved experiment contracts/results were not changed.",
+  "completed_at_utc": "2026-11-02T20:42:50.045896+00:00",
+  "verified_at_utc": "2026-11-02T20:44:35.380231+00:00"
+}

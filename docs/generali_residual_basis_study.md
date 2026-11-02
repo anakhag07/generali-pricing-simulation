@@ -332,3 +332,15 @@ and components, and full customer profit bands. CSV coordinates and
 `comparison_provenance.json` make the MLP reuse and source inputs traceable.
 The band is conditional on each feature representation and does not include
 approximation bias; a wider band is not evidence of better true coverage.
+
+The interaction revision completed 3/3 band fits. At a=0.2, mean lower profit
+is 139.482 (xa), 139.199 (+a²), and 138.494 (+a²+a⁴), compared with 122.907 for
+the cached MLP. The new powers make modest changes; the MLP has both a more
+negative residual correction and larger mean width at this action. The
+customer-norm PDFs show that the ordering can differ by customer. See the
+revision's `README.md`, `comparison_summary.json`, and `validation.json` for
+numbers and limitations. All 31 focused tests passed; the unrelated JAX demo
+could not initialize CUDA/threads in this environment. Completed redundant
+bootstrap checkpoints are archived with exact-array checks and checksums in
+`scratch/retired_experiments/generali_interaction_basis_checkpoints_20261102.json`;
+full band states, contracts and paired bootstrap errors remain current.

@@ -1,0 +1,56 @@
+{
+  "reason": "Completed bootstrap checkpoints duplicate arrays retained in immutable band.npz; archived after all three local tasks finished. No empty attempt directories or interrupted tasks.",
+  "relocations": [
+    {
+      "original": {
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-interaction-basis-study/interaction/spline_xgb/bootstrap_checkpoint.npz",
+        "sha256": "42cfa708af20e4fb267d1517e4b1f85293f44e8e4c9c8905abac4d9f0a6530b5",
+        "bytes": 384236
+      },
+      "archived": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/glm-spline-profit-dispersion/action-interaction-basis-study-checkpoints/interaction/spline_xgb/bootstrap_checkpoint.npz",
+        "sha256": "42cfa708af20e4fb267d1517e4b1f85293f44e8e4c9c8905abac4d9f0a6530b5",
+        "bytes": 384236
+      },
+      "retained_complete_band": {
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-interaction-basis-study/interaction/spline_xgb/band.npz",
+        "sha256": "20b786f7e1c5955177ca53d39f81514caa7fadb6902247620c198516d8e67c01",
+        "bytes": 4094098
+      }
+    },
+    {
+      "original": {
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-interaction-basis-study/interaction_a2/spline_xgb/bootstrap_checkpoint.npz",
+        "sha256": "a5592e36983d7fdf44a9f4dd28769b061c462f99b86aa50a7b2ebf070540e966",
+        "bytes": 399495
+      },
+      "archived": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/glm-spline-profit-dispersion/action-interaction-basis-study-checkpoints/interaction_a2/spline_xgb/bootstrap_checkpoint.npz",
+        "sha256": "a5592e36983d7fdf44a9f4dd28769b061c462f99b86aa50a7b2ebf070540e966",
+        "bytes": 399495
+      },
+      "retained_complete_band": {
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-interaction-basis-study/interaction_a2/spline_xgb/band.npz",
+        "sha256": "9f6add89f8ca8b267f53a771a260cb7e2a0d050ae48a80ba15cb1baa066c90ac",
+        "bytes": 4109568
+      }
+    },
+    {
+      "original": {
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-interaction-basis-study/interaction_a2_a4/spline_xgb/bootstrap_checkpoint.npz",
+        "sha256": "03d9880229724968371c0e82c2913f79a35816a604707fefe5cc647afb93e0ee",
+        "bytes": 414914
+      },
+      "archived": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/glm-spline-profit-dispersion/action-interaction-basis-study-checkpoints/interaction_a2_a4/spline_xgb/bootstrap_checkpoint.npz",
+        "sha256": "03d9880229724968371c0e82c2913f79a35816a604707fefe5cc647afb93e0ee",
+        "bytes": 414914
+      },
+      "retained_complete_band": {
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/action-interaction-basis-study/interaction_a2_a4/spline_xgb/band.npz",
+        "sha256": "c38d5c992abadd84bd98534f6356f108f084826647d0f5360412876d51bc3b05",
+        "bytes": 4125209
+      }
+    }
+  ]
+}

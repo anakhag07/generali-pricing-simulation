@@ -111,6 +111,18 @@ residual-basis source worktrees remain. The latter two contain uncommitted sourc
 required by immutable experiment contracts and must not be discarded merely
 because the corresponding PRs merged. No experiment artifacts were relocated.
 
+The synthetic cleanup started on 2026-11-15 and completed on 2026-11-18 is recorded
+in [worktrees_20261115.json](worktrees_20261115.json). It removed eight merged
+synthetic/review worktrees and eight local branches. The index records removal
+status and timestamps, exact source archives and file checksums, retained Git
+refs, and commands to restore each original absolute checkout path. Restore
+the recorded data symlinks after recreating a checkout. To restore a deleted
+branch, run `git branch <name> <commit>` using its recorded name and commit.
+The shared archive at `scratch-results/worktree-cleanup-20261115/` also retains
+the pre-resume index and verification evidence. Saved experiment contracts and
+result artifacts remain unchanged. Keep the five historical Generali source
+checkouts, Design-Bench, and the unmerged interaction and earlier cleanup branches.
+
 ## Reading and recovery
 
 Read summaries, tables, PDFs, and arrays directly at the new paths. Resolve an

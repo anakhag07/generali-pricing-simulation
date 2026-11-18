@@ -86,6 +86,11 @@ The [dataset-zero envelope view](docs/synthetic_polynomial_residual.md#dataset-z
 shows the context-averaged truth, surrogate, corrected predictor and transferred
 envelope for each saved residual model. Width-plot legends contain model names only.
 
+Merged synthetic source worktrees were archived starting on 2026-11-15; their
+removal and merged-branch cleanup completed on 2026-11-18. Before replaying
+historical results, restore the original source checkout using the commands and
+checksums in the [cleanup recovery index](scratch/retired_experiments/worktrees_20261115.json).
+
 For joint increases in sample size and bootstrap count, use
 `manifests/uncertainty-envelopes-residual-paired-nb.json`. It reports only the
 paired conditions, with coverage and envelope slices at shared contexts; see

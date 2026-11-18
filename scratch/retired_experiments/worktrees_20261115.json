@@ -1,0 +1,501 @@
+{
+  "date": "2026-11-15",
+  "started_at_utc": "2026-11-16T02:23:27.411778+00:00",
+  "canonical_repository": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation",
+  "retained_main_commit": "74f83c8b460ecc01a6e7169dc2cf8de58f20329f",
+  "archive_root": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115",
+  "worktrees": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-envelope-dataset0",
+      "commit": "ff1947ec9b17a3020dcf12efc51a4c89b56e5943",
+      "branch": null,
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 126,
+      "data_symlinks": [],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-envelope-dataset0.tar.gz",
+        "sha256": "fc0f8d4ac2e23c45fc6e812c4259c962f1dd0c7f703bf5c71d6811fd45bdf88b",
+        "size": 12341071
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-envelope-dataset0.files.json",
+        "sha256": "387217ee2fb46624d7dd07fa1b60b1105dddd50cc3b6355fb48705990b0b31e2"
+      },
+      "tree": "51bfdf1e65f93ccf285dd892d4cbbec90902ef46",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/feature-synthetic-envelope-dataset0",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-envelope-dataset0 ff1947ec9b17a3020dcf12efc51a4c89b56e5943",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:47.582966+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-mlp-capacity",
+      "commit": "2c6808f5397eef2d1507e74de4ec6ee6392a387c",
+      "branch": "refs/heads/feature/synthetic-mlp-capacity",
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 136,
+      "data_symlinks": [],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-mlp-capacity.tar.gz",
+        "sha256": "532adb0e80c99f048a2465dda1e6c7de77dd07514acbedd8b01fcf0599abf1c0",
+        "size": 12278443
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-mlp-capacity.files.json",
+        "sha256": "ab293c2254f62983a3dd138ea1f47417617363d284bfec461d95a9625ccade7d"
+      },
+      "tree": "f8557f8a3d5acb8bca0b8d6ce34c2ac88b2e6412",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/feature-synthetic-mlp-capacity",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-mlp-capacity 2c6808f5397eef2d1507e74de4ec6ee6392a387c",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:48.303108+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-mlp-capacity-replay",
+      "commit": "911aba13962f7f85be46f306194db5b7729330e2",
+      "branch": "refs/heads/feature/synthetic-mlp-capacity-replay",
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 94,
+      "data_symlinks": [],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-mlp-capacity-replay.tar.gz",
+        "sha256": "2af9c658e9b8d6e98140551cb1d311deeb566e39335fecc265075f5b1a977dd8",
+        "size": 12333408
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-mlp-capacity-replay.files.json",
+        "sha256": "ee88c14aa7366871c9925c72400c28d88d11b5562fbe10faa8463b941a17bbfb"
+      },
+      "tree": "25b02cdcf9c62f2510bdde1de6993bdd8cd0b38e",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/feature-synthetic-mlp-capacity-replay",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-mlp-capacity-replay 911aba13962f7f85be46f306194db5b7729330e2",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:48.976511+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-polynomial-residual",
+      "commit": "615c053a2effc9e085ddb4f8fa2d428ca75570e2",
+      "branch": "refs/heads/feature/synthetic-polynomial-residual",
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 142,
+      "data_symlinks": [],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-polynomial-residual.tar.gz",
+        "sha256": "34be7fcdedf2fa756c3d413426858ac037998948e0a9e44fc40fb8aa35d81cdf",
+        "size": 11957336
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-polynomial-residual.files.json",
+        "sha256": "4ee57f3b4f12cafc1c38e56e96c2a79ba0eedbcb0f5121ec2162a7ddfda8d516"
+      },
+      "tree": "850f16f2d3f43a0a24a7e456f3896032ec5098a8",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/feature-synthetic-polynomial-residual",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-polynomial-residual 615c053a2effc9e085ddb4f8fa2d428ca75570e2",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:49.700517+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-polynomial-sweep",
+      "commit": "90444243f26ec938586793ceb63a1b39297729e0",
+      "branch": "refs/heads/feature/synthetic-polynomial-sweep",
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 94,
+      "data_symlinks": [],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-polynomial-sweep.tar.gz",
+        "sha256": "2598f2f9c0fbc086c6f8d0b03d987c7fef4179c732b6e79d6e5202ba58c86427",
+        "size": 11983357
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-polynomial-sweep.files.json",
+        "sha256": "924a98d3a6d29a5cd61268fbcdbe65fe7120b24620bf72e360cb5e58b523da8f"
+      },
+      "tree": "8780819de86bf82feda15f355113dc312c38aac9",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/feature-synthetic-polynomial-sweep",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-polynomial-sweep 90444243f26ec938586793ceb63a1b39297729e0",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:50.364539+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-residual-extensions",
+      "commit": "7a5179b6172c4d45c3377e99bf01ea38cf5da347",
+      "branch": "refs/heads/feature/synthetic-residual-extensions",
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 137,
+      "data_symlinks": [],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-residual-extensions.tar.gz",
+        "sha256": "7d2fd714fdad844ac70b5f34e5732ec0645a0e4f3b2e94fa62783c4664d68178",
+        "size": 12180341
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-residual-extensions.files.json",
+        "sha256": "36a137a3ac54d860fd866d3001a557b90765c5d82f602ab961b0e6793c5400ea"
+      },
+      "tree": "a7a3f2260d9ba73fff6021f1a2f58b5aad32ff60",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/feature-synthetic-residual-extensions",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-residual-extensions 7a5179b6172c4d45c3377e99bf01ea38cf5da347",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:51.031214+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-residual-tradeoffs",
+      "commit": "b01362cbccac8227f610b75bbf905eaec37b1eb9",
+      "branch": "refs/heads/feature/synthetic-residual-tradeoffs",
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 94,
+      "data_symlinks": [],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-residual-tradeoffs.tar.gz",
+        "sha256": "f447b2312161b0fc945caace2155b2bd2c4ca1e0b3bfe1ed2fa5dbe03b07e79e",
+        "size": 12336261
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/feature-synthetic-residual-tradeoffs.files.json",
+        "sha256": "e86494b9b4892265f979a27e3fffc9fb81607c83609e3163d36c695ad3dd9487"
+      },
+      "tree": "354ad9198c2858bf0cf9c2b574733d5262d9a6c9",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/feature-synthetic-residual-tradeoffs",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-residual-tradeoffs b01362cbccac8227f610b75bbf905eaec37b1eb9",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:51.657729+00:00"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/pr-synthetic-residual-review",
+      "commit": "b38a8bd4d9448f618224d77aea5c91eea499a256",
+      "branch": "refs/heads/feature/synthetic-envelope-dataset0",
+      "merged": true,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 132,
+      "data_symlinks": [
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        },
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        }
+      ],
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/pr-synthetic-residual-review.tar.gz",
+        "sha256": "4cf617574dd00171bc8a92c9f688594b5eabdba1d97fd4a84efda838784eadb9",
+        "size": 12364655
+      },
+      "files_manifest": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/sources/pr-synthetic-residual-review.files.json",
+        "sha256": "b98da70f15a3aa22544f6b75d48d503a2cfbd08b08c63b2c4717195ec6606762"
+      },
+      "tree": "7e947050f1ea30845777430a8dd9845acc15576f",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/sources/pr-synthetic-residual-review",
+      "recovery_command": "git -C /home/anakhag/projects/generali-pricing/generali-pricing-simulation worktree add --detach /home/anakhag/projects/generali-pricing/worktrees/pr-synthetic-residual-review b38a8bd4d9448f618224d77aea5c91eea499a256",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.256805+00:00"
+    }
+  ],
+  "branches": [
+    {
+      "name": "analysis/generali-mlp-heldout-residuals",
+      "commit": "21317dacb5b8abd21015eef8c20e8d724fecd128",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/analysis/generali-mlp-heldout-residuals",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.340163+00:00"
+    },
+    {
+      "name": "feature/synthetic-envelope-dataset0",
+      "commit": "b38a8bd4d9448f618224d77aea5c91eea499a256",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/feature/synthetic-envelope-dataset0",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.421800+00:00"
+    },
+    {
+      "name": "feature/synthetic-mlp-capacity",
+      "commit": "2c6808f5397eef2d1507e74de4ec6ee6392a387c",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/feature/synthetic-mlp-capacity",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.504089+00:00"
+    },
+    {
+      "name": "feature/synthetic-mlp-capacity-replay",
+      "commit": "911aba13962f7f85be46f306194db5b7729330e2",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/feature/synthetic-mlp-capacity-replay",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.586520+00:00"
+    },
+    {
+      "name": "feature/synthetic-polynomial-residual",
+      "commit": "615c053a2effc9e085ddb4f8fa2d428ca75570e2",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/feature/synthetic-polynomial-residual",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.670446+00:00"
+    },
+    {
+      "name": "feature/synthetic-polynomial-sweep",
+      "commit": "90444243f26ec938586793ceb63a1b39297729e0",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/feature/synthetic-polynomial-sweep",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.754858+00:00"
+    },
+    {
+      "name": "feature/synthetic-residual-extensions",
+      "commit": "7a5179b6172c4d45c3377e99bf01ea38cf5da347",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/feature/synthetic-residual-extensions",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.832034+00:00"
+    },
+    {
+      "name": "feature/synthetic-residual-tradeoffs",
+      "commit": "b01362cbccac8227f610b75bbf905eaec37b1eb9",
+      "retained_ref": "refs/archive/worktree-cleanup-20261115/branches/feature/synthetic-residual-tradeoffs",
+      "removed": true,
+      "removed_at_utc": "2026-11-18T19:26:52.912764+00:00"
+    }
+  ],
+  "preserved_worktrees": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation",
+      "commit": "74f83c8b460ecc01a6e7169dc2cf8de58f20329f",
+      "branch": "refs/heads/main",
+      "merged": true,
+      "status": [],
+      "other_ignored": [
+        ".claude/settings.local.json",
+        "outputs/slurm/generali-support-cpu-21987955.out",
+        "outputs/slurm/generali-support-gpu-21985096.out",
+        "outputs/slurm/generali-support-softmax-21981667.out",
+        "src/data/models/linear/acceptance.pkl",
+        "src/data/models/linear/loss.pkl",
+        "src/data/models/monotone-spline-xgb/acceptance-curves.npz",
+        "src/data/models/xgb/acceptance.pkl",
+        "src/data/models/xgb/loss.pkl"
+      ],
+      "cache_files": 746,
+      "data_symlinks": []
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-design-bench-bridge",
+      "commit": "2b7965ff6a13216760226b31063518ed875cf44c",
+      "branch": "refs/heads/feature/design-bench-bridge",
+      "merged": false,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 261,
+      "data_symlinks": [
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        },
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-action-powers",
+      "commit": "df19ad54751ede3f7f3c7a74a2a45ddb188be9a8",
+      "branch": null,
+      "merged": false,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 107,
+      "data_symlinks": [
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        },
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-action-powers-replay",
+      "commit": "56b40f4f09fbbbaf048ad1609b562ae23d6a38e8",
+      "branch": null,
+      "merged": false,
+      "status": [],
+      "other_ignored": [],
+      "cache_files": 99,
+      "data_symlinks": [
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        },
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-residual-bases",
+      "commit": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+      "branch": null,
+      "merged": false,
+      "status": [
+        " M AGENTS.md",
+        " M README.md",
+        " M docs/data/dataset_metadata.html",
+        " M docs/experiment_workflow.md",
+        " M docs/experiments/configs/band_policy.html",
+        " M docs/experiments/configs/real_data_factory.html",
+        " M docs/experiments/envelopes.html",
+        " M docs/index.html",
+        " M docs/search.js",
+        " M scratch/plot_generali_profit_residuals.py",
+        " M src/experiments/envelopes/__init__.py",
+        "?? docs/experiments/envelopes/feature_wild.html",
+        "?? docs/generali_residual_basis_study.md",
+        "?? scratch/generali_residual_basis_study.py",
+        "?? scratch/generali_residual_wild_basis_study.json",
+        "?? scratch/retired_experiments/generali_residual_basis_checkpoints_20261027.json",
+        "?? src/experiments/envelopes/feature_wild.py",
+        "?? tests/experiments/test_feature_wild.py"
+      ],
+      "other_ignored": [],
+      "cache_files": 114,
+      "data_symlinks": [
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        },
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-residual-bases-trimmed",
+      "commit": "b1c39e7d8da2e8a3d47ac7ff73f6a5bd1f82f9b4",
+      "branch": null,
+      "merged": false,
+      "status": [
+        " M AGENTS.md",
+        " M README.md",
+        " M docs/data/dataset_metadata.html",
+        " M docs/experiment_workflow.md",
+        " M docs/experiments/configs/band_policy.html",
+        " M docs/experiments/configs/real_data_factory.html",
+        " M docs/experiments/envelopes.html",
+        " M docs/index.html",
+        " M docs/search.js",
+        " M scratch/plot_generali_profit_residuals.py",
+        " M src/experiments/envelopes/__init__.py",
+        "?? docs/experiments/envelopes/feature_wild.html",
+        "?? docs/generali_residual_basis_study.md",
+        "?? scratch/generali_residual_basis_flagged_rows.json",
+        "?? scratch/generali_residual_basis_study.py",
+        "?? scratch/generali_residual_wild_basis_study.json",
+        "?? scratch/generali_residual_wild_basis_study_trimmed.json",
+        "?? scratch/retired_experiments/generali_residual_basis_checkpoints_20261027.json",
+        "?? scratch/retired_experiments/generali_residual_basis_trimmed_checkpoints_20261027.json",
+        "?? src/experiments/envelopes/feature_wild.py",
+        "?? tests/experiments/test_feature_wild.py"
+      ],
+      "other_ignored": [],
+      "cache_files": 105,
+      "data_symlinks": [
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        },
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        }
+      ]
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-generali-slide-figures",
+      "commit": "ac635a957dc60b46ad3553cae7fe1dd38c633638",
+      "branch": null,
+      "merged": true,
+      "status": [
+        " M AGENTS.md",
+        " M MATH.md",
+        " M README.md",
+        " M docs/experiment_workflow.md",
+        " M scratch/generali_slide_report.py",
+        " M scratch/generali_slideshow.json",
+        "?? scratch/retired_experiments/generali_slideshow_layout_20261030.json",
+        "?? scratch/retired_experiments/generali_slideshow_policy_shading_20261030.json"
+      ],
+      "other_ignored": [],
+      "cache_files": 109,
+      "data_symlinks": [
+        {
+          "path": "src/data/models",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models",
+          "resolves": true
+        },
+        {
+          "path": "src/data/dataset.csv",
+          "target": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+          "resolves": true
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "verification": {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/verification-20261118.json",
+      "sha256": "b3cf9b7fd02d463d3e6f35875b34dd8e4bc3d60380a6d110d95fbd95e2f2560c"
+    },
+    "source_archives_and_file_manifests_verified": true,
+    "all_removed_branch_tips_merged_into_main": true,
+    "archive_refs_verified": true,
+    "local_process_matches": [],
+    "slurm_jobs": [],
+    "unique_unarchived_files": [],
+    "retained_symlinks_into_removed_worktrees": [],
+    "simulation_env_references_into_removed_worktrees": [],
+    "retained_worktree_sources_unchanged": true,
+    "post_removal_archives_refs_data_links_and_recovery_links_verified": true,
+    "remaining_worktree_count": 7,
+    "remaining_local_branch_count": 5
+  },
+  "recovery": "Restore each original absolute path with its recovery_command, then recreate data_symlinks. Source archives contain identical tracked bytes. Historical source contracts and experiment artifacts are unchanged; restore the original worktree before replaying a contract that names it.",
+  "archive_completed_at_utc": "2026-11-16T02:27:06.306832+00:00",
+  "resumed_at_utc": "2026-11-18T19:26:46.863100+00:00",
+  "pre_resume_index": {
+    "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261115/recovery-index-before-resume-20261118.json",
+    "sha256": "2c577e648035074146de69a4c58f394996d2ef82519aaff093e52a86dfacad28"
+  },
+  "completed_at_utc": "2026-11-18T19:26:55.222686+00:00",
+  "remaining_local_branches": [
+    "chore/cleanup-merged-worktrees-20261102",
+    "chore/cleanup-merged-worktrees-20261115",
+    "feature/design-bench-bridge",
+    "feature/generali-interaction-bands",
+    "main"
+  ]
+}

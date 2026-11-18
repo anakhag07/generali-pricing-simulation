@@ -1,9 +1,25 @@
 # Agent Instructions
 
-PR #195 review fixes continue in `worktrees/pr-synthetic-residual-review` on
-`feature/synthetic-envelope-dataset0`. The original
-`worktrees/feature-synthetic-envelope-dataset0` is detached at `ff1947e`;
-preserve its files and path for saved report provenance. Polynomial bands reject
+The user-requested merged-worktree cleanup started on 2026-11-15 and completed on
+2026-11-18 is recorded in `scratch/retired_experiments/worktrees_20261115.json`.
+The index records removal of eight worktrees and eight merged local branches,
+plus the archive checks and retained-source verification. Its recovery instructions
+supersede the retain-worktree notes below for the eight listed synthetic/review
+checkouts. Their exact tracked sources and file checksums are archived under
+shared `scratch-results/worktree-cleanup-20261115/`; their commits remain reachable
+from main and archive refs. Before historical replay, restore the original
+absolute source path and recorded data symlinks using the index. Do not substitute
+current main sources or rewrite completed contracts. Five historical Generali
+source worktrees, the unmerged Design-Bench worktree, and all result artifacts
+remain in place. The unmerged `feature/generali-interaction-bands` and
+`chore/cleanup-merged-worktrees-20261102` branches are also retained; this cleanup
+is recorded on `chore/cleanup-merged-worktrees-20261115`. PR #195 is merged;
+new implementation work starts from main.
+
+PR #195 review fixes were developed in `worktrees/pr-synthetic-residual-review`
+on `feature/synthetic-envelope-dataset0`. The original dataset-zero source at
+`worktrees/feature-synthetic-envelope-dataset0` is archived at `ff1947e`;
+restore its exact files and path for saved report provenance. Polynomial bands reject
 empty context matrices. Interaction indices accept NumPy integer scalars and
 normalize them to Python integers, while rejecting booleans and floating indices.
 Numerical band-query failures preserve fitted/bootstrap arrays and prediction

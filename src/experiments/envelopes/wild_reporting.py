@@ -24,6 +24,8 @@ def write_design_weighted_report(summary, destination):
     """Render paired design-weighted coverage and widths from saved summary metrics."""
     destination = Path(destination)
     rows = summary["metrics"]
+    if len({r.get("outside_noise_multiplier", 1.) for r in rows}) > 1:
+        return _write_outside_noise_report(rows, destination)
     methods = list(dict.fromkeys(r["method"] for r in rows))
     labels = {m: "OLS" if m == "ols" else "WLS, " + m.removeprefix("wls_tau_x") + r"$\tau_0$"
               for m in methods}
@@ -96,6 +98,91 @@ def write_design_weighted_report(summary, destination):
         for ax in axes:
             ax.legend()
         path = destination / "design_weights_and_leverage.pdf"
+        fig.savefig(path, format="pdf")
+        plt.close(fig)
+        outputs.append(path)
+    return outputs
+
+
+def _write_outside_noise_report(rows, destination):
+    methods = list(dict.fromkeys(r["method"] for r in rows))
+    actions = sorted({r["outlier_action"] for r in rows})
+    labels = {m: "OLS" if m == "ols" else "WLS, " + m.removeprefix("wls_tau_x") + r"$\tau_0$"
+              for m in methods}
+    outputs = []
+    specs = [("residual_joint", "Joint residual coverage", "joint_coverage_by_outside_noise.pdf"),
+             ("outside_residual", "Outside-point residual coverage", "outside_coverage_by_noise.pdf"),
+             ("optimum_full_width", "Mean full envelope width at reference optimum", "reference_width_by_outside_noise.pdf"),
+             ("critical", "Mean bootstrap critical value", "quantile_by_outside_noise.pdf"),
+             (None, "Joint residual coverage", "coverage_vs_reference_width.pdf")]
+    with plt.style.context("default"), plt.rc_context(_STYLE):
+        for metric, ylabel, filename in specs:
+            fig, axes = plt.subplots(2, 3, figsize=(15, 8), constrained_layout=True)
+            for ax, action in zip(axes.flat, actions):
+                for method in methods:
+                    selected = sorted((r for r in rows if r["method"] == method and r["outlier_action"] == action),
+                                      key=lambda r: r["outside_noise_multiplier"])
+                    xkey = "outside_noise_multiplier" if metric else "optimum_full_width"
+                    key = metric or "residual_joint"
+                    x, y = [r[xkey] for r in selected], np.array([r[key] for r in selected])
+                    if key in ("residual_joint", "outside_residual"):
+                        error = np.array([[r[key]-r[key+"_lower"] for r in selected],
+                                          [r[key+"_upper"]-r[key] for r in selected]])
+                    else:
+                        error = [1.96*r[key+"_se"] for r in selected]
+                    ax.errorbar(x, y, yerr=error, marker="o", capsize=3, label=labels[method])
+                ax.set(title=f"Moved action {action:g}", ylabel=ylabel,
+                       xlabel="Outside noise SD multiplier" if metric else "Mean full envelope width at reference optimum")
+                if key in ("residual_joint", "outside_residual"):
+                    ax.axhline(.95, color="0.5", linestyle="--")
+                    ax.yaxis.set_major_formatter(PercentFormatter(1))
+                ax.legend()
+            path = destination / filename
+            fig.savefig(path, format="pdf")
+            plt.close(fig)
+            outputs.append(path)
+    return outputs
+
+
+def write_generali_weighted_report(summary, curves, destination):
+    """Plot matched affine Generali widths and averaged residual bands from saved curves."""
+    destination = Path(destination)
+    methods = list(dict.fromkeys(r["method"] for r in summary["outcomes"]))
+    models = summary["config"]["models"]
+    labels = {m: "OLS" if m == "ols" else "WLS, " + m.removeprefix("wls_tau_x") + r"$\tau_0$"
+              for m in methods}
+    names = {"glm": "GLM predictor", "spline_xgb": "Spline/XGBoost predictor"}
+    bounds = summary["config"]["action_power_report"]["main_bounds"]
+    shown = curves[(curves.action >= bounds[0]) & (curves.action <= bounds[1])]
+    outputs = []
+    with plt.style.context("default"), plt.rc_context(_STYLE):
+        for ratios in (False, True):
+            fig, axes = plt.subplots(2, len(models), figsize=(12, 8), constrained_layout=True, squeeze=False)
+            for col, model in enumerate(models):
+                for method in methods:
+                    data = shown[(shown.model == model) & (shown.method == method)].sort_values("action")
+                    values = (data.half_width_ratio_to_ols, data.full_width_ratio_to_ols) if ratios else (
+                        2*data.mean_half_width, data.mean_profit_envelope_width)
+                    for row, value in enumerate(values):
+                        axes[row, col].plot(data.action, value, label=labels[method])
+                for row, band in enumerate(("Auxiliary residual band", "Transferred profit envelope")):
+                    axes[row, col].set(title=f"{names[model]}: {band}", xlabel="Action",
+                                       ylabel="Width relative to OLS" if ratios else "Mean full width (profit units)")
+                    axes[row, col].legend()
+            path = destination/("width_ratios_to_ols.pdf" if ratios else "widths_by_action.pdf")
+            fig.savefig(path, format="pdf")
+            plt.close(fig)
+            outputs.append(path)
+        fig, axes = plt.subplots(1, len(models), figsize=(12, 4.5), constrained_layout=True, squeeze=False)
+        for ax, model in zip(axes.flat, models):
+            for method in ("ols", methods[1]):
+                data = shown[(shown.model == model) & (shown.method == method)].sort_values("action")
+                line, = ax.plot(data.action, data.mean_residual_fit, label=labels[method])
+                ax.fill_between(data.action, data.mean_residual_fit-data.mean_half_width,
+                                data.mean_residual_fit+data.mean_half_width, color=line.get_color(), alpha=.2)
+            ax.set(title=names[model], xlabel="Action", ylabel="Mean residual and band (profit units)")
+            ax.legend()
+        path = destination/"mean_residual_bands.pdf"
         fig.savefig(path, format="pdf")
         plt.close(fig)
         outputs.append(path)

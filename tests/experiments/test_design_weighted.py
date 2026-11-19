@@ -9,6 +9,22 @@ from experiments.envelopes.design_weighted_study import evaluate_fit, _query_geo
 from experiments.envelopes.wild_study import load_manifest, build_launch_plan
 
 
+def test_outside_noise_continuation_preserves_central_errors_and_pairing():
+    from experiments.envelopes.design_weighted_study import _noise_scales, _conditions
+    from types import SimpleNamespace
+    sigma = np.linspace(.3, .9, 31)
+    innovations = np.random.default_rng(941).normal(size=31)
+    snapshot = {"sigma": sigma.copy()}
+    for factor in (1., 2., 5., 10.):
+        scales = _noise_scales(snapshot, 7, factor)
+        others = np.arange(31) != 7
+        np.testing.assert_array_equal(scales[others]*innovations[others], sigma[others]*innovations[others])
+        assert scales[7] == sigma[7]*factor
+    np.testing.assert_array_equal(snapshot["sigma"], sigma)
+    conditions = _conditions(SimpleNamespace(payload={"outside_noise_multipliers": [1., 2.]}), ["a", "b"])
+    assert conditions == [("a", 1.), ("a", 2.), ("b", 1.), ("b", 2.)]
+
+
 def sample():
     rng = np.random.default_rng(714)
     x, actions = rng.normal(size=(35, 2)), rng.normal(size=35)

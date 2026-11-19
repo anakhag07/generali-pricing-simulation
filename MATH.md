@@ -2322,6 +2322,41 @@ Repository scalar refinements target bounds above $10^{-5}$; retain both solver
 status and the final certificate. See `docs/design_weighted_leverage.md` and
 `tests/experiments/test_design_weighted.py`.
 
+### 7.25. Outside-noise continuation and weighted Generali feature bands
+
+The paired outside-noise continuation changes only the moved row's scale:
+$$
+R_i=\phi_i^\top\beta^\star+\sigma_i\kappa_i Z_i,\qquad
+\kappa_i=1\ (i\ne0),\quad\kappa_0\in\{1,2,5,10\}.
+$$
+The saved innovations, bootstrap signs, central design, linear residual truth,
+and quadratic companion are unchanged. This is heteroskedasticity, not mean
+misspecification. Each scale is a named condition in the existing study.
+
+For the Generali coefficient ellipsoid, factor $W^{1/2}P=QR$ and use
+$$
+\widehat\beta_W=R^{-1}Q^\top W^{1/2}r,\qquad
+d_b=R^{-1}Q^\top W^{1/2}\mathrm{diag}(e)\xi_b,\qquad
+T_b=\|R d_b\|_2.
+$$
+Keep raw fitted residuals $e=r-P\widehat\beta_W$. The query half-width is
+$q\|R^{-\top}\phi\|_2$; the saved asymmetric transfer is unchanged.
+This extends `feature_wild.py` with fixed positive weights, without changing
+the unit-weight arithmetic. It does not assume weights equal inverse variances.
+
+The real-data trusted region is a design-only ellipsoid proxy for central
+support. Compute coordinate medians and interquartile ranges on the saved
+representation split (standard-deviation fallback for zero IQR; unit scale for
+constant coordinates). The central region contains points whose squared
+standardized distance is at most the representation split's 90th percentile.
+On the beta split use this region in the existing central-design leverage cap,
+with $\tau_0=\max_{i\in C}\phi_i^\top G_C^{-1}\phi_i$ and multipliers 1, 2, 4.
+The region is frozen before using responses and is not an estimated density or
+evidence of larger outside noise. All saved customer splits and multiplier
+coordinates are retained. Widths are evaluated at common action grids and exact
+saved repository policy actions; no new policy optimization occurs. True-mean
+coverage on observed Generali data remains unknown.
+
 ## 8. Gradients and Estimators
 
 For a differentiable action objective and policy, the population chain rule is

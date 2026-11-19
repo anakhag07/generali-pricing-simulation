@@ -47,6 +47,11 @@ def load_weighted_manifest(path, payload):
             or any(isinstance(v, bool) or not isinstance(v, (int, float))
                    or not np.isfinite(v) or v < 1 for v in factors)):
         raise ValueError("Require distinct finite tau multipliers >= 1.")
+    noise = p.get("outside_noise_multipliers", [1.])
+    if (not isinstance(noise, list) or not noise or len(set(noise)) != len(noise)
+            or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                   or not np.isfinite(v) or v < 1 for v in noise)):
+        raise ValueError("Require distinct finite outside noise multipliers >= 1.")
     for key in ("repetitions", "checkpoint_every"):
         if isinstance(p.get(key), bool) or not isinstance(p.get(key), int) or p[key] < 1:
             raise ValueError(f"Require a positive integer {key}.")
@@ -162,6 +167,24 @@ def _query_geometry(design, snapshot, trusted):
     return phi, ell, float(window.mean())
 
 
+def _conditions(manifest, sources):
+    return [(source, float(scale)) for source in sources
+            for scale in manifest.payload.get("outside_noise_multipliers", [1.])]
+
+
+def _condition_folder(project, source, scale, manifest):
+    folder = project / "conditions" / source["project"].name
+    if "outside_noise_multipliers" in manifest.payload:
+        folder = folder / f"outside-sd-x{scale:g}"
+    return folder
+
+
+def _noise_scales(snapshot, moved, multiplier):
+    sigma = np.array(snapshot["sigma"], copy=True)
+    sigma[moved] *= multiplier
+    return sigma
+
+
 def evaluate_fit(design, beta, residual_truth, critical, trusted, moved, query):
     """Evaluate true-mean coverage and full widths on fixed logged and all-real domains."""
     phi_window, ell, window_mean_ell = query
@@ -192,16 +215,18 @@ def run_weighted_condition(manifest, index, root):
     """Fit paired methods on verified saved responses and checkpoint without overwriting history."""
     from .wild_study import _save_arrays
     sources = _load_sources(manifest, root)
-    if not 0 <= index < len(sources):
+    conditions = _conditions(manifest, sources)
+    if not 0 <= index < len(conditions):
         raise IndexError(index)
     digest, contract = _contract(manifest, sources)
-    source = sources[index]
+    source, noise_multiplier = conditions[index]
     p, snapshot = source["p"], source["snapshot"]
     project = Path(root) / manifest.name / manifest.payload["revision"]
-    output = project / "conditions" / source["project"].name
+    output = _condition_folder(project, source, noise_multiplier, manifest)
     output.mkdir(parents=True, exist_ok=True)
     state_path, record_path = output / "repetitions.npz", output / "state.json"
     designs, geometry, trusted, moved = _designs(source, manifest.payload["tau_multipliers"])
+    sigma = _noise_scales(snapshot, moved, noise_multiplier)
     methods, repetitions = len(designs), manifest.payload["repetitions"]
     residual_truth = np.asarray(p["truth"]["coefficients"])-p["predictor"]["coefficients"]
     queries = [_query_geometry(d, snapshot, trusted) for d in designs]
@@ -244,7 +269,7 @@ def run_weighted_condition(manifest, index, root):
                 or not np.array_equal(innovations, old["innovations"])):
             raise ValueError("Saved observations/bootstrap pairing could not be reproduced exactly.")
         # Preserve historical arithmetic, not just its algebraic simplification.
-        y = designs[0].design @ p["truth"]["coefficients"] + snapshot["sigma"]*innovations
+        y = designs[0].design @ p["truth"]["coefficients"] + sigma*innovations
         predictor = designs[0].design @ p["predictor"]["coefficients"]
         headline = {}
         for mi, design in enumerate(designs):
@@ -254,7 +279,7 @@ def run_weighted_condition(manifest, index, root):
             critical = float(np.partition(statistics, order)[order])
             arrays["beta"][rep, mi] = beta
             arrays["critical"][rep, mi] = critical
-            if mi == 0:
+            if mi == 0 and noise_multiplier == 1:
                 np.testing.assert_allclose(beta, old["beta"][0], rtol=1e-10, atol=1e-11)
                 np.testing.assert_allclose(statistics, old["bootstrap_statistics"][0], rtol=1e-9, atol=1e-10)
                 arrays["ols_beta_max_absdiff"][rep] = np.max(np.abs(beta-old["beta"][0]))
@@ -262,7 +287,8 @@ def run_weighted_condition(manifest, index, root):
             try:
                 metrics = evaluate_fit(design, beta, residual_truth, critical, trusted, moved, queries[mi])
                 metrics.update(reference_metrics(design, beta, residual_truth, critical, reference))
-                if mi == 0 and bool(metrics["residual_joint"]) != old["auxiliary_covered"][0, 0, 0, 1]:
+                if (mi == 0 and noise_multiplier == 1
+                        and bool(metrics["residual_joint"]) != old["auxiliary_covered"][0, 0, 0, 1]):
                     raise RuntimeError("Historical OLS coverage was not reproduced.")
                 for key, value in metrics.items():
                     arrays[key][rep, mi] = value
@@ -276,6 +302,7 @@ def run_weighted_condition(manifest, index, root):
                                     output, geometry[mi]["method"], digest)
         if rep == 0:
             _save_arrays(output / "headline.npz", **headline, **snapshot,
+                         effective_sigma=sigma, outside_noise_multiplier=np.array(noise_multiplier),
                          residual_truth=residual_truth, trusted=trusted,
                          weights=np.stack([d.weights for d in designs]))
         receipts.append({"metadata": receipt, "arrays": arrays_receipt,
@@ -287,10 +314,13 @@ def run_weighted_condition(manifest, index, root):
                       "headline": file_record(output / "headline.npz"), "geometry": geometry,
                       "companion_files": [file_record(path) for path in sorted(output.glob("companion_*"))],
                       "outlier_action": float(snapshot["actions"][moved]),
+                      "outside_noise_multiplier": noise_multiplier,
+                      "outside_noise_sd": float(sigma[moved]),
                       "completed": rep+1, "repetition_inputs": receipts,
                       "elapsed_seconds": elapsed+time.monotonic()-start}
             write_json_atomic(record_path, record)
-            print(f"action={record['outlier_action']:g}: {rep+1}/{repetitions} paired repetitions", flush=True)
+            print(f"action={record['outlier_action']:g}, outside SD x{noise_multiplier:g}: "
+                  f"{rep+1}/{repetitions} paired repetitions", flush=True)
     return {"state": str(record_path), "repetitions": repetitions}
 
 
@@ -300,8 +330,8 @@ def collect_weighted(manifest, root):
     digest, contract = _contract(manifest, sources)
     project = Path(root) / manifest.name / manifest.payload["revision"]
     rows, paired, inputs, states, policies = [], [], [], [], []
-    for source in sources:
-        folder = project / "conditions" / source["project"].name
+    for source, noise_multiplier in _conditions(manifest, sources):
+        folder = _condition_folder(project, source, noise_multiplier, manifest)
         record = read_json(folder / "state.json")
         if record["contract_sha256"] != digest or record["completed"] != manifest.payload["repetitions"]:
             raise ValueError("Incomplete or incompatible weighted comparison.")
@@ -313,7 +343,8 @@ def collect_weighted(manifest, root):
             inputs.append(_verified(path, receipt))
             if path.suffix == ".json" and path.name != "companion_truth.json":
                 policy = read_json(path)
-                policies.append({"outlier_action": record["outlier_action"], **policy["metrics"]})
+                policies.append({"outlier_action": record["outlier_action"],
+                                 "outside_noise_multiplier": noise_multiplier, **policy["metrics"]})
         with np.load(folder / "repetitions.npz", allow_pickle=False) as saved:
             arrays = dict(saved)
         if not arrays["completed"].all():
@@ -321,6 +352,8 @@ def collect_weighted(manifest, root):
         for mi, geometry in enumerate(record["geometry"]):
             valid = arrays["available"][:, mi]
             row = {"outlier_action": record["outlier_action"], **geometry,
+                   "outside_noise_multiplier": noise_multiplier,
+                   "outside_noise_sd": record["outside_noise_sd"],
                    "repetitions": len(valid), "available": int(valid.sum()), "unavailable": int((~valid).sum())}
             for metric in NUMERIC:
                 values = arrays[metric][valid, mi]
@@ -338,18 +371,21 @@ def collect_weighted(manifest, root):
                     mean = float(delta.mean()) if len(delta) else None
                     se = float(delta.std(ddof=1)/np.sqrt(len(delta))) if len(delta)>1 else None
                     paired.append({"outlier_action": record["outlier_action"], "method": geometry["method"],
+                                   "outside_noise_multiplier": noise_multiplier,
                                    "metric": metric, "paired_repetitions": len(delta), "difference": mean,
                                    "se": se, "lower": mean-1.96*se if se is not None else None,
                                    "upper": mean+1.96*se if se is not None else None})
         states.append({"folder": str(folder), "geometry": record["geometry"],
+                       "outside_noise_multiplier": noise_multiplier,
                        "outlier_action": record["outlier_action"],
                        "elapsed_seconds": record["elapsed_seconds"],
-                       "max_ols_beta_absdiff": float(arrays["ols_beta_max_absdiff"].max()),
-                       "max_ols_statistic_absdiff": float(arrays["ols_statistic_max_absdiff"].max())})
+                       "max_ols_beta_absdiff": float(arrays["ols_beta_max_absdiff"].max()) if noise_multiplier == 1 else None,
+                       "max_ols_statistic_absdiff": float(arrays["ols_statistic_max_absdiff"].max()) if noise_multiplier == 1 else None})
     write_rows_csv(project / "summary.csv", rows, list(rows[0]))
     write_rows_csv(project / "paired_differences.csv", paired, list(paired[0]))
     write_rows_csv(project / "companion_policies.csv", policies, list(policies[0]))
-    documentation = Path(__file__).parents[3] / "docs" / "design_weighted_leverage.md"
+    guide = "design_weighted_noise_and_generali.md" if "outside_noise_multipliers" in manifest.payload else "design_weighted_leverage.md"
+    documentation = Path(__file__).parents[3] / "docs" / guide
     (project / "EXPERIMENT.md").write_text(documentation.read_text())
     summary = {"contract_sha256": digest, "contract": contract, "metrics": rows, "conditions": states,
                "inputs": inputs, "coverage_target": "conditional mean residual; not noisy outcomes",
@@ -374,7 +410,7 @@ def build_weighted_launch_plan(manifest, *, runs_root=None, force=False):
     """Use one shared-launcher task per saved moved-point condition."""
     if force:
         raise ValueError("Weighted comparisons preserve completed runs; use a new revision, not --force.")
-    count = len(manifest.payload["source_projects"])
+    count = len(manifest.payload["source_projects"])*len(manifest.payload.get("outside_noise_multipliers", [1.]))
     def task(index, context):
         return run_weighted_condition(manifest, index, context.runs_root)
     def all_tasks(context):

@@ -112,12 +112,16 @@ def _write_outside_noise_report(rows, destination):
     outputs = []
     specs = [("residual_joint", "Joint residual coverage", "joint_coverage_by_outside_noise.pdf"),
              ("outside_residual", "Outside-point residual coverage", "outside_coverage_by_noise.pdf"),
-             ("optimum_full_width", "Mean full envelope width at reference optimum", "reference_width_by_outside_noise.pdf"),
+             ("optimum_full_width", "Mean full envelope width", "reference_width_by_outside_noise.pdf"),
              ("critical", "Mean bootstrap critical value", "quantile_by_outside_noise.pdf"),
              (None, "Joint residual coverage", "coverage_vs_reference_width.pdf")]
     with plt.style.context("default"), plt.rc_context(_STYLE):
         for metric, ylabel, filename in specs:
             fig, axes = plt.subplots(2, 3, figsize=(15, 8), constrained_layout=True)
+            if metric == "optimum_full_width":
+                fig.suptitle("Widths at the quadratic reference optimum")
+            elif metric is None:
+                fig.suptitle("Coverage and width as outside noise increases")
             for ax, action in zip(axes.flat, actions):
                 for method in methods:
                     selected = sorted((r for r in rows if r["method"] == method and r["outlier_action"] == action),
@@ -132,7 +136,7 @@ def _write_outside_noise_report(rows, destination):
                         error = [1.96*r[key+"_se"] for r in selected]
                     ax.errorbar(x, y, yerr=error, marker="o", capsize=3, label=labels[method])
                 ax.set(title=f"Moved action {action:g}", ylabel=ylabel,
-                       xlabel="Outside noise SD multiplier" if metric else "Mean full envelope width at reference optimum")
+                       xlabel="Outside noise SD multiplier" if metric else "Full width at reference optimum")
                 if key in ("residual_joint", "outside_residual"):
                     ax.axhline(.95, color="0.5", linestyle="--")
                     ax.yaxis.set_major_formatter(PercentFormatter(1))

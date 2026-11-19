@@ -12,6 +12,13 @@ The real-data continuation evaluates saved repository policy actions without
 new optimization. Do not mix its transferred widths with the symmetric
 synthetic envelopes. Preserve prior sources via the completed study's snapshot
 and commit `28c921d`; never rewrite historical source contracts.
+The follow-up numerical implementation is pinned at `0e93150`, and both studies
+completed. Its report-only synthetic axis-label fix is indexed in
+`scratch/retired_experiments/design_weighted_noise_report_layout_20261119.json`;
+the separate validation archive index is
+`scratch/retired_experiments/design_weighted_noise_validation_20261119.json`.
+Runtime source snapshots preserve the original reporting file for exact
+collector replay; current plotting helpers can replay saved summary/CSV data.
 
 PR #195 review fixes continue in `worktrees/pr-synthetic-residual-review` on
 `feature/synthetic-envelope-dataset0`. The original

@@ -98,3 +98,43 @@ the moved row, unchanged seed pairing, historical OLS numerical parity,
 complete artifacts and valid vector PDFs. Final source snapshots and provenance
 link scripts, configuration, inputs and figures. Research reporting follows the
 repository research-report skill and uses completed summaries only.
+
+## Completed results and reporting replay
+
+Arrays 29684276 (synthetic) and 29684368 (Generali), with collectors 29684277
+and 29684369, completed all 48,000 synthetic repetitions and eight Generali
+fits. All 192,000 synthetic method evaluations are available. All 28,800
+headline policy coordinates satisfy the 1e-5 gap bound; 465 scalar-refinement
+warnings remain in the original solver records. The 174 focused, integration
+and mathematical-document checks passed, as did the CPU demo.
+
+At moved action 10 with 10x outside SD, primary WLS changes joint residual
+coverage from 60.40% to 92.55% and mean full width at the reference optimum
+from 1.3164 to 0.9717. Primary Generali WLS reduces the spline predictor's
+central logged full width by 1.12%, while GLM increases by 1.09%. Outside and
+full-population widths increase substantially. Neither synthetic residual
+misspecification nor real-data mean coverage is measured here.
+
+Each deliverables folder contains `validation.json`, `execution.json` and a
+checksummed `source_snapshot/index.json`. The paired synthetic baseline agrees
+with the previous weighted study; Generali OLS reproduces the original affine
+fit and width curves. Central/outside evaluation groups use membership at
+logged locations, including when evaluating the saved policy actions.
+
+The final report is shared `results/agent-reports/2026-11-19-outside-noise-and-generali-weighting.md`.
+Validation demo artifacts were generated directly in the scratch-results archive,
+indexed by `scratch/retired_experiments/design_weighted_noise_validation_20261119.json`.
+The initial synthetic width plot had a clipped axis label. Its reporting-only
+replacement shortens the label and retains the exact data and visual style.
+The five initial PDFs, original provenance and original reporting source are
+archived via `scratch/retired_experiments/design_weighted_noise_report_layout_20261119.json`.
+No completed numerical contract was rewritten.
+
+For exact collector replay, restore the sources recorded in the runtime
+snapshot, including the original `wild_reporting.py` for Generali. The current
+reporting source includes only the later synthetic label correction. Plot-only
+replay calls `write_design_weighted_report` on the saved synthetic `summary.json`,
+or `write_generali_weighted_report` on the saved Generali summary and round-trip
+parsed `width_by_action.csv`; neither call fits, samples or optimizes. The
+synthetic coverage-versus-width curves connect noise settings within methods;
+they are not Pareto frontiers for a fixed data-generating process.

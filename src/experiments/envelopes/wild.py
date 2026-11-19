@@ -1,4 +1,4 @@
-"""Fixed-design raw-residual wild bootstrap and linear bands (MATH §7.9)."""
+"""Fixed-design raw-residual wild bootstrap with optional design weights."""
 
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ from .linear import LinearModel, check_linear_containment, features
 
 
 class WildLinearDesign:
-    """Cache OLS geometry and the all-real design-scaled statistic at logged contexts."""
+    """Cache OLS/WLS geometry and the all-real design-scaled statistic at logged contexts."""
 
-    def __init__(self, X, actions, *, action_degree=1, supremum_tolerance=1e-8):
+    def __init__(self, X, actions, *, action_degree=1, supremum_tolerance=1e-8, weights=None):
         X, actions = locations(X, actions)
         if (isinstance(action_degree, bool) or action_degree not in (1, 2)
                 or (action_degree == 2 and X.shape[1] != 0)):
@@ -28,13 +28,22 @@ class WildLinearDesign:
         self.X = np.array(X, copy=True)
         self.design = self.features(X, actions)
         n, p = self.design.shape
+        self.weights = (np.ones(n) if weights is None else
+                        values(weights, n, "weights").copy())
+        if np.any(self.weights <= 0) or np.any(self.weights > 1):
+            raise ValueError("Design weights must lie in (0,1].")
+        self._sqrt_weights = np.sqrt(self.weights)
         if n <= p or np.linalg.matrix_rank(self.design) != p:
             raise ValueError("Wild OLS requires full column rank and n > feature dimension.")
-        self._orthogonal, self._triangular = np.linalg.qr(self.design, mode="reduced")
+        self._orthogonal, self._triangular = np.linalg.qr(
+            self._sqrt_weights[:, None] * self.design, mode="reduced")
+        if np.linalg.matrix_rank(self._triangular) != p:
+            raise ValueError("Weighted design must have full column rank.")
         inverse = solve_triangular(self._triangular, np.eye(p))
         self.covariance = inverse @ inverse.T
         self.leverage = np.sum(self._orthogonal**2, axis=1)
-        for array in (self.X, self.design, self.covariance, self.leverage):
+        for array in (self.X, self.design, self.weights, self._sqrt_weights,
+                      self.covariance, self.leverage):
             array.flags.writeable = False
         if action_degree == 2:
             self._certificate = QuadraticErrorCertificate(self.covariance, 1.)
@@ -61,9 +70,9 @@ class WildLinearDesign:
         return np.column_stack((phi, actions**2)) if self.action_degree == 2 else phi
 
     def fit(self, y):
-        """Fit the auxiliary OLS coefficients using the cached QR factors."""
+        """Fit auxiliary coefficients using the fixed weighted QR factors."""
         y = values(y, len(self.design), "responses")
-        return solve_triangular(self._triangular, self._orthogonal.T @ y)
+        return solve_triangular(self._triangular, self._orthogonal.T @ (self._sqrt_weights*y))
 
     def bootstrap_errors(self, y, multipliers, *, predictor=None):
         """Fit and bootstrap Y-predictor; omitted predictor retains raw-response replay."""
@@ -79,7 +88,8 @@ class WildLinearDesign:
         residuals = y - self.design @ beta
         # This is exactly refitting y*=P beta+residuals*xi on unchanged P.
         errors = solve_triangular(
-            self._triangular, self._orthogonal.T @ (multipliers * residuals).T,
+            self._triangular,
+            self._orthogonal.T @ (multipliers * (self._sqrt_weights*residuals)).T,
         ).T
         return beta, errors
 
@@ -239,6 +249,35 @@ class WildLinearDesign:
             if not result:
                 return False
         return True
+
+    def symmetric_residual_contains(self, beta, residual_truth, critical):
+        r"""Check $$|g|\le|\widetilde g|+w$$ on all context/action fibers."""
+        return self.transferred_contains(beta, np.zeros(self.design.shape[1]),
+                                         residual_truth, critical)
+
+
+def central_design_weights(matrix, trusted, *, tau_multiplier=1.):
+    r"""Cap design contributions using $$w_i=\min(1,\tau/b_i)$$ with trusted weights one."""
+    matrix, trusted = np.asarray(matrix, dtype=float), np.asarray(trusted)
+    if (matrix.ndim != 2 or not np.isfinite(matrix).all()
+            or trusted.dtype != np.bool_ or trusted.shape != (len(matrix),)
+            or not np.isfinite(tau_multiplier) or tau_multiplier < 1):
+        raise ValueError("Require finite features, a boolean trusted mask, and tau_multiplier >= 1.")
+    core = matrix[trusted]
+    if len(core) <= matrix.shape[1] or np.linalg.matrix_rank(core) != matrix.shape[1]:
+        raise ValueError("Trusted design requires full column rank and more rows than features.")
+    q, r = np.linalg.qr(core, mode="reduced")
+    base_tau = float(np.max(np.sum(q*q, axis=1)))
+    tau = float(tau_multiplier * base_tau)
+    if not 0 < tau < 1:
+        raise ValueError("The selected tau must lie in (0,1).")
+    coords = solve_triangular(r.T, matrix.T, lower=True)
+    relative = np.sum(coords*coords, axis=0)
+    weights = np.ones(len(matrix))
+    downweight = ~trusted & (relative > tau)
+    weights[downweight] = tau / relative[downweight]
+    return {"weights": weights, "tau": tau, "base_tau": base_tau,
+            "central_relative_leverage": relative}
 
 
 def residual_radii(residual, width):

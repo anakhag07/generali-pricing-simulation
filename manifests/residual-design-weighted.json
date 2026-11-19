@@ -1,0 +1,27 @@
+{
+  "kind": "wild_bootstrap_envelopes",
+  "study_mode": "design_weighted",
+  "name": "residual-heteroskedastic-leverage-fixed-noise",
+  "revision": "design-weighted-ols",
+  "source_projects": [
+    "residual-leverage-fixed-noise-outlier-3",
+    "residual-leverage-fixed-noise-outlier-10",
+    "residual-leverage-fixed-noise-outlier-20",
+    "residual-leverage-fixed-noise-outlier-40",
+    "residual-leverage-fixed-noise-outlier-100",
+    "residual-leverage-fixed-noise-outlier-1000"
+  ],
+  "tau_multipliers": [1.0, 2.0, 4.0],
+  "repetitions": 2000,
+  "checkpoint_every": 50,
+  "transfer": "symmetric_residual",
+  "companion": {
+    "truth_context": [1.0, -0.5, 0.25],
+    "truth_action": [0.0, 0.5, -0.5],
+    "max_steps": 1000,
+    "gradient_tolerance": 1e-9,
+    "ftol": 1e-14,
+    "gap_tolerance": 1e-5
+  },
+  "launch": {"mode": "local", "array": "condition", "array_max_parallel": 6}
+}

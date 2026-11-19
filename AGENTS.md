@@ -237,6 +237,24 @@ Do not replace the retained comparison variants or change their source contracts
 
 Project context: simulation and optimization repo. Users should be able to specify an experiment config and compare how different gradient methods perform across different objectives and policy types. Primary entry point is `main.py`.
 
+The design-weighted one-point comparison is a `design_weighted` study mode of
+the existing `wild_bootstrap_envelopes` family, configured by
+`manifests/residual-design-weighted.json`. Reusable optional WLS geometry lives
+in `envelopes/wild.py`; `design_weighted_study.py` verifies historical input and
+draw hashes and owns checkpoints/collection, while `design_weighted_companion.py`
+owns repository policy solves and convex gap certificates. Results live in
+`residual-heteroskedastic-leverage-fixed-noise/design-weighted-ols/` under the
+shared results root. All 299 unchanged rows have weight one; only moved row zero
+is downweighted. Tau comes from central design leverage and never from responses.
+Assume linearity of g=f-fhat, not f. Both methods use symmetric residual transfer;
+do not compare these widths/coverage directly with the old asymmetric transfer.
+The labeled quadratic companion changes f and fhat together, leaving g and noise
+unchanged. Its common-reference widths average all repetitions; own-policy
+diagnostics use repetition zero. Every action comes from repository solvers.
+Nonsmooth solver status and the independent strong-convexity gap certificate are
+separate diagnostics; retain unsuccessful scalar refinement records even when
+their endpoints pass the certificate. See `docs/design_weighted_leverage.md`.
+
 ## Core Working Rules
 
 - **Mandatory repository optimizer use for every reported optimum.** Scripts,

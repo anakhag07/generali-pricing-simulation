@@ -61,6 +61,9 @@ def load_manifest(path):
     p = read_json(path)
     if p.get("kind") != MANIFEST_KIND:
         raise ValueError(f"Require kind={MANIFEST_KIND}.")
+    if p.get("study_mode") == "design_weighted":
+        from .design_weighted_study import load_weighted_manifest
+        return load_weighted_manifest(path, p)
     if p.get("study_mode") == "polynomial_residual":
         from .polynomial_study import load_polynomial_manifest
         return load_polynomial_manifest(path, p)
@@ -431,6 +434,9 @@ def collect(manifest, runs_root):
 
 def build_launch_plan(manifest, *, runs_root=None, force=False):
     """Use the existing local/Slurm launcher with checkpointed response repeats."""
+    if manifest.payload.get("study_mode") == "design_weighted":
+        from .design_weighted_study import build_weighted_launch_plan
+        return build_weighted_launch_plan(manifest, runs_root=runs_root, force=force)
     if manifest.payload.get("study_mode") == "polynomial_residual":
         from .polynomial_study import build_polynomial_launch_plan
         return build_polynomial_launch_plan(manifest, runs_root=runs_root, force=force)

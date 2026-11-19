@@ -897,6 +897,76 @@ def _collect_weighted_generali(config, source, config_path, output):
     return summary
 
 
+def _render_weighted_outside(summary_path, output):
+    from experiments.envelopes.wild_reporting import _write_generali_outside_endpoints
+    summary = json.loads(summary_path.read_text())
+    config, contract = summary["config"], summary["contract"]
+    if not config.get("design_weighted") or config["bases"] != ["affine"]:
+        raise ValueError("Outside endpoint replay requires a completed weighted affine study.")
+    records = [file_record(summary_path)]
+    for record in contract["sources"]:
+        if Path(record["path"]).name in ("feature_wild.py", "wild.py"):
+            records.append(file_record(_verify(record, ROOT/"src/experiments/envelopes"/Path(record["path"]).name)))
+    for key in ("residuals", "baseline_fit", "baseline_provenance", "cohort_filter"):
+        if key in contract:
+            records.append(file_record(_verify(contract[key])))
+    arrays, inputs, split, _, _ = _inputs(config, Path(contract["residuals"]["path"]).parent)
+    rows, central = [], None
+    for record in summary["inputs"]:
+        saved = json.loads(_verify(record).read_text())
+        records.append(file_record(_verify(record)))
+        band_path = _verify(saved["fit"]["artifact"])
+        records.append(file_record(band_path))
+        state = _load(band_path)
+        np.testing.assert_array_equal(state["row_indices"], arrays["row_indices"])
+        for key, indices in split.items():
+            np.testing.assert_array_equal(state[key+"_positions"], indices)
+        if central is None:
+            central = state["central_support"]
+        np.testing.assert_array_equal(state["central_support"], central)
+        parts = feature_band_components(_Basis.restore(state).evaluate(inputs[~central]),
+                                        state["beta"], state["triangular"], float(state["critical"]))
+        lower, upper = -parts["radius_lower"], parts["radius_upper"]
+        width = upper-lower
+        if not np.all(np.isfinite(width)):
+            raise ValueError("Nonfinite outside band query; no endpoint report was written.")
+        row = {"model": saved["model"], "method": saved["method"],
+               "tau": saved["fit"]["weighting"]["tau"], "n": len(width),
+               "mean_lower_offset": float(lower.mean()), "mean_upper_offset": float(upper.mean()),
+               "mean_residual_fit": float(parts["residual_fit"].mean()),
+               "mean_full_width": float(width.mean()),
+               **{f"p{p}_full_width": float(np.percentile(width, p)) for p in (50, 90, 99)}}
+        reference = next(r for r in saved["metrics"] if
+                         (r["stage"], r["region"], r["query"]) == ("full", "outside", "logged"))
+        np.testing.assert_allclose(row["mean_full_width"], reference["mean_full_envelope_width"],
+                                   rtol=1e-12, atol=1e-10)
+        np.testing.assert_allclose(row["mean_residual_fit"], reference["mean_residual_fit"],
+                                   rtol=1e-12, atol=1e-10)
+        rows.append(row)
+    expected = {(method, model) for method, _, model in _weighted_tasks(config)}
+    if len(rows) != len(expected) or {(r["method"], r["model"]) for r in rows} != expected:
+        raise ValueError("Require all saved model/method fits for the endpoint comparison.")
+    output.mkdir(parents=True, exist_ok=True)
+    csv_path = output/"outside_logged_envelope_endpoints.csv"
+    pd.DataFrame(rows).to_csv(csv_path, index=False)
+    figure = _write_generali_outside_endpoints(rows, output)
+    write_json_atomic(output/"outside_logged_envelope_provenance.json", {
+        "inputs": records, "outputs": [file_record(csv_path), file_record(figure)],
+        "sources": [file_record(p) for p in (Path(__file__),
+            ROOT/"scratch/plot_generali_profit_residuals.py",
+            ROOT/"src/experiments/envelopes/feature_wild.py",
+            ROOT/"src/experiments/envelopes/wild.py",
+            ROOT/"src/experiments/envelopes/wild_reporting.py")],
+        "evaluation": "Equal-weight average of separately transferred pointwise endpoints; "
+                      f"{int((~central).sum()):,} outside rows at their logged actions, relative to each predictor.",
+        "interpretation": "Not a representative customer's band or a confidence interval for the mean.",
+        "optimization": "none", "fitting": "none; verified saved bands only",
+        "checks": "Saved input hashes, row and split identities, common region mask, finite queries, "
+                  "complete model/method set and parity with saved outside mean widths/residual fits.",
+        "coverage": None})
+    print(f"Outside endpoint display saved to {figure}", flush=True)
+
+
 def run_basis_study(args, argv):
     config_path = args.fit_wild_bases.resolve()
     config = json.loads(config_path.read_text())

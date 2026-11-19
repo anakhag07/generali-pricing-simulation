@@ -193,6 +193,36 @@ def write_generali_weighted_report(summary, curves, destination):
     return outputs
 
 
+def _write_generali_outside_endpoints(rows, destination):
+    names = {"glm": "GLM predictor", "spline_xgb": "Spline/XGBoost predictor"}
+    models = list(dict.fromkeys(row["model"] for row in rows))
+    with plt.style.context("default"), plt.rc_context(_STYLE):
+        fig, axes = plt.subplots(1, len(models), figsize=(12, 5), sharex=True,
+                                 constrained_layout=True, squeeze=False)
+        for ax, model in zip(axes.flat, models):
+            selected = [row for row in rows if row["model"] == model]
+            labels = []
+            for position, row in enumerate(selected):
+                center = row["mean_residual_fit"]
+                ax.errorbar(center, position, xerr=np.array([
+                    [center-row["mean_lower_offset"]], [row["mean_upper_offset"]-center]]),
+                    fmt="o", capsize=3,
+                    label="Mean fitted residual" if position == 0 else None)
+                labels.append("OLS" if row["method"] == "ols" else
+                              rf"WLS, $\tau={row['tau']:.4f}$")
+            ax.axvline(0, color="0.5", linestyle="--", label="Predictor")
+            ax.set_yticks(range(len(selected)), labels)
+            ax.invert_yaxis()
+            ax.set(title=names[model], xlabel="Mean offset from predictor (profit units)",
+                   ylabel="Fitting method")
+            ax.legend()
+        fig.suptitle("Outside trusted region: averaged envelope endpoints at logged actions")
+        path = Path(destination)/"outside_logged_envelope_endpoints.pdf"
+        fig.savefig(path, format="pdf")
+        plt.close(fig)
+    return path
+
+
 def write_leverage_report(summary_paths, destination, *, diagnostics=False) -> Path:
     """Compare fixed-n leverage studies, optionally replaying moved-point bands and radii."""
     summary_paths = list(map(Path, summary_paths))

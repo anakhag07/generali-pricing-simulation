@@ -590,6 +590,8 @@ def main(argv=None):
     parser.add_argument("--fit-wild-linear", type=Path, help="Explicit JSON setup for affine residual fitting and paired wild-bootstrap bands.")
     parser.add_argument("--fit-wild-bases", type=Path, help="JSON setup for the resumable 40/40/20 residual-basis comparison.")
     parser.add_argument("--render-wild", type=Path, help="Replay a completed wild run's saved band coordinates without fitting.")
+    parser.add_argument("--render-weighted-outside", type=Path,
+                        help="Completed weighted summary.json; display outside logged endpoint averages without fitting.")
     parser.add_argument("--optimize-wild", type=Path, help="JSON setup for full-context band averages and repository optimization of personalized lower endpoints.")
     parser.add_argument("--explore-wild", type=Path, help="JSON setup for saved wild-band slices, historical-action groups and empirical feature support.")
     parser.add_argument("--wild-elasticity", action="store_true",
@@ -603,6 +605,17 @@ def main(argv=None):
     add_launch_args(parser)
     parser.set_defaults(array_max_parallel=2)
     args = parser.parse_args(argv)
+    if args.render_weighted_outside:
+        if (args.replay or args.fit_wild_bases or args.fit_wild_linear or args.render_wild
+                or args.optimize_wild or args.explore_wild or args.slide_report or args.explore
+                or args.split_churn or args.render_wild_slices or args.trim_actions
+                or args.central_fraction != 1 or args.wild_action_bounds or args.wild_elasticity
+                or args.wild_elasticity_reference is not None or args.mlp_actions
+                or args.mlp_lower_bands or args.mlp_norm_bands or args.mlp_heldout_residuals):
+            raise ValueError("Outside endpoint replay cannot be combined with another analysis mode.")
+        from scratch.generali_residual_basis_study import _render_weighted_outside
+        _render_weighted_outside(args.render_weighted_outside.resolve(), args.output_dir.resolve())
+        return
     mlp_views = (args.mlp_actions, args.mlp_lower_bands, args.mlp_norm_bands, args.mlp_heldout_residuals)
     if any(mlp_views) and not args.slide_report:
         raise ValueError("MLP report views require --slide-report.")

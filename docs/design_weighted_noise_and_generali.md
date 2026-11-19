@@ -132,9 +132,36 @@ No completed numerical contract was rewritten.
 
 For exact collector replay, restore the sources recorded in the runtime
 snapshot, including the original `wild_reporting.py` for Generali. The current
-reporting source includes only the later synthetic label correction. Plot-only
+reporting source includes the later synthetic label correction and outside
+endpoint display. Plot-only
 replay calls `write_design_weighted_report` on the saved synthetic `summary.json`,
 or `write_generali_weighted_report` on the saved Generali summary and round-trip
 parsed `width_by_action.csv`; neither call fits, samples or optimizes. The
 synthetic coverage-versus-width curves connect noise settings within methods;
 they are not Pareto frontiers for a fixed data-generating process.
+
+## Outside logged endpoint display
+
+The saved Generali cutoffs are 0.0466941476, 0.0933882952 and 0.1867765905.
+Increasing tau gives the outside rows more weight, without changing the trusted
+region. The existing entry point can display all three beside OLS:
+
+```bash
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scratch/plot_generali_profit_residuals.py --render-weighted-outside /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/design-weighted-affine/summary.json --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/design-weighted-affine
+```
+
+`outside_logged_envelope_endpoints.pdf` averages the separately transferred
+lower and upper offsets from each predictor across the same 71,760 outside
+rows, queried at their logged actions. Dots show mean fitted residuals. This
+is neither one customer's band nor a confidence interval for the population
+mean. The accompanying CSV also records median, 90th and 99th percentile full
+widths. All means reproduce the saved evaluation metrics; input hashes, row
+identities, split identities and the common outside mask are checked.
+`outside_logged_envelope_provenance.json` records this additional replay without
+changing completed contracts or fitting, bootstrapping or optimizing again.
+
+Mean outside full widths for OLS and increasing tau are 31.92, 380.06, 273.57,
+199.80 (GLM), and 27.72, 287.45, 207.38, 150.64 (spline/XGBoost), in profit units.
+Cutoffs 0.3736 and 0.7471 are possible further sensitivities, but their bands
+have not been fitted in this report. Width need not be monotone in tau because
+both the residual fit and bootstrap critical value change with the weights.

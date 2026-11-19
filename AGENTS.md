@@ -19,6 +19,14 @@ the separate validation archive index is
 `scratch/retired_experiments/design_weighted_noise_validation_20261119.json`.
 Runtime source snapshots preserve the original reporting file for exact
 collector replay; current plotting helpers can replay saved summary/CSV data.
+The existing Generali entry point's `--render-weighted-outside SUMMARY_JSON`
+adds `outside_logged_envelope_endpoints.pdf`, CSV and separate replay provenance
+to the chosen report folder. It verifies saved fits and reproduces outside
+logged mean widths before averaging separately transferred endpoints. These
+intervals summarize outside rows relative to their predictors; they are not
+individual-customer bands or confidence intervals for a population mean. The
+trusted-region mask stays fixed across tau values. No fitting or optimization
+occurs and completed numerical contracts remain unchanged.
 
 PR #195 review fixes continue in `worktrees/pr-synthetic-residual-review` on
 `feature/synthetic-envelope-dataset0`. The original

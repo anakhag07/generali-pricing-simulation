@@ -9,6 +9,12 @@ from typing import Literal, TypedDict
 DATA_DIR = Path(__file__).parent
 DATASET_FILENAME = "dataset.csv"
 DATASET_PATH = DATA_DIR / DATASET_FILENAME
+# Separate analysis inputs; these do not change the canonical runtime registry.
+CALIBRATION_DATASET_PATH = DATA_DIR / "df_raw_single_year_with_predictions_tp_split.csv"
+CALIBRATION_XGB_ARTIFACT_PATHS: dict[str, Path] = {
+    "acceptance": DATA_DIR / "models" / "calibration-xgb" / "acceptance_model_xgb_calib_split.pkl",
+    "loss": DATA_DIR / "models" / "calibration-xgb" / "financial_loss_model_xgb_calib_split.pkl",
+}
 DATASET_SCHEMA_VERSION = "generali-052726-v1"
 DATASET_SOURCE = "Generali 052726 raw single-year export with separate acceptance/loss artifacts."
 DATASET_DESCRIPTION = (
@@ -210,6 +216,8 @@ DATASET_COLUMN_DESCRIPTIONS: dict[str, str] = {
 
 
 __all__ = [
+    "CALIBRATION_DATASET_PATH",
+    "CALIBRATION_XGB_ARTIFACT_PATHS",
     "ACCEPTANCE_MODEL_ARTIFACTS",
     "ACCEPTANCE_PROBABILITY_COL",
     "ACCEPTANCE_STATE_COLS",

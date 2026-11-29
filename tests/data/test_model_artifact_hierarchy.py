@@ -10,11 +10,12 @@ from data.monotone_spline_xgb import load_monotone_spline_artifact
 MODEL_DIR = DATA_DIR / "models"
 
 
-def test_model_tree_contains_only_three_runtime_families() -> None:
+def test_model_tree_contains_runtime_families_and_calibration_inputs() -> None:
     assert {path.name for path in MODEL_DIR.iterdir()} == {
         "linear",
         "xgb",
         "monotone-spline-xgb",
+        "calibration-xgb",
     }
     assert {path.name for path in (MODEL_DIR / "linear").iterdir()} == {
         "acceptance.pkl",
@@ -28,6 +29,11 @@ def test_model_tree_contains_only_three_runtime_families() -> None:
         "acceptance-curves.npz"
     }
     assert not (DATA_DIR / "model_sources").exists()
+    from data.dataset_metadata import CALIBRATION_XGB_ARTIFACT_PATHS
+
+    assert set((MODEL_DIR / "calibration-xgb").iterdir()) == set(
+        CALIBRATION_XGB_ARTIFACT_PATHS.values()
+    )
 
 
 def test_xgb_runtime_models_are_fold_zero_exports() -> None:

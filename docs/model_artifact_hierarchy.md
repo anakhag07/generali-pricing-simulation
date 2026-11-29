@@ -10,8 +10,11 @@ src/data/models/
 ├── xgb/
 │   ├── acceptance.pkl
 │   └── loss.pkl
-└── monotone-spline-xgb/
-    └── acceptance-curves.npz
+├── monotone-spline-xgb/
+│   └── acceptance-curves.npz
+└── calibration-xgb/  (separate analysis inputs)
+    ├── acceptance_model_xgb_calib_split.pkl
+    └── financial_loss_model_xgb_calib_split.pkl
 ```
 
 `linear` contains the date-free logistic-acceptance and Ridge-loss runtime
@@ -32,3 +35,11 @@ They are bounded in `[0, 1]` and monotone non-decreasing in churn (therefore
 non-increasing in acceptance). Logit-spline, shifted-sigmoid, dated duplicate
 models, conversion-only source pickles, and the old 199-policy comparison
 manifest are not part of the runtime hierarchy.
+
+`calibration-xgb` preserves the two supplied calibration-split artifacts unchanged.
+It is not registered as another runtime model family. Its paths and companion CSV
+are recorded in `data.dataset_metadata`; runtime export `--prune` preserves this
+directory. The original-to-current paths and SHA-256 hashes are recorded in
+[`calibration_xgb_relocation_20261128.json`](../scratch/retired_experiments/calibration_xgb_relocation_20261128.json).
+See the [dataset and model audit](calibration_xgb_verification.md) before using
+these inputs for held-out calibration.

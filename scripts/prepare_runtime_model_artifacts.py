@@ -79,11 +79,13 @@ def _curve_cache_rows(dataset: pd.DataFrame, n_policies: int) -> list[int]:
 
 
 def _prune(output_root: Path, keep: set[Path]) -> None:
+    # Pruning runtime exports must preserve independently supplied calibration inputs.
+    preserved = output_root / "calibration-xgb"
     for path in output_root.rglob("*"):
-        if path.is_file() and path not in keep:
+        if path.is_file() and path not in keep and not path.is_relative_to(preserved):
             path.unlink()
     for path in sorted(output_root.rglob("*"), reverse=True):
-        if path.is_dir() and not any(path.iterdir()):
+        if path.is_dir() and not path.is_relative_to(preserved) and not any(path.iterdir()):
             path.rmdir()
 
 

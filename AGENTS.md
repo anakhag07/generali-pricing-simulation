@@ -1,5 +1,19 @@
 # Agent Instructions
 
+The 2026-11-28 calibration-split CSV/model audit is reproduced by
+`python scratch/verify_calibration_xgb.py`, with one deliverables folder at shared
+`results/calibration-xgb-verification/`. See `docs/calibration_xgb_verification.md`.
+The supplied pickles retain their original filenames and bytes under
+`src/data/models/calibration-xgb/`; their relocation hashes are in
+`scratch/retired_experiments/calibration_xgb_relocation_20261128.json`.
+`dataset_metadata.py` records these analysis paths separately from the three
+runtime model families. Runtime artifact `--prune` must preserve this folder.
+The candidate CSV is a filtered subset, not a drop-in canonical replacement;
+its unlabeled rows must not be interpreted as held out. Preserve the canonical
+CSV and existing model registry. The audit checks policy/start-date keys because
+policy IDs recur and one ID spans train/held-out. Inspect the recorded OOF replay
+discrepancy before treating repository inference as verified training replay.
+
 The user-requested merged-worktree cleanup started on 2026-11-15 and completed on
 2026-11-18 is recorded in `scratch/retired_experiments/worktrees_20261115.json`.
 The index records removal of eight worktrees and eight merged local branches,
@@ -1807,7 +1821,7 @@ exclude `tests/objective/test_jax_prepared_glm*`, `tests/optimization/test_jax_*
 | `test_feature_processor.py` | Centering, sphering, PCA whitening, inverse transform, categorical encoding |
 | `test_model_artifact_inference.py` | GLM/XGB artifact inference and model-based objective smoke tests on canonical rows |
 | `test_monotone_spline_xgb.py` | Array-only round-trip, probability/monotonicity validation, cached derivatives, and raw-XGB fallback |
-| `test_model_artifact_hierarchy.py` | Three-family directory contract, fold-0 lineage, and monotone-wrapper base hash |
+| `test_model_artifact_hierarchy.py` | Three runtime families plus separate calibration inputs, fold-0 lineage, and monotone-wrapper base hash |
 
 #### `tests/experiments/`
 | Test File | Area |

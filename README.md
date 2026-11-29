@@ -430,13 +430,19 @@ Real-data source rows now live in the canonical `src/data/dataset.csv` file,
 with schema/path metadata tracked in `src/data/dataset_metadata.py`. The current
 canonical CSV is the 052726 raw single-year export; both GLM/linear and XGB
 real-data loaders sample complete eligible rows from it.
-Model artifacts live under exactly `src/data/models/linear/`,
+Runtime model artifacts live under `src/data/models/linear/`,
 `src/data/models/xgb/`, and `src/data/models/monotone-spline-xgb/`. See the
 [model artifact hierarchy](docs/model_artifact_hierarchy.md) for lineage and
 fold selection and wrapper composition. Rebuild the hierarchy with
 `python scripts/prepare_runtime_model_artifacts.py ... --fold 0 --prune`.
 Runtime artifact names are date-free; each pickle records its source CV filename,
 SHA-256, and selected fold as metadata.
+The separately supplied calibration-split XGBoost models live in
+`src/data/models/calibration-xgb/`, with their original filenames. They and
+`src/data/df_raw_single_year_with_predictions_tp_split.csv` are analysis inputs,
+separate from the runtime model registry. See the
+[calibration audit](docs/calibration_xgb_verification.md) for dataset differences,
+split checks, inference limitations, and the reproducible analysis command.
 The objective keeps raw CSV X rows at the optimization boundary and reuses each
 artifact's saved `FeatureProcessor` internally. The 052726 classifiers expose
 class-1 probability as direct `p_accept(x, u)`, not churn probability.
@@ -834,23 +840,20 @@ with the observed GLM acceptance floor and a default 500-step cap. It accepts th
 shared launch flags; `--launch slurm --array` runs one `(pca_dim, policy_class,
 seed)` condition per array task.
 
-To compare a candidate real-data CSV and its XGBoost artifacts with the
-canonical dataset plus current GLM/XGBoost/spline models, use:
+To audit the supplied calibration-split CSV and XGBoost artifacts against the
+canonical dataset, use:
 
 ```bash
-python scripts/analyze_real_data_model_artifacts.py \
-  --candidate-dataset /path/to/df_raw_single_year_with_predictions_tp.csv \
-  --candidate-artifact-dir /path/to/model_processing/artifacts
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scratch/verify_calibration_xgb.py
 ```
 
-The analysis uses stored out-of-fold metrics as its primary performance
-evidence and a deterministic 20,000-row common sample for descriptive
-prediction and counterfactual-action diagnostics. It compares the portable
-logit-spline and monotone-PCHIP cohorts through their runtime NPZ interfaces;
-the retired shifted-sigmoid wrapper is not loaded. Outputs include seven CSV
-tables, three diagnostic plots, and `eda_summary.md` under a timestamped
-`results/real-data-model-eda/` directory. This is analysis-only tooling: it
-does not copy artifacts or change the runtime model registry.
+The deterministic audit checks every retained original value, split membership,
+ID overlap, missingness, saved out-of-fold metrics, and model prediction replay.
+Tables, input/source hashes, and `summary.json` live in the shared
+`results/calibration-xgb-verification/` folder; the driver refuses to overwrite
+completed outputs. See the [audit findings](docs/calibration_xgb_verification.md)
+for the filtered dataset and unresolved OOF/export discrepancy. This is analysis
+tooling and does not fit models or change the runtime model registry.
 
 To query the existing acceptance model at fixed constant actions without
 running optimization, use:

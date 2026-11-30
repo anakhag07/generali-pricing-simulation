@@ -83,12 +83,14 @@ class WildLinearDesign:
         ).T
         return beta, errors
 
-    def statistics(self, errors):
-        """Return all-real statistics, using certified upper bounds for quadratic features."""
+    def statistics(self, errors, *, action_bounds=None):
+        """Return simultaneous statistics on the whole line or a bounded affine interval."""
         errors = np.asarray(errors, dtype=float)
         if (errors.ndim != 2 or errors.shape[1] != self.design.shape[1]
                 or not np.isfinite(errors).all()):
             raise ValueError("Coefficient errors must have finite shape (B,p).")
+        if action_bounds is not None:
+            return self._bounded_statistics(errors, action_bounds)
         if self.action_degree == 2:
             return self.statistic_bounds(errors)[:, 1]
         intercepts = errors[:, :-1] @ self._contexts.T
@@ -98,6 +100,40 @@ class WildLinearDesign:
         squared = intercepts**2 / self._schur
         squared += errors[:, -1, None]**2 / self._action_variance
         return np.sqrt(np.max(squared, axis=1))
+
+    def _bounded_statistics(self, errors, action_bounds):
+        bounds = np.asarray(action_bounds, dtype=float)
+        if (self.action_degree != 1 or bounds.shape != (2,)
+                or not np.isfinite(bounds).all() or bounds[0] >= bounds[1]):
+            raise ValueError("Bounded statistics require affine features and finite low < high.")
+        # QR coordinates retain a positive sum of squares, including near a
+        # fiber's minimum norm; no covariance subtraction or clipping is used.
+        phi0 = np.column_stack((self._contexts, np.zeros(len(self._contexts))))
+        v = solve_triangular(self._triangular.T, phi0.T, lower=True).T
+        t = solve_triangular(self._triangular.T, np.eye(self.design.shape[1])[-1], lower=True)
+        C = float(t @ t)
+        B = v @ t
+        center = B / C
+        orthogonal = v - center[:, None] * t
+        schur = np.einsum("ij,ij->i", orthogonal, orthogonal)
+        A = schur + C * center**2
+        if not np.isfinite(A).all() or C <= 0 or np.any(schur <= 0):
+            raise ValueError("Numerically singular bounded affine geometry.")
+        result = []
+        for start in range(0, len(errors), 128):
+            block = errors[start:start + 128]
+            c, d = block[:, :-1] @ self._contexts.T, block[:, -1, None]
+            def ratio(a):
+                return np.abs(c + d*a) / np.sqrt(schur + C*(a + center)**2)
+            largest = np.maximum(ratio(bounds[0]), ratio(bounds[1]))
+            denominator = d*B - c*C
+            stationary = np.full_like(c, np.inf)
+            np.divide(c*B - d*A, denominator, out=stationary, where=denominator != 0)
+            interior = (stationary >= bounds[0]) & (stationary <= bounds[1])
+            candidate = np.where(interior, stationary, bounds[0])
+            largest = np.maximum(largest, ratio(candidate))
+            result.append(np.max(largest, axis=1))
+        return np.concatenate(result) if result else np.empty(0)
 
     def statistic_bounds(self, errors):
         """Bracket quadratic suprema; affine entries repeat the coefficient statistic."""

@@ -1288,6 +1288,50 @@ reports introduce no stochastic process, optimizer, interpolation rule, or
 new confidence guarantee. Saved report data records source provenance,
 repetition selection, action window, selected rows, and the plotted arrays.
 
+### 7.9a Supplied held-out affine OLS on a bounded action interval
+
+The Generali held-out revision uses ordinary OLS, W=I, on all 4,999 eligible
+held-out observations, including 115 logged actions outside [-0.1,0.2]. The
+observed design and target query interval are different objects. The residual
+response is R=Y-fhat, where Y=(1-is_churn)((1+a)P-Y_G_Loss), and fhat is
+the supplied frozen acceptance probability times ((1+a)P-predicted_loss).
+The twelve basis terms are intercept, ten saved-preprocessor numerical context
+features, and action. QR fitting uses no weights, ridge term or HC adjustment.
+
+For coefficient error e, write the numerator on context i as c_i+d a and the
+squared QR norm as A_i+2 B_i a+C a². On [l,h], the absolute standardized
+error attains its maximum at an endpoint or at the nonzero stationary point
+$$
+a_i=(c_i B_i-d A_i)/(d B_i-c_i C).
+$$
+Evaluate this point only if its denominator is nonzero and it belongs to [l,h].
+Zeros of the numerator are minima (or the whole fiber is zero). Constant-ratio
+cases are already represented by the endpoints. Evaluate the geometric norm
+as a sum of squares in QR coordinates, never clamp negative quadratic values.
+The supremum is the largest of these continuous fiber statistics across all
+4,999 contexts. This statistical calibration is not policy optimization.
+Use B=1999 independent raw-residual Rademacher draws and q=T_(1900), then
+b=q s, r_lower=[b-gtilde]_+, r_upper=[b+gtilde]_+. Transfer each context's
+endpoints before averaging. This is the pessimistic-optimization chapter's
+asymmetric transfer; the confidence-band chapter states the symmetric alternative.
+
+The shared policy is softmax-linear over all nineteen artifact-processed state
+features, with the existing no-PCA policy standardization/sphering fitted only
+on these held-out contexts. Bounds are [-0.1,0.2] and initial action is .08.
+Minimize negative mean nominal profit or asymmetric lower profit under the
+unchanged predicted-acceptance floor 0.8837987691265365. The start's acceptance
+is 0.8808195087451366 and is infeasible. Both the objective and constraint
+Jacobians use the repository's two-sided parameter-space Stein estimator
+(sigma=.05, 50 directions) with independent streams derived from root 20261129.
+The two runs reset corresponding streams, use identical preprocessing and
+contexts, and run trust-constr for at most 1000 iterations with gtol=1e-6 and
+initial constraint penalty 1. No global-optimality or pointwise-regret claim is
+made for this constrained shared-policy extension. Frozen trees and exact affine
+bands are queried directly off-grid; display curves are visualization only.
+The conditional nominal 95% interpretation assumes the residual/noise model;
+there is no empirical coverage estimate or separate validation cohort. The
+supplied model/OOF provenance discrepancy remains unresolved.
+
 ### 7.9 Fixed-design wild bootstrap with a bounded GP variance profile
 
 The `wild_bootstrap_envelopes` study compares thesis sections 1.2 and 1.3

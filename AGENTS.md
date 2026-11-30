@@ -11,6 +11,14 @@ Numerical source snapshots and hashes are immutable after preparation. Reports
 only replay stored arrays. Failed/limited solver outcomes remain reported;
 interruptions require explicit archival/restart provenance. See
 `docs/generali_heldout_ols.md` and MATH §7.9a. Existing defaults are unchanged.
+The completed production run uses numerical commit `9ad0884` and shared
+`results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/`. Both endpoints
+are independently feasible but terminated on xtol with large optimality measures;
+the lower run even exceeds the nominal run's nominal profit. Do not describe
+these as global optima or gradient-converged solutions. All 95 focused/math tests,
+the synthetic demo, exact pilot-prefix replay and guarded report replay passed.
+Pilot/collector-report archives are indexed by
+`scratch/retired_experiments/heldout_ols_stein_20261129.json`.
 
 The 2026-11-28 calibration-split CSV/model audit is reproduced by
 `python scratch/verify_calibration_xgb.py`, with one deliverables folder at shared

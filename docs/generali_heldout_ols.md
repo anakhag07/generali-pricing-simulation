@@ -114,3 +114,38 @@ Completed pilots and their launcher records were moved unchanged to
 The [relocation index](../scratch/retired_experiments/heldout_ols_stein_20261129.json)
 records every old/new path and checksum and the retained synthetic demo. Resolve
 historical pilot references through this index; completed provenance is unchanged.
+
+## Completed paired run
+
+Production array 31029839 and collector 31029840 completed without interruptions
+or solver restarts. Numerical sources are pinned to commit `9ad0884`, with exact
+snapshots in the deliverables' `sources/` directory. Later commits add validation
+and documentation only; numerical source hashes still resolve unchanged.
+
+| Optimized objective | Nominal mean profit | Lower mean profit | Mean acceptance | Mean action | Iterations | Runtime |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal | 116.280398 | 94.686849 | 89.449837% | 0.079242 | 218 | 634.44 s |
+| Asymmetric lower | 117.350867 | 95.226995 | 88.676641% | 0.084369 | 148 | 405.61 s |
+
+Both independent acceptance checks pass the exact 88.3798769% floor with zero
+violation. Both solvers returned success on `xtol`, rather than achieving the
+gradient tolerance: final optimality measures are 2.78957 and 0.93562, with
+objective-gradient norms 11.10568 and 1.34872. Preserve this distinction.
+The lower-objective run also achieves higher nominal profit than the nominal
+run; these locally obtained endpoints do not establish ordering of the true
+optimized objectives or demonstrate that the nominal objective was solved well.
+
+The four report CSVs are byte-identical under guarded replay with fitting,
+model evaluation and optimization disabled. All three PDFs open, contain no
+raster images, and render identically to the archived initial collector report.
+They were visually inspected for readable, complete labels. Rendering checks
+used memory only and saved no raster previews. The collector's original report
+and its checksums are retained in the same relocation index under
+`scratch-results/heldout-ols-stein-20261129/collector-report/`.
+
+Current deliverables include `paired_policy_metrics.csv`, `policy_actions.csv`,
+`policy_action_histograms.csv`, `context_averaged_envelopes.csv`, the three
+corresponding vector PDFs, `calibration.npz`, per-policy NPZ/JSON/JSONL traces,
+`contract.json`, `validation.json`, and the retained approved plan. All 4,999
+contexts enter every reported metric and curve. The exact input CSV and model
+files remain in the canonical checkout, verified by the contract's hashes.

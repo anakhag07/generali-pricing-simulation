@@ -61,6 +61,67 @@
           "bytes": 3061
         }
       ]
+    },
+    {
+      "old_root": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129",
+      "new_root": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report",
+      "reason": "Preserve initial collector report before required guarded saved-artifact replay",
+      "files": [
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/context_averaged_envelopes.csv",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/context_averaged_envelopes.csv",
+          "sha256": "d9d7d00604d991eb62aee98f4fb3a933bf07f4d1b3477fb2ad0ff0cd421e799a",
+          "bytes": 39368
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/paired_policy_metrics.csv",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/paired_policy_metrics.csv",
+          "sha256": "b0479dc7601c7be13286c660f89191df2d4f1c44fabf2b8d95228326c25021f3",
+          "bytes": 523
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/policy_actions.csv",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/policy_actions.csv",
+          "sha256": "201fd1d7c26a1196fab0e553bc96a0765efff3813a0b019a9e8eea044112ffa2",
+          "bytes": 333999
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/policy_action_histograms.csv",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/policy_action_histograms.csv",
+          "sha256": "1e505cc28afbba7dcb9d8a3ea40f0ad66e782c8fd18a72bf68d851ec98430f63",
+          "bytes": 3066
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/context_averaged_envelopes.pdf",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/context_averaged_envelopes.pdf",
+          "sha256": "d2f0b90c810df8407664be4886e4092fbdc5c6b8c0721b1483fcf6d60d4000ed",
+          "bytes": 19311
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/policy_action_distributions.pdf",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/policy_action_distributions.pdf",
+          "sha256": "23c0b28c72202a636364075e44311975f7bee782fb41f63066f32f93e31966ad",
+          "bytes": 15270
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/paired_policy_metrics.pdf",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/paired_policy_metrics.pdf",
+          "sha256": "d45f2072a844669479b5d8923bd4f20194bc8a2a85c528ed5d350cae41f84fcc",
+          "bytes": 17327
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/summary.json",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/summary.json",
+          "sha256": "90300457206f9bef3de0bf8babebf917a3906401afbba082f66e088b13d25349",
+          "bytes": 7096
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/report_checksums.json",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/collector-report/report_checksums.json",
+          "sha256": "bfc6c14e4efacd70dae3fb14d2b05255e1571b324a1abb20ebfbdf4801a53783",
+          "bytes": 5137
+        }
+      ]
     }
   ],
   "retained_demo": [

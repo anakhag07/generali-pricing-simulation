@@ -1,0 +1,93 @@
+# Held-out ordinary OLS bands and constrained Stein policies
+
+This is the supplied-data revision of `glm-spline-profit-dispersion`, configured
+by `scratch/generali_heldout_ols.json` and invoked through the existing
+`scratch/plot_generali_profit_residuals.py` entry point. Current deliverables are
+at `/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/`.
+The isolated source worktree is `worktrees/feature-heldout-ols-stein`.
+
+Only the 4,999 eligible `held_out` rows enter fitting, preprocessing, bootstrap,
+optimization and reporting. Exclude the single held-out ID also appearing in
+`train`; missing split labels are never interpreted as held out. Row keys are
+`(id,start_date)` and candidate CSV positions are retained. Keep all 115 logged
+actions outside the policy interval in the observed OLS design. No trimming,
+new train/test split, CSV OOF predictions, or model refitting is performed.
+
+The frozen acceptance and loss artifacts are explicitly selected under
+`src/data/models/calibration-xgb/`. Saved preprocessors define their features.
+The residual basis is intercept, ten processed numerical acceptance context
+features, and action. Fit `Y-fhat` by QR ordinary OLS with `weighting="none"`:
+no weights, tau, ridge or leverage correction. The bootstrap uses 1,999
+independent rowwise Rademacher draws with raw fitted residuals and fixed design.
+`WildLinearDesign.statistics(..., action_bounds=(-.1,.2))` evaluates the exact
+continuous affine statistic at endpoints and admissible stationary points.
+The 95% critical value is the 1,900th smallest statistic, with no interpolation.
+Save Q, R, coefficients, residuals, leverage, signs, errors, statistics and RNG.
+See MATH §7.9a for the formula and degeneracies. Grid curves are visualization
+only, and neither coefficient norms nor whole-line statistics calibrate this run.
+
+Use `r_lower=[q*s-gtilde]+` and `r_upper=[q*s+gtilde]+`; average the separately
+transferred endpoints over all contexts. This asymmetric transfer follows the
+pessimistic-optimization chapter. The confidence-band chapter currently states
+the symmetric alternative; this implementation does not edit the thesis.
+
+Both objectives share the existing softmax-linear policy: all nineteen saved
+artifact-processed state features, standardization and sphering fitted on the
+4,999 rows, no PCA truncation, an internal intercept, and bounds [-.1,.2]. This
+matches the existing `no_pca` policy construction. The policy's preprocessing
+is independent of the twelve-dimensional residual basis and is shared exactly
+between the two optimizations. Tree inference caches transformed features and
+action-independent loss but evaluates the actual frozen trees at every action.
+The affine bands are evaluated analytically at every query, without interpolation.
+
+The initial policy emits .08. Its acceptance is 0.8808195087451366, below the
+fixed floor 0.8837987691265365 (88.37987691265365%). That floor is the float64
+mean supplied-model acceptance at the same rows' logged actions. Preserve the
+infeasible start; `trust-constr` is allowed to seek feasibility. Both Jacobians
+use the repository two-sided Gaussian Stein estimator in parameter space with
+sigma=.05 and 50 directions. Minimize negative mean nominal or asymmetric lower
+profit, with 1,000 iterations, gtol=1e-6 and initial constraint penalty 1.
+All perturbed policies remain bounded. The repository trace's usual diagnostic
+RNG advances are retained and its full states saved.
+
+`derive_seed(20261129, "heldout-ols:<name>")` owns three independent streams:
+`bootstrap`, `objective_gradient`, and `constraint_gradient`. Nominal/lower runs
+start from the same corresponding gradient states. Initialization is constant,
+and full-batch contexts and preprocessing are deterministic. Five-iteration
+pilots reset the same streams; production restarts at the original .08 policy,
+not at pilot endpoints. Record pilot costs before sizing production resources.
+
+From the isolated checkout, activate `simulation_env` and limit CPU threads:
+
+```bash
+conda activate simulation_env
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python scratch/plot_generali_profit_residuals.py --heldout-ols scratch/generali_heldout_ols.json --heldout-stage prepare --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129
+python scratch/plot_generali_profit_residuals.py --heldout-ols scratch/generali_heldout_ols.json --heldout-stage pilot --launch local --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129
+python scratch/plot_generali_profit_residuals.py --heldout-ols scratch/generali_heldout_ols.json --heldout-stage optimize --launch slurm --array --array-max-parallel 2 --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129
+python scratch/plot_generali_profit_residuals.py --heldout-ols scratch/generali_heldout_ols.json --heldout-stage report --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129
+```
+
+Preparation refuses nonempty destinations. Numerical tasks require unchanged
+saved source hashes and inputs, and skip already completed matching artifacts.
+Every callback appends theta, objective, acceptance, constraint violation,
+gradient norm and both RNG states. Interrupted or live runs cannot be silently
+resumed; retain their trace, archive it with a relocation record, and explicitly
+record any solver restart before a fresh run. Completed failures and iteration
+limits remain valid recorded outcomes, never replacement policies. Independent
+raw-frame inference checks final acceptance separately from solver success;
+strict feasibility uses the actual floor without relaxation or tolerance.
+
+The report stage verifies saved artifacts and only renders stored curves and
+policy metrics/actions to CSV and vector PDF. It does not load models, fit or
+optimize. Contract source snapshots retain numerical provenance; reporting source
+provenance is separate. Archive pilot and interrupted artifacts with checksums
+under shared `scratch-results/` before handoff and retain one current directory.
+
+This is conditional analysis of the supplied frozen models. Their unresolved
+OOF/export discrepancy remains documented in `docs/calibration_xgb_verification.md`.
+There is no separate validation cohort, verified counterfactual truth, empirical
+coverage result, or global-optimality certificate. Nominal 95% interpretation
+depends on the thesis's residual-model and noise assumptions. A constrained
+shared-policy extension does not inherit its individual-action pointwise regret
+statement unchanged.

@@ -145,6 +145,11 @@ horizontal axis with separate vertical scales. The current thesis note is
 
 ### Generali residual diagnostics
 
+The supplied held-out OLS revision uses only 4,999 held-out rows, continuous
+bounded-action wild calibration and paired constrained Stein policies. See
+[the execution and replay guide](docs/generali_heldout_ols.md) for the explicit
+prepare, pilot, optimize and report stages on the existing diagnostic entry point.
+
 The residual-basis study compares affine, quadratic, cubic and frozen learned
 MLP features with a shared 40/40/20 split and unchanged 20k policy optimization.
 See [the study protocol](docs/generali_residual_basis_study.md) for execution and

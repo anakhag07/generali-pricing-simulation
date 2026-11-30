@@ -1,5 +1,17 @@
 # Agent Instructions
 
+The supplied held-out OLS/Stein revision is `scratch/generali_heldout_ols.json`,
+using the existing residual entry point's `--heldout-ols` and explicit stage.
+Its companion `scratch/generali_heldout_ols.py` retains only the 4,999 eligible
+held-out rows, including 115 outside-bound logged actions. It uses supplied
+models, ordinary QR OLS, bounded `WildLinearDesign.statistics(action_bounds=...)`,
+asymmetric transfer and repository parameter-space Stein for both objective and
+constraint Jacobians. The .08 start is infeasible; never relax the exact floor.
+Numerical source snapshots and hashes are immutable after preparation. Reports
+only replay stored arrays. Failed/limited solver outcomes remain reported;
+interruptions require explicit archival/restart provenance. See
+`docs/generali_heldout_ols.md` and MATH §7.9a. Existing defaults are unchanged.
+
 The 2026-11-28 calibration-split CSV/model audit is reproduced by
 `python scratch/verify_calibration_xgb.py`, with one deliverables folder at shared
 `results/calibration-xgb-verification/`. See `docs/calibration_xgb_verification.md`.

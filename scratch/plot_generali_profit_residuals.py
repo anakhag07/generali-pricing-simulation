@@ -589,6 +589,9 @@ def main(argv=None):
     parser.add_argument("--split-churn", action="store_true", help="Split saved residuals by true is_churn, showing full and within-group central-95% histograms.")
     parser.add_argument("--fit-wild-linear", type=Path, help="Explicit JSON setup for affine residual fitting and paired wild-bootstrap bands.")
     parser.add_argument("--fit-wild-bases", type=Path, help="JSON setup for the resumable 40/40/20 residual-basis comparison.")
+    parser.add_argument("--heldout-ols", type=Path, help="Supplied held-out CSV/model OLS and paired constrained Stein setup.")
+    parser.add_argument("--heldout-stage", choices=("prepare", "pilot", "optimize", "report"),
+                        help="Explicit held-out operation; report only replays saved artifacts.")
     parser.add_argument("--render-wild", type=Path, help="Replay a completed wild run's saved band coordinates without fitting.")
     parser.add_argument("--optimize-wild", type=Path, help="JSON setup for full-context band averages and repository optimization of personalized lower endpoints.")
     parser.add_argument("--explore-wild", type=Path, help="JSON setup for saved wild-band slices, historical-action groups and empirical feature support.")
@@ -603,6 +606,19 @@ def main(argv=None):
     add_launch_args(parser)
     parser.set_defaults(array_max_parallel=2)
     args = parser.parse_args(argv)
+    if args.heldout_ols:
+        if (args.heldout_stage is None or args.replay or args.slide_report or args.fit_wild_linear
+                or args.fit_wild_bases or args.optimize_wild or args.render_wild or args.explore_wild
+                or args.render_wild_slices or args.explore or args.split_churn or args.trim_actions
+                or args.central_fraction != 1 or args.wild_action_bounds or args.wild_elasticity
+                or args.wild_elasticity_reference is not None or any((args.mlp_actions,
+                    args.mlp_lower_bands, args.mlp_norm_bands, args.mlp_heldout_residuals))):
+            raise ValueError("--heldout-ols requires its explicit stage and no other analysis mode.")
+        from scratch.generali_heldout_ols import run_heldout_study
+        run_heldout_study(args, list(sys.argv[1:] if argv is None else argv))
+        return
+    if args.heldout_stage:
+        raise ValueError("--heldout-stage requires --heldout-ols.")
     mlp_views = (args.mlp_actions, args.mlp_lower_bands, args.mlp_norm_bands, args.mlp_heldout_residuals)
     if any(mlp_views) and not args.slide_report:
         raise ValueError("MLP report views require --slide-report.")

@@ -148,3 +148,20 @@ def test_repository_solver_receives_stein_constraint_and_infeasible_start():
     _, trace = optimizer.solve(np.array([.4, 0., 0.]))
     assert not trace.optimizer_success
     assert trace.constraint_violation > 0
+
+
+def test_actual_constrained_solver_replays_from_corresponding_seed_states():
+    runs = []
+    for _ in range(2):
+        objective, X = _objective('asymmetric_lower')
+        rng = np.random.default_rng(47)
+        optimizer = Optimization(objective, X, SteinDifferenceGradient(), algorithm='trust-constr',
+            t_steps=5, n_grad_samples=50, sigma=.05, gradient_rng=rng,
+            grad_norm_tol=1e-6, initial_constr_penalty=1.)
+        theta, trace = optimizer.solve(np.array([.4, 0., 0.]))
+        runs.append((theta, trace, deepcopy(rng.bit_generator.state),
+                     deepcopy(objective.constraint_estimator.rng.bit_generator.state)))
+    np.testing.assert_array_equal(runs[0][0], runs[1][0])
+    np.testing.assert_array_equal(runs[0][1].theta_values, runs[1][1].theta_values)
+    np.testing.assert_array_equal(runs[0][1].objective_values, runs[1][1].objective_values)
+    assert runs[0][2:] == runs[1][2:]

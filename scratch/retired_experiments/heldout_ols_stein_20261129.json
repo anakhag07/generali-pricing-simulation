@@ -1,0 +1,78 @@
+{
+  "reason": "Completed five-iteration pilots archived after measured production sizing; synthetic demo retained in scratch-results. Original artifact bytes/provenance preserved.",
+  "live_work_check": "Pilot local process exited successfully before movement; production array 31029839 uses separate policies directories, which are unchanged.",
+  "relocations": [
+    {
+      "old_root": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/pilot",
+      "new_root": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilots",
+      "files": [
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/pilot/asymmetric_lower/policy.npz",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilots/asymmetric_lower/policy.npz",
+          "sha256": "fa21a8093635bec923bcd5f6d07b37e7bd0a36f89de008ab74ce2eb470820f89",
+          "bytes": 184832
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/pilot/asymmetric_lower/summary.json",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilots/asymmetric_lower/summary.json",
+          "sha256": "68a461eef77ee7a1ae3ebfc07e7372f589719e33059d529201e40ee887ce8d61",
+          "bytes": 2789
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/pilot/asymmetric_lower/trace.jsonl",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilots/asymmetric_lower/trace.jsonl",
+          "sha256": "a813839bfbdebbff77502b93d2c76af9fc896b30113e2575ba292479d2e6f8e0",
+          "bytes": 6102
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/pilot/nominal/policy.npz",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilots/nominal/policy.npz",
+          "sha256": "da84768b33d2af7908105be650e0e768a1a971e2f9465da1833e6f1020c38ebc",
+          "bytes": 184632
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/pilot/nominal/summary.json",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilots/nominal/summary.json",
+          "sha256": "85873857bf11dcedd5d013aaf02c08ef337c2459351ccea3b45d147856aa7f35",
+          "bytes": 2746
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/pilot/nominal/trace.jsonl",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilots/nominal/trace.jsonl",
+          "sha256": "d101158f956b99470fe7e281593f9ea57fd339fdae06c037d1f36c3307ae320c",
+          "bytes": 6120
+        }
+      ]
+    },
+    {
+      "old_root": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/launch/heldout-ols-pilot",
+      "new_root": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilot-launch",
+      "files": [
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/launch/heldout-ols-pilot/sweeps/heldout-pilot/tasks/task_000.json",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilot-launch/sweeps/heldout-pilot/tasks/task_000.json",
+          "sha256": "e833f6532abfbf75876c6e6bd6883b7f56f40afd3da89ee2c272a5be35440b87",
+          "bytes": 3018
+        },
+        {
+          "old_path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/launch/heldout-ols-pilot/sweeps/heldout-pilot/tasks/task_001.json",
+          "new_path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/pilot-launch/sweeps/heldout-pilot/tasks/task_001.json",
+          "sha256": "26a0aa112bc0052fcfdd569200a82056f3303ca41c96de9e649ee846f06ec57d",
+          "bytes": 3061
+        }
+      ]
+    }
+  ],
+  "retained_demo": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-validation/demo/planted_logistic_base__20261129_232350/plots/optimization/steps.csv",
+      "sha256": "0e7947e0a7897590d351cdcdddcede89df42c2ab45209f8ede042792351d009d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-validation/demo/planted_logistic_base__20261129_232350/summary.json",
+      "sha256": "8c4ae470491c5fd558c67371c7deb6c1c0b54e5fae326d0ffa43080594930ee8"
+    }
+  ],
+  "production_directory": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/heldout-ols-stein-20261129",
+  "recovery": "Resolve historical pilot paths using old_path/new_path mappings; do not rewrite completed contracts or summaries."
+}

@@ -91,3 +91,26 @@ coverage result, or global-optimality certificate. Nominal 95% interpretation
 depends on the thesis's residual-model and noise assumptions. A constrained
 shared-policy extension does not inherit its individual-action pointwise regret
 statement unchanged.
+
+## Implementation validation and pilot provenance
+
+The 95 distinct focused and math-document tests passed, including actual
+constrained-solver deterministic replay, independent polynomial-root statistics,
+OLS/bootstrap refits, transfer signs, cohort exclusion, bounded queries and
+constraint-gradient stream routing. The small synthetic `main.py --launch local`
+smoke passed. The math-rendering check used the existing Markdown development
+dependency from a temporary test-only directory; production dependencies were
+unchanged. API pages were regenerated for the updated affine statistic.
+
+The actual dataset's QR reconstruction maximum error was 1.33e-14; independent
+bootstrap refits agreed within 1.04e-13. Maximum leverage was 0.0822335 and the
+critical value was 327.29634809381054. Exactly 1,899 statistics lie below it.
+The five-iteration nominal/lower pilots took 17.69/16.21 seconds. Production's
+first five iterations reproduced both pilot parameter traces and RNG states
+exactly. Pilot extrapolation selected one CPU, 2 GB and three hours per task.
+
+Completed pilots and their launcher records were moved unchanged to
+`/home/anakhag/projects/generali-pricing/scratch-results/heldout-ols-stein-20261129/`.
+The [relocation index](../scratch/retired_experiments/heldout_ols_stein_20261129.json)
+records every old/new path and checksum and the retained synthetic demo. Resolve
+historical pilot references through this index; completed provenance is unchanged.

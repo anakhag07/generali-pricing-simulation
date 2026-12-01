@@ -361,10 +361,15 @@ def _report(config, output):
             # Preserve the earlier median-sensitivity individual-customer view.
             fig, axes = plt.subplots(1,3,figsize=(13,4.5),constrained_layout=True)
             for ax,name,i in zip(axes,("Low","Medium","High"),state["representatives"]):
-                ax.plot(grid,state["profit_curves"][:,i],label="Predicted profit")
-                ax.scatter(policy["actions"][i],policy["nominal"][i],color="C1",label="Optimized price",zorder=3)
+                # Raw-tree jumps may fall between display grid points. Include the
+                # exact saved queries at both prices; sorting only draws the curve.
+                display_actions = np.r_[grid, policy["actions"][i], state["historical_actions"][i]]
+                display_profit = np.r_[state["profit_curves"][:,i], policy["nominal"][i], state["historical_profit"][i]]
+                order = np.argsort(display_actions, kind="stable")
+                ax.plot(display_actions[order],display_profit[order],label="Predicted profit")
+                ax.scatter(policy["actions"][i],policy["nominal"][i],color="C1",label="Optimized price",zorder=5)
                 if historical:
-                    ax.scatter(state["historical_actions"][i],state["historical_profit"][i],color="C2",marker="s",label="Historical price (model)",zorder=3)
+                    ax.scatter(state["historical_actions"][i],state["historical_profit"][i],facecolors="none",edgecolors="C2",marker="s",label="Historical price (model)",zorder=4)
                     ax.scatter(state["historical_actions"][i],state["observed_profit"][i],color="C3",marker="D",label="Historical observation",zorder=3)
                 _axis(ax,"Profit (€)",f"{name} elasticity")
                 ax.set_xlim(bounds)

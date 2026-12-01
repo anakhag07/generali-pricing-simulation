@@ -32,6 +32,15 @@ sigma .05, m=50, and a 1,000-iteration trust-constr budget.
 Experimental details belong in the sibling thesis's
 `appendices/experimental-details.tex`. Keep that appendix synchronized with the
 resolved experiment contract and actual solver status.
+The completed naive run uses numerical commit `51461b5` and Slurm job 31242169.
+Its 256-iteration endpoint is independently feasible (acceptance .8841017909
+against .8837987691), with nominal profit 117.3507473 versus historical-model
+116.3741748. Termination was xtol, optimality .33793: do not claim gradient
+convergence or a global optimum. Later source changes only fix MATH rendering
+syntax, report marker layering, and insertion of exact saved price-query points
+into representative display curves; the saved numerical source snapshot remains
+immutable. Preparation/marker archives are indexed by
+`scratch/retired_experiments/manuscript_naive_*_20261201.json`.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

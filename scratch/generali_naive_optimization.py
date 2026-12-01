@@ -88,6 +88,11 @@ class _NaiveObjective:
     def parts(self, theta, X):
         if self._theta is None or not np.array_equal(theta, self._theta):
             actions = self.policy.value(theta, X)
+            low, high = self.policy.action_low, self.policy.action_high
+            if np.any((actions < low-1e-15) | (actions > high+1e-15)):
+                raise ValueError("Policy actions escaped their bounds.")
+            # Remove endpoint roundoff only; Gaussian gradient probes stay unclipped.
+            actions = np.clip(actions, low, high)
             self._parts = {**self._query(X, actions), "actions": actions}
             self._theta = np.array(theta, copy=True)
         elif X is not self.X and not np.array_equal(X, self.X):

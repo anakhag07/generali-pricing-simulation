@@ -1,0 +1,863 @@
+{
+  "archive_root": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard",
+  "cancelled_pending_job": "31241085",
+  "files": [
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/contract.json",
+      "bytes": 71763,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/contract.json",
+      "relative": "contract.json",
+      "sha256": "499e06d1f6fffea2f7b5e75647e4b49d7329321e01f57fdd26d6777430fde819"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/cross_split_policy_ids.csv",
+      "bytes": 57,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/cross_split_policy_ids.csv",
+      "relative": "cross_split_policy_ids.csv",
+      "sha256": "fa965fec735e65a1582b81325bc96b5c620f937def1e6c976766dabf8d3e09cb"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/heldout_rows.csv",
+      "bytes": 1004563,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/heldout_rows.csv",
+      "relative": "heldout_rows.csv",
+      "sha256": "664b4be93b50e53520a3bd686e53a4a0ded92c3538c9752a5db11f1908c47a9e"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/prepared.npz",
+      "bytes": 18480316,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/prepared.npz",
+      "relative": "prepared.npz",
+      "sha256": "2e34acddb79da7b122e294ea4d89ee13d203ce4f55ee61fec4692fc04f209600"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/resolved_config.json",
+      "bytes": 1045,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/resolved_config.json",
+      "relative": "resolved_config.json",
+      "sha256": "aa30b761915865bcc3287968545ac913828fb986d60f3850fa87e83759a059a7"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/MATH.md",
+      "bytes": 125513,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/MATH.md",
+      "relative": "sources/MATH.md",
+      "sha256": "482689e9c5514e53591a27544a0b6897008024753890bd9d9690be8f48badb04"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/scratch/generali_heldout_ols.py",
+      "bytes": 28748,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/scratch/generali_heldout_ols.py",
+      "relative": "sources/scratch/generali_heldout_ols.py",
+      "sha256": "736fdab393beb55c8ff6aff01b3451fc0c1a19b258e65146909f5748c7a435be"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/scratch/generali_naive_optimization.py",
+      "bytes": 25625,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/scratch/generali_naive_optimization.py",
+      "relative": "sources/scratch/generali_naive_optimization.py",
+      "sha256": "e9b9df2b5c8f98c73089fe2fd66841e94e12aebbfe347eff2dd906c115f4a8d0"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/scratch/generali_wild_policy.py",
+      "bytes": 29815,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/scratch/generali_wild_policy.py",
+      "relative": "sources/scratch/generali_wild_policy.py",
+      "sha256": "4e50d3aeec84bab61ec7b6548c291b7caa716f2b766331d285435ca05452a280"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/scratch/plot_generali_profit_residuals.py",
+      "bytes": 55669,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/scratch/plot_generali_profit_residuals.py",
+      "relative": "sources/scratch/plot_generali_profit_residuals.py",
+      "sha256": "5ca1e669704d0d1a390963e05b6aa788eb20ecc0e2be48fe1ca987a2dfcbcc1a"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/data/__init__.py",
+      "bytes": 579,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/data/__init__.py",
+      "relative": "sources/src/data/__init__.py",
+      "sha256": "56d6653bb3dc3d6db54a38f1a1be6dafb627248599fbd30ced80606b9c9bdd27"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/data/coverage.py",
+      "bytes": 4565,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/data/coverage.py",
+      "relative": "sources/src/data/coverage.py",
+      "sha256": "62291c7abd9f098730b42cc5ecb45d5301cc8d607a77face5db3139b1b512d7d"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/data/dataset_metadata.py",
+      "bytes": 9299,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/data/dataset_metadata.py",
+      "relative": "sources/src/data/dataset_metadata.py",
+      "sha256": "6cf08912f83acf39fa13d2bd6fe800e080af2c83b9f516501462e85d5d404dc1"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/data/feature_processor.py",
+      "bytes": 6782,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/data/feature_processor.py",
+      "relative": "sources/src/data/feature_processor.py",
+      "sha256": "0b9ee2d2ad1f22e044a831d3f32549eb81d40b53e650319983854397e1c7dc41"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/data/full_monotone_spline_cache.py",
+      "bytes": 25671,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/data/full_monotone_spline_cache.py",
+      "relative": "sources/src/data/full_monotone_spline_cache.py",
+      "sha256": "bb362774f3b2eeb21311172c60431c1f24022609eca5768ca1b942fe85b0fd5e"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/data/loader.py",
+      "bytes": 28001,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/data/loader.py",
+      "relative": "sources/src/data/loader.py",
+      "sha256": "6dc5dbd522bc643131e10fe44868ce224021b6a9bf8e5b2eae742056e032adcc"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/data/monotone_spline_xgb.py",
+      "bytes": 20010,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/data/monotone_spline_xgb.py",
+      "relative": "sources/src/data/monotone_spline_xgb.py",
+      "sha256": "17bc6d4703e7c3caeac089f7bca0af086fac32583916a585ddd2ad6dff3b0124"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/__init__.py",
+      "bytes": 1406,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/__init__.py",
+      "relative": "sources/src/experiments/__init__.py",
+      "sha256": "c239c5a68c390efe5b6f6135be14c5279dcdea7f57069e8aed5dfe74b24cf954"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/band_workflow.py",
+      "bytes": 10175,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/band_workflow.py",
+      "relative": "sources/src/experiments/band_workflow.py",
+      "sha256": "4d238c06a7c28042cf55489119acfc1b7c10a38e823f0b894fa0e6bffcaa8d3d"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/config.py",
+      "bytes": 41717,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/config.py",
+      "relative": "sources/src/experiments/config.py",
+      "sha256": "5b4ef464ee731cba397710a83e45d7ca0467758aba57dfa275bb9d369faf36a1"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/__init__.py",
+      "bytes": 3163,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/__init__.py",
+      "relative": "sources/src/experiments/configs/__init__.py",
+      "sha256": "087abf61a75bf37d17ec28b637956ee89ba93463fc436336932b4d05db7c9dad"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/band_policy.py",
+      "bytes": 3315,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/band_policy.py",
+      "relative": "sources/src/experiments/configs/band_policy.py",
+      "sha256": "2432776c33c7ae736aa2b3d2abfc65799208ff4809d9bc6437e206d53c9781f8"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/config_template.py",
+      "bytes": 4710,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/config_template.py",
+      "relative": "sources/src/experiments/configs/config_template.py",
+      "sha256": "cdfda53787dfa1ca6ca6c6a8f0426063d3c877c7da8d16ecd5c2bae0212ef41d"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/fixed_regression_base.py",
+      "bytes": 1391,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/fixed_regression_base.py",
+      "relative": "sources/src/experiments/configs/fixed_regression_base.py",
+      "sha256": "d3cdad9dd49fc74f511196d0a85454f5c02c8ead1f3fd43c756ee69cff863621"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/planted_logistic_base.py",
+      "bytes": 1098,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/planted_logistic_base.py",
+      "relative": "sources/src/experiments/configs/planted_logistic_base.py",
+      "sha256": "13d36ca89513da8aa5859868cefeb348b70affc85658b1f4d7a84f770db165ce"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/real_data_factory.py",
+      "bytes": 20675,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/real_data_factory.py",
+      "relative": "sources/src/experiments/configs/real_data_factory.py",
+      "sha256": "f0363c5f9f3a274b6d516978dccf916a7516e8487b494ea4172662f38d8691e7"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/synthetic_ladder.py",
+      "bytes": 3387,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/synthetic_ladder.py",
+      "relative": "sources/src/experiments/configs/synthetic_ladder.py",
+      "sha256": "5e4b007926e69e699dd270785ad953043ccf2c8c942f071b3580d6653b19df84"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/configs/zeroth_order_proof_base.py",
+      "bytes": 811,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/configs/zeroth_order_proof_base.py",
+      "relative": "sources/src/experiments/configs/zeroth_order_proof_base.py",
+      "sha256": "7dddffc8a3bb22772545467bf793ccdcd8334b41024a6fc8224dbef80d4688bc"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/correctness.py",
+      "bytes": 3159,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/correctness.py",
+      "relative": "sources/src/experiments/correctness.py",
+      "sha256": "1a30b0f7b8668e1eb7cbb2b432edb1be83cc02bec9128f5636e8c04ae91808a8"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/__init__.py",
+      "bytes": 1323,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/__init__.py",
+      "relative": "sources/src/experiments/envelopes/__init__.py",
+      "sha256": "9bacf9e74ef4922f0225eef1b11f55f7096828069414bbe682c0e142aa180fc6"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/core.py",
+      "bytes": 12761,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/core.py",
+      "relative": "sources/src/experiments/envelopes/core.py",
+      "sha256": "0e44c2577a052e93a8f08658c883a5ff5f98280a1cbb877ad84774f567b17eae"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/design_weighted_companion.py",
+      "bytes": 10478,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/design_weighted_companion.py",
+      "relative": "sources/src/experiments/envelopes/design_weighted_companion.py",
+      "sha256": "4f7576f187a6a9a094d87227b240f755829890de89f4436d4d437ae4c9770b69"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/design_weighted_study.py",
+      "bytes": 25550,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/design_weighted_study.py",
+      "relative": "sources/src/experiments/envelopes/design_weighted_study.py",
+      "sha256": "cc68538290bee9dff4a89ec90ce25eed9004b3cba8817aca555940fadd449efc"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/feature_wild.py",
+      "bytes": 3858,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/feature_wild.py",
+      "relative": "sources/src/experiments/envelopes/feature_wild.py",
+      "sha256": "ec6c97d956ee4be26e0798d8e746837cf87e0a5956cd7a7ac1f7ce358ed5b791"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/fitting.py",
+      "bytes": 10313,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/fitting.py",
+      "relative": "sources/src/experiments/envelopes/fitting.py",
+      "sha256": "e8a985ce499a4990ffcb65aa2cde2986d9c45d8a297bfc59c40d1eed173aeab6"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/linear.py",
+      "bytes": 15924,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/linear.py",
+      "relative": "sources/src/experiments/envelopes/linear.py",
+      "sha256": "d191af6bc430ea485700f9f235b9cd8f13902661a117da86dc50b5cc6dc914a2"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/mlp_head.py",
+      "bytes": 8784,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/mlp_head.py",
+      "relative": "sources/src/experiments/envelopes/mlp_head.py",
+      "sha256": "d5071be1121e91740ed04120a6fb96221e3d0e9741cdab614bedf0402af89b9f"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/plotting.py",
+      "bytes": 542,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/plotting.py",
+      "relative": "sources/src/experiments/envelopes/plotting.py",
+      "sha256": "e0bf400b4d1e90432d5599652bf32dc74a1a5edb104209839b332012a1ca6666"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/polynomial.py",
+      "bytes": 14885,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/polynomial.py",
+      "relative": "sources/src/experiments/envelopes/polynomial.py",
+      "sha256": "0be15e8e34004a7b07bd6ec73fce0037666af4f0c3fda607d5cc9b69486499fa"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/polynomial_reporting.py",
+      "bytes": 40241,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/polynomial_reporting.py",
+      "relative": "sources/src/experiments/envelopes/polynomial_reporting.py",
+      "sha256": "a49e992d992354dd3ab2181f94b7ae590e7dcabbd1a16a93df9d7199f3ef3477"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/polynomial_study.py",
+      "bytes": 24651,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/polynomial_study.py",
+      "relative": "sources/src/experiments/envelopes/polynomial_study.py",
+      "sha256": "d7d7150dd2c04c343ade2dd14779dc599b6432c5a2d10bb10862f823859b8132"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/quadratic.py",
+      "bytes": 9559,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/quadratic.py",
+      "relative": "sources/src/experiments/envelopes/quadratic.py",
+      "sha256": "9857d9f33e2e65546dd5631ed9f99da10560b8a1790fdf24ec9a3c8352abe974"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/structured_reporting.py",
+      "bytes": 22060,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/structured_reporting.py",
+      "relative": "sources/src/experiments/envelopes/structured_reporting.py",
+      "sha256": "9e50bbf9ceb513febb5c580e458755ef28f0643a2b87f274c2a2237d916aa61a"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/structured_residual.py",
+      "bytes": 15586,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/structured_residual.py",
+      "relative": "sources/src/experiments/envelopes/structured_residual.py",
+      "sha256": "d2ac2627f011db7a37b5c9e88d8fc0553623ae4a0f4dfd9e720040d5a1156216"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/support.py",
+      "bytes": 6125,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/support.py",
+      "relative": "sources/src/experiments/envelopes/support.py",
+      "sha256": "cc72ce724d16f1b88c3bd69c1b563a675fe20bbdcd92bfa2d28e46633f156f56"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/wild.py",
+      "bytes": 21330,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/wild.py",
+      "relative": "sources/src/experiments/envelopes/wild.py",
+      "sha256": "ae61d68e21e962a8775bc5c24b6e8ea307b430b03e0065a17f651746df5d87e2"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/wild_reporting.py",
+      "bytes": 61636,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/wild_reporting.py",
+      "relative": "sources/src/experiments/envelopes/wild_reporting.py",
+      "sha256": "873dd1079d63759d17272b1e4960e8e2542ba227daa365edda1bbf5503df67b2"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/envelopes/wild_study.py",
+      "bytes": 27510,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/envelopes/wild_study.py",
+      "relative": "sources/src/experiments/envelopes/wild_study.py",
+      "sha256": "771605fdcff73b7302d3842c28c869e02c110c8adc1f1e14ef576807d4251476"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/execution.py",
+      "bytes": 4268,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/execution.py",
+      "relative": "sources/src/experiments/execution.py",
+      "sha256": "8bdf0ac6377ef3ea052164500190e7e75db5d3cecd64084cdde186b7a3565b5c"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/initialization.py",
+      "bytes": 1811,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/initialization.py",
+      "relative": "sources/src/experiments/initialization.py",
+      "sha256": "0ff0ceaee9e25beac4a002db79577f377abed858a2e9bf32133c9180214de140"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/launch.py",
+      "bytes": 13533,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/launch.py",
+      "relative": "sources/src/experiments/launch.py",
+      "sha256": "394c971e5429d1fa95dfb8afa0be1be79315dad9d6db588e80d1fa1abc18b0a8"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/manifest.py",
+      "bytes": 39295,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/manifest.py",
+      "relative": "sources/src/experiments/manifest.py",
+      "sha256": "04dad2c39990fa03f42ed9009a729cdd25286831250aee501b8c14384aac5f9e"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/offline_bootstrap_math.py",
+      "bytes": 9261,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/offline_bootstrap_math.py",
+      "relative": "sources/src/experiments/offline_bootstrap_math.py",
+      "sha256": "bed975dca6cf83b7d6031d8b0feec98408eb30beb62d20ce2627e6d9fc959115"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/paths.py",
+      "bytes": 525,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/paths.py",
+      "relative": "sources/src/experiments/paths.py",
+      "sha256": "f0708bce07a85a7b099fdd92f7b0618e04949ddef960f780fc05cf0cddb5f6c6"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/policy_artifacts.py",
+      "bytes": 33736,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/policy_artifacts.py",
+      "relative": "sources/src/experiments/policy_artifacts.py",
+      "sha256": "f6100ac474ff2ec4f9a38672824c0c11dc11d6fd7208d59f3fd69516ff35b4d5"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/policy_capacity.py",
+      "bytes": 39079,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/policy_capacity.py",
+      "relative": "sources/src/experiments/policy_capacity.py",
+      "sha256": "113775f6632d4a2a3b10c92b8db5a8ab8c95a796f32904a406c4e9cc9781b0c6"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/policy_pca_grid.py",
+      "bytes": 23367,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/policy_pca_grid.py",
+      "relative": "sources/src/experiments/policy_pca_grid.py",
+      "sha256": "283dc7868dfebc9bd2ea2c1498b5bfdeef27992b1c3605b0738c14ea0c89adf5"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/policy_utils.py",
+      "bytes": 2634,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/policy_utils.py",
+      "relative": "sources/src/experiments/policy_utils.py",
+      "sha256": "654566b7f6070e777a4781af0300f04f477ce06ee62daf5db04aea92bcc489f0"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/policy_validation.py",
+      "bytes": 2982,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/policy_validation.py",
+      "relative": "sources/src/experiments/policy_validation.py",
+      "sha256": "81e7056f07e6338e6222d8543c7e55eb7818ecc5e7eeded89d7826861821c1ed"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/provenance.py",
+      "bytes": 5612,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/provenance.py",
+      "relative": "sources/src/experiments/provenance.py",
+      "sha256": "19fd43be9abf783b91a65ad8b9a56935956602fbf2036f0d94f7578cda6663df"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/__init__.py",
+      "bytes": 1388,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/__init__.py",
+      "relative": "sources/src/experiments/reporting/__init__.py",
+      "sha256": "1e133f5d3f0a6c285798e5c1bd80718d6abd89c0c5ec749343c3077c789a1294"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/artifacts.py",
+      "bytes": 859,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/artifacts.py",
+      "relative": "sources/src/experiments/reporting/artifacts.py",
+      "sha256": "5fbe171893670b8bb062d45173d7b7754377f88e1f1cac30e5f930a410fb2753"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/base.py",
+      "bytes": 2430,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/base.py",
+      "relative": "sources/src/experiments/reporting/base.py",
+      "sha256": "978677d90d434a9c7612d4c4ab326f782926dbb8d3b3f26e1cca0547550facb9"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/console.py",
+      "bytes": 1464,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/console.py",
+      "relative": "sources/src/experiments/reporting/console.py",
+      "sha256": "a14e2ea0a9e809463628f81bbe256f298dbed23dfc9fcab9757788b8e41aac09"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/context.py",
+      "bytes": 2107,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/context.py",
+      "relative": "sources/src/experiments/reporting/context.py",
+      "sha256": "94cbb7f7041e6f70eae1d9908a08b08f4b9e61231fb9aebc700f4726695a42f9"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/json_summary.py",
+      "bytes": 13726,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/json_summary.py",
+      "relative": "sources/src/experiments/reporting/json_summary.py",
+      "sha256": "3d5a034493addb6ce59fb8ac56fb44842ec59703291c2661edf9d66ebe6776aa"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/plots.py",
+      "bytes": 9596,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/plots.py",
+      "relative": "sources/src/experiments/reporting/plots.py",
+      "sha256": "849a2ee09709a95b60128dd32eecfdc049a2add2eda206184366f4bc3087ebbd"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/recipes.py",
+      "bytes": 4573,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/recipes.py",
+      "relative": "sources/src/experiments/reporting/recipes.py",
+      "sha256": "710c162d34fce6b342ede32d4c50169b9e0c3190c4d64b43c597269346737a16"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/step_logger.py",
+      "bytes": 2131,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/step_logger.py",
+      "relative": "sources/src/experiments/reporting/step_logger.py",
+      "sha256": "f6830fc2c6ffa2b697e8e5d048ed1d271706272e98eb37fa93d15687fd20b084"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/reporting/wandb.py",
+      "bytes": 6716,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/reporting/wandb.py",
+      "relative": "sources/src/experiments/reporting/wandb.py",
+      "sha256": "1e290809e14efa322bc26c350f1eb969233c3012958a50d736063776a44ff809"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/results.py",
+      "bytes": 3428,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/results.py",
+      "relative": "sources/src/experiments/results.py",
+      "sha256": "acf5c8046df6a9dfcac7d32eb0d6b2d606a065d6699769c968d9a383556ef14e"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/run.py",
+      "bytes": 17818,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/run.py",
+      "relative": "sources/src/experiments/run.py",
+      "sha256": "900eca07203040b1c46f1b1fed2316711fcbd3f5b1fa74f6c2979b150e70f86e"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/seed_repeats.py",
+      "bytes": 8923,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/seed_repeats.py",
+      "relative": "sources/src/experiments/seed_repeats.py",
+      "sha256": "a2e148314e2f92202064a66a9d4d45d2f8fe6547f3b69603bcbb6b5a4b856619"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/seeds/__init__.py",
+      "bytes": 585,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/seeds/__init__.py",
+      "relative": "sources/src/experiments/seeds/__init__.py",
+      "sha256": "bfa4b9b1e27f40a775ebb7dd1069fdde6f1b74b51641d5890692434ce5b1bbd3"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/seeds/replicate.py",
+      "bytes": 2829,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/seeds/replicate.py",
+      "relative": "sources/src/experiments/seeds/replicate.py",
+      "sha256": "d7c9e7b47bc864a8fc2274ecb4911c156c1d6c69991ece5c6be8a72c985cc8e6"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/seeds/streams.py",
+      "bytes": 6167,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/seeds/streams.py",
+      "relative": "sources/src/experiments/seeds/streams.py",
+      "sha256": "04ca16b7fdc11a19a72f0221bb227fcbfbc70e247cbc9b0c9a6fcf386967c52b"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/sensitivity_buckets.py",
+      "bytes": 5973,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/sensitivity_buckets.py",
+      "relative": "sources/src/experiments/sensitivity_buckets.py",
+      "sha256": "3aa23f7530f557950d0644fd24f15d1177cfd3151c7732b49879a5ae06777248"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/settings.py",
+      "bytes": 10339,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/settings.py",
+      "relative": "sources/src/experiments/settings.py",
+      "sha256": "c145b7dab5c8a4dfaf74144fbd85dbae19f7819bb77f4a3be9e79847851a91f9"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/slurm.py",
+      "bytes": 9241,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/slurm.py",
+      "relative": "sources/src/experiments/slurm.py",
+      "sha256": "40502d5ae703dc2033a0f4533c804ac7559098c73c15f8008da40957cc3cb5c8"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/sweep_reporting.py",
+      "bytes": 11480,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/sweep_reporting.py",
+      "relative": "sources/src/experiments/sweep_reporting.py",
+      "sha256": "edfe1ec96cd978c294781eab940992ad942a5951b317660b033b13937ab1bd43"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/sweep_utils.py",
+      "bytes": 11719,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/sweep_utils.py",
+      "relative": "sources/src/experiments/sweep_utils.py",
+      "sha256": "3c67a0f365f38383871ae84f4a1edf09d7dad033f11ceda22c4485d3b9454e2b"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/experiments/synthetic.py",
+      "bytes": 3018,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/experiments/synthetic.py",
+      "relative": "sources/src/experiments/synthetic.py",
+      "sha256": "1c347dd60871d7b517e40fc51ae9b0fc382cf459628319646619c2ebb9415928"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/__init__.py",
+      "bytes": 5806,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/__init__.py",
+      "relative": "sources/src/objective/__init__.py",
+      "sha256": "3439f02adf880c4dae3bd123e8d94d7a9966625f2f24a72f069df49b28342967"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/_math.py",
+      "bytes": 567,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/_math.py",
+      "relative": "sources/src/objective/_math.py",
+      "sha256": "96767260cf2e93e85405d80177b46c379ef3aec76fda72fa734d51a7ad9bfd51"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/banded.py",
+      "bytes": 3493,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/banded.py",
+      "relative": "sources/src/objective/banded.py",
+      "sha256": "0d45040e5cabdfb85cad3cca480bf0023fba9ac95a09156bb0b758dcd43a645a"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/base.py",
+      "bytes": 2330,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/base.py",
+      "relative": "sources/src/objective/base.py",
+      "sha256": "b1b64ab71ed33fd70618bf5f40218a5d2c48f6650f0821178177ca0028d3bb32"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/gridded.py",
+      "bytes": 7068,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/gridded.py",
+      "relative": "sources/src/objective/gridded.py",
+      "sha256": "8db720bd3cf6f5df84c6edf867f66ed17e654c344e7de6ba724d2150961db4d2"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/modifications/__init__.py",
+      "bytes": 2790,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/modifications/__init__.py",
+      "relative": "sources/src/objective/modifications/__init__.py",
+      "sha256": "10ea3b8d8fc539fe30fdc4ce8be3a47473a49627c11d1daacf3d31d3a870b9ef"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/modifications/acceptance.py",
+      "bytes": 11445,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/modifications/acceptance.py",
+      "relative": "sources/src/objective/modifications/acceptance.py",
+      "sha256": "658e2d536c785b7f18c5ffe9b2df83cdf89586891dc16a5ee9aded951301fd6d"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/modifications/bias.py",
+      "bytes": 20583,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/modifications/bias.py",
+      "relative": "sources/src/objective/modifications/bias.py",
+      "sha256": "081d278a3122026b8a8420dc73d4d256bd2399718d719f51903d235210a95c0a"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/modifications/composition.py",
+      "bytes": 14934,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/modifications/composition.py",
+      "relative": "sources/src/objective/modifications/composition.py",
+      "sha256": "bba20ae4529817edeb95a456fd35f49c68e55792eb2aff19e4f04bebd504687f"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/modifications/noise.py",
+      "bytes": 19172,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/modifications/noise.py",
+      "relative": "sources/src/objective/modifications/noise.py",
+      "sha256": "a02e426dc8d42e65389eefc4a605f27f18ebb2958c4f16aefd50932b4feb0cdb"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/modifications/regularization.py",
+      "bytes": 18133,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/modifications/regularization.py",
+      "relative": "sources/src/objective/modifications/regularization.py",
+      "sha256": "5a4e0d42d0bc42e5ae041e76941abcf4b7e7c2b09847d7eb155c7f17eb7a5068"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/noise.py",
+      "bytes": 448,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/noise.py",
+      "relative": "sources/src/objective/noise.py",
+      "sha256": "91e46e7ebe92eed90119574e30be8825efba06a94be26526b2d30842c681da99"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/__init__.py",
+      "bytes": 2449,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/__init__.py",
+      "relative": "sources/src/objective/objectives/__init__.py",
+      "sha256": "45e282eea7a154fde8abd87a870f988f803d8d4545b784511120629263d77377"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/biased.py",
+      "bytes": 442,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/biased.py",
+      "relative": "sources/src/objective/objectives/biased.py",
+      "sha256": "c2e20d75e0c4445561241377b4d613e41a46764be2ab2ab8e9d815b1c808f1b3"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/generali/__init__.py",
+      "bytes": 1212,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/generali/__init__.py",
+      "relative": "sources/src/objective/objectives/generali/__init__.py",
+      "sha256": "2785bf13133bd5ba06801f42b7bd032ca21655f4b2f994c5a1f56881a7c04eef"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/generali/jax_prepared_glm.py",
+      "bytes": 32586,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/generali/jax_prepared_glm.py",
+      "relative": "sources/src/objective/objectives/generali/jax_prepared_glm.py",
+      "sha256": "93937d836020e747a2f2f19072b8bcfe1cce44f78d80bf3e638fcd811fd0ead6"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/generali/model_based.py",
+      "bytes": 30205,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/generali/model_based.py",
+      "relative": "sources/src/objective/objectives/generali/model_based.py",
+      "sha256": "2e357a28ba966393068838eaf9c99958b74a917bd8abfe964c9c249c907fd04f"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/generali/prepared_glm.py",
+      "bytes": 19202,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/generali/prepared_glm.py",
+      "relative": "sources/src/objective/objectives/generali/prepared_glm.py",
+      "sha256": "e8355881e2aa44c5d98d2b354ed9a2bd1f32f65cca22ed94bbd2e93356a83776"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/synthetic/__init__.py",
+      "bytes": 1283,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/synthetic/__init__.py",
+      "relative": "sources/src/objective/objectives/synthetic/__init__.py",
+      "sha256": "c7a8330d798cb1cf2228ad89178ff15f88ec023a765220b8bb3d251103a655d4"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/synthetic/fixed_regression.py",
+      "bytes": 5064,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/synthetic/fixed_regression.py",
+      "relative": "sources/src/objective/objectives/synthetic/fixed_regression.py",
+      "sha256": "df026665e975750c978d1db757da754882e0ab887d3e50126deb2c2f98bb509f"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/synthetic/ladder.py",
+      "bytes": 30190,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/synthetic/ladder.py",
+      "relative": "sources/src/objective/objectives/synthetic/ladder.py",
+      "sha256": "36ba86d9e9b23e78ce78c5c234ffcdad36a11747c282ae911e8b792562c5be1f"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/synthetic/planted_logistic.py",
+      "bytes": 3979,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/synthetic/planted_logistic.py",
+      "relative": "sources/src/objective/objectives/synthetic/planted_logistic.py",
+      "sha256": "d6ce9595eda3e1fba6173b52932edeff59a4fd690934cd187d9369397365bbd4"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/objectives/synthetic/proof_validation.py",
+      "bytes": 2066,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/objectives/synthetic/proof_validation.py",
+      "relative": "sources/src/objective/objectives/synthetic/proof_validation.py",
+      "sha256": "88d1d4a40c549467af403e42c9ab939e053f03f9bfc473f5fe30870ea90d924b"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/policy.py",
+      "bytes": 28094,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/policy.py",
+      "relative": "sources/src/objective/policy.py",
+      "sha256": "e723ea9e14eca30a57d7c9e0df2d559ad86536264e573446a87835f65bac5e27"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/policy_preprocessing.py",
+      "bytes": 8533,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/policy_preprocessing.py",
+      "relative": "sources/src/objective/policy_preprocessing.py",
+      "sha256": "2eeb5296dea238312a7c31a6aaddf061c5f1d2c335046e5d7c85355d5af3041f"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/objective/utils.py",
+      "bytes": 6182,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/objective/utils.py",
+      "relative": "sources/src/objective/utils.py",
+      "sha256": "f56a762711031674ea97ce8cecba3235aeee3d243ed92029720cc3f47b3b8515"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/__init__.py",
+      "bytes": 736,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/__init__.py",
+      "relative": "sources/src/optimization/__init__.py",
+      "sha256": "7c66568c620517d21f346eac3f767c09f6ec90835387dd12654ef5183a7f1bbe"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/base.py",
+      "bytes": 21533,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/base.py",
+      "relative": "sources/src/optimization/base.py",
+      "sha256": "e86073c63f02f0b6c79a0938cbc6300b450474e35244aef7468a9bfe3479c6ec"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/gradients/__init__.py",
+      "bytes": 364,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/gradients/__init__.py",
+      "relative": "sources/src/optimization/gradients/__init__.py",
+      "sha256": "f28a9b4013921c2d41f10ea08e3df419f78f59f477a376c64fe2867527f47c3e"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/gradients/methods.py",
+      "bytes": 16570,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/gradients/methods.py",
+      "relative": "sources/src/optimization/gradients/methods.py",
+      "sha256": "fdb0eb572f054de06ed7ee2742902b73412af0b5b09621201433cdc55370b6b5"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/helpers.py",
+      "bytes": 5851,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/helpers.py",
+      "relative": "sources/src/optimization/helpers.py",
+      "sha256": "3a4bdcd027de35543124c0f3f2f5cde65b7f53cc62b26e473db78d879bfc58d7"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/optax_loop.py",
+      "bytes": 2925,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/optax_loop.py",
+      "relative": "sources/src/optimization/optax_loop.py",
+      "sha256": "5c6cc5ce1fab38dddc5e097ffe9893d8b7494204303ca389da012545477ca215"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/solvers.py",
+      "bytes": 9450,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/solvers.py",
+      "relative": "sources/src/optimization/solvers.py",
+      "sha256": "c75f377d747c8cd8e7053d393da9ecdc2d17961957a8639247b125c6ec574153"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/optimization/steps.py",
+      "bytes": 2538,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/optimization/steps.py",
+      "relative": "sources/src/optimization/steps.py",
+      "sha256": "7e687ee5a5733842c6f28417eea892fec2a1938487e3c0819c4c4504ad3998a3"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/reporting/__init__.py",
+      "bytes": 791,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/reporting/__init__.py",
+      "relative": "sources/src/reporting/__init__.py",
+      "sha256": "002d4d422b011542285fad699ae88c8400e82114dd5399494cfd58cfdd8180c1"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/reporting/exact_spline_cache.py",
+      "bytes": 2566,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/reporting/exact_spline_cache.py",
+      "relative": "sources/src/reporting/exact_spline_cache.py",
+      "sha256": "4dd60f51882b65519d9179a3eec071739f790c6b9481a513802861a42298febf"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/reporting/logging.py",
+      "bytes": 10351,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/reporting/logging.py",
+      "relative": "sources/src/reporting/logging.py",
+      "sha256": "b45e6e4ffeb0127349c3b231b12005fb0b2bb0c8fd56f38b5ac87f228de62242"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/reporting/profit_dispersion.py",
+      "bytes": 10141,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/reporting/profit_dispersion.py",
+      "relative": "sources/src/reporting/profit_dispersion.py",
+      "sha256": "87d594766642cdc3aa75619b204557ee2f07f1f5e40eebf7559647a8b6487d52"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/reporting/real_data.py",
+      "bytes": 14383,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/reporting/real_data.py",
+      "relative": "sources/src/reporting/real_data.py",
+      "sha256": "8064bc2b904d4213431e9f827d50f43718f4ae60ea9cd333085b0e4af28023de"
+    },
+    {
+      "archive_path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/preparation-before-boundary-roundoff-guard/sources/src/reporting/visualization.py",
+      "bytes": 96308,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/sources/src/reporting/visualization.py",
+      "relative": "sources/src/reporting/visualization.py",
+      "sha256": "9e2598cfb58b28256004f4336b0a8568e0b38fec672bd295990eb168d0a62510"
+    }
+  ],
+  "old_root": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization",
+  "reason": "Guard sigmoid endpoint roundoff before optimization; no numerical optimization started.",
+  "restore": "Copy the archive to old_root to replay its original absolute source/output contract; do not rewrite that contract."
+}

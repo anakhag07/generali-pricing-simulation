@@ -63,3 +63,13 @@ def test_cropped_historical_histogram_retains_full_population_denominator():
     edges = np.array([-.1, 0., .1, .2])
     values = np.array([-.2, -.05, .05, .15, .3])
     assert np.sum(_density(values,edges)*np.diff(edges)) == pytest.approx(3/5)
+
+
+def test_saturated_sigmoid_endpoint_is_retained_in_histogram():
+    X = np.array([[1.], [2.]])
+    config = {"action_bounds":[-.1,.2], "optimizer":{"n_grad_samples":3,"sigma":.05,"perturbation_space":"u"}}
+    objective = _NaiveObjective(QuadraticResponse(),X,config,.8,np.random.default_rng(7))
+    actions = objective.parts(np.array([100.,0.]),X)["actions"]
+    np.testing.assert_array_equal(actions,[.2,.2])
+    edges = np.linspace(-.1,.2,31)
+    assert np.sum(_density(actions,edges)*np.diff(edges)) == pytest.approx(1.)

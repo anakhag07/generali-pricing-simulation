@@ -48,6 +48,16 @@ reference, not the later diagnostic deck's blue/green policy palette.
 The context-average figures place profit and action distribution side by side.
 Style replays must retain the original cohort, histogram denominators, policy,
 numerical contracts and source snapshots; archive prior report artifacts first.
+The smaller-sigma pilot uses `scratch/generali_naive_optimization_pilot.json`
+with the same entry point and `--naive-stage prepare-pilot|pilot|report-pilot`.
+Its results live under `naive-optimization/stein-perturbation-pilot/`.
+It references the exact baseline prepared arrays and model records, uses sigma
+.01/.005/.001, m=50 and 300 iterations, with unchanged seeds and acceptance floor.
+An observation-only minimizer wrapper records trust-constr callback diagnostics
+without extra model/gradient calls or changes to the repository solver.
+The inherited xtol and barrier_tol are 1e-8; gtol remains 1e-6.
+Report trust-region contraction separately from gradient convergence; baseline
+radius history was not recorded. Never rewrite the original numerical contract.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

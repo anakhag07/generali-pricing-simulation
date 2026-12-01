@@ -592,7 +592,7 @@ def main(argv=None):
     parser.add_argument("--fit-wild-bases", type=Path, help="JSON setup for the resumable 40/40/20 residual-basis comparison.")
     parser.add_argument("--heldout-ols", type=Path, help="Supplied held-out CSV/model OLS and paired constrained Stein setup.")
     parser.add_argument("--naive-optimization", type=Path, help="Calibration-XGB manuscript setup without residual fitting or bands.")
-    parser.add_argument("--naive-stage", choices=("prepare", "optimize", "report"),
+    parser.add_argument("--naive-stage", choices=("prepare", "optimize", "report", "prepare-pilot", "pilot", "report-pilot"),
                         help="Explicit manuscript operation; report only replays saved arrays.")
     parser.add_argument("--heldout-stage", choices=("prepare", "pilot", "optimize", "report"),
                         help="Explicit held-out operation; report only replays saved artifacts.")

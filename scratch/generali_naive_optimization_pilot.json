@@ -1,0 +1,8 @@
+{
+  "family": "glm-spline-profit-dispersion",
+  "revision": "manuscript-stein-perturbation-pilot",
+  "baseline": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization",
+  "sigmas": [0.01, 0.005, 0.001],
+  "max_steps": 300,
+  "slurm": {"time_limit": "02:00:00", "cpus_per_task": 1, "mem": "4G"}
+}

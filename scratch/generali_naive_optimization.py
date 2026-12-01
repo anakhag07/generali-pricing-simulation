@@ -252,6 +252,8 @@ def _optimize(config, output):
         sigma=opt["sigma"], perturbation_space=opt["perturbation_space"],
         grad_norm_tol=opt["grad_norm_tol"], initial_constr_penalty=opt["initial_constr_penalty"],
         gradient_rng=rngs["objective_gradient"], step_reporter=progress)
+    if config.get("record_solver_state", False):
+        optimizer._minimize_fn = _observe_minimizer(optimizer._minimize_fn, destination)
     base = {"status": "running", "pid": os.getpid(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
             "contract": file_record(output/"contract.json"),
             "optimizer_entry": "optimization.Optimization.solve / SteinDifferenceGradient",
@@ -282,6 +284,145 @@ def _optimize(config, output):
     write_json_atomic(destination/"summary.json", result)
     print(json.dumps(jsonable(result["solver"])), flush=True)
     return result
+
+
+def _observe_minimizer(minimize, destination):
+    # Observe the repository's configured solver; preserve all callbacks and RNG use.
+    fields = ("nit", "fun", "optimality", "constr_violation", "tr_radius",
+              "constr_penalty", "barrier_parameter", "barrier_tolerance", "nfev", "njev")
+
+    def observed(fun, **kwargs):
+        callback = kwargs["callback"]
+        write_json_atomic(destination/"solver_options.json", {
+            "explicit_options": kwargs["options"],
+            "inherited_scipy_defaults": {"xtol": 1e-8, "barrier_tol": 1e-8},
+            "observation": "Callback state only; no additional model or gradient queries."})
+
+        def record(theta, state=None):
+            entry = {name: getattr(state, name, None) for name in fields}
+            with (destination/"solver_trace.jsonl").open("a") as stream:
+                stream.write(json.dumps(jsonable(entry), allow_nan=False)+"\n")
+            return callback(theta, state)
+
+        kwargs["callback"] = record
+        result = minimize(fun, **kwargs)
+        write_json_atomic(destination/"solver_final.json", {
+            **{name: getattr(result, name, None) for name in fields},
+            "status": result.status, "success": result.success, "message": result.message})
+        return result
+
+    return observed
+
+
+def _pilot_variants(config):
+    return [f"sigma-{sigma:g}" for sigma in config["sigmas"]]
+
+
+def _prepare_pilot(config, config_path, output):
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError(f"Refuse to replace existing pilot: {output}")
+    parent = Path(config["baseline"]).resolve()
+    original = _read(parent/"contract.json")
+    _load_state(parent, original["config"])
+    summary = _read(parent/"optimization/summary.json")
+    if summary["status"] != "complete":
+        raise ValueError("Pilot baseline must be a completed saved repository run.")
+    _checked(summary["artifact"])
+    _checked(summary["trace"])
+    if len(set(config["sigmas"])) != len(config["sigmas"]) or any(s <= 0 for s in config["sigmas"]):
+        raise ValueError("Require distinct positive perturbation scales.")
+    output.mkdir(parents=True, exist_ok=True)
+    sources = _snapshot(output)
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    parent_record = file_record(parent/"contract.json")
+    for name, sigma in zip(_pilot_variants(config), config["sigmas"]):
+        variant = output/name
+        variant.mkdir()
+        resolved = json.loads(json.dumps(original["config"]))
+        resolved["revision"] = f"manuscript-stein-pilot-{name}"
+        resolved["optimizer"].update(sigma=sigma, max_steps=config["max_steps"])
+        resolved["record_solver_state"] = True
+        contract = {**original, "config": resolved, "config_input": file_record(config_path),
+            "parent_contract": parent_record, "sources": sources, "source_root": str(ROOT),
+            "source_revision": revision,
+            "pilot_changes": "Only sigma and iteration cap change numerically; callback observes solver state. Exact original prepared cohort, features, models, floor, initialization and RNG streams reused."}
+        write_json_atomic(variant/"resolved_config.json", resolved)
+        write_json_atomic(variant/"contract.json", contract)
+    write_json_atomic(output/"resolved_config.json", config)
+    write_json_atomic(output/"contract.json", {"config": config, "sources": sources,
+        "parent_contract": parent_record, "baseline_summary": file_record(parent/"optimization/summary.json"),
+        "source_revision": revision,
+        "pairing": "Same RNG streams by gradient-call sequence; adaptive solver paths can consume draws at different iterations."})
+    print(f"Prepared {len(config['sigmas'])} pilot runs using the exact saved cohort.", flush=True)
+
+
+def _report_pilot(config, output):
+    contract = _read(output/"contract.json")
+    if contract["config"] != config:
+        raise ValueError("Pilot manifest differs from its immutable contract.")
+    _checked(contract["parent_contract"])
+    baseline = Path(config["baseline"])
+    _checked(contract["baseline_summary"])
+    cases = [("Baseline", baseline), *[(name, output/name) for name in _pilot_variants(config)]]
+    rows, inputs = [], [file_record(output/"contract.json")]
+    with plt.rc_context(STYLE):
+        fig, axes = plt.subplots(2, 2, figsize=(13, 8), constrained_layout=True)
+        for index, (name, folder) in enumerate(cases):
+            run_contract = _read(folder/"contract.json")
+            summary_path = folder/"optimization/summary.json"
+            summary = _read(summary_path)
+            if summary["status"] != "complete":
+                raise ValueError(f"Incomplete pilot run: {folder}")
+            _checked(summary["artifact"])
+            trace_path = _checked(summary["trace"])
+            trace = pd.read_json(trace_path, lines=True)
+            sigma = run_contract["config"]["optimizer"]["sigma"]
+            solver = summary["solver"]
+            label = f"σ = {sigma:g}" + (" (baseline)" if index == 0 else "")
+            color = f"C{index}"
+            floor = run_contract["acceptance_floor"]
+            axes[0,0].plot(trace.step, -trace.objective, label=label, color=color)
+            axes[0,1].plot(trace.step, 100*(trace.mean_acceptance-floor), color=color)
+            row = {"sigma": sigma, "max_steps":run_contract["config"]["optimizer"]["max_steps"],
+                **{key:summary[key] for key in ("mean_profit", "mean_acceptance", "feasible", "exact_constraint_violation", "seconds")},
+                **solver, "acceptance_slack":summary["mean_acceptance"]-floor}
+            inputs.extend([file_record(folder/"contract.json"), file_record(summary_path), summary["artifact"], summary["trace"]])
+            if index:
+                diagnostic = folder/"optimization/solver_trace.jsonl"
+                final = _read(folder/"optimization/solver_final.json")
+                diagnostics = pd.read_json(diagnostic, lines=True)
+                axes[1,0].semilogy(diagnostics.nit, diagnostics.tr_radius, color=color)
+                axes[1,1].semilogy(diagnostics.nit, diagnostics.optimality, color=color)
+                row.update(final_tr_radius=final["tr_radius"], final_barrier_parameter=final["barrier_parameter"])
+                inputs.extend(file_record(p) for p in (diagnostic, folder/"optimization/solver_final.json", folder/"optimization/solver_options.json"))
+            else:
+                axes[1,1].plot(solver["steps"], solver["optimality"], "o", color=color)
+            with np.load(summary["artifact"]["path"]) as saved:
+                row["fraction_actions_at_least_019"] = float(np.mean(saved["actions"] >= .19))
+            rows.append(row)
+        axes[0,0].set(ylabel="Mean predicted profit (€)", title="Predicted profit")
+        axes[0,0].legend()
+        axes[0,1].axhline(0, color="gray", linestyle="--")
+        axes[0,1].set(ylabel="Acceptance above floor (percentage points)", title="Constraint feasibility")
+        axes[1,0].axhline(1e-8, color="gray", linestyle="--", label="xtol = 10⁻⁸")
+        axes[1,0].set(ylabel="Trust-region radius", title="Step-size termination")
+        axes[1,0].legend()
+        axes[1,1].axhline(1e-6, color="gray", linestyle="--", label="gtol = 10⁻⁶")
+        axes[1,1].set(ylabel="Lagrangian gradient infinity norm", title="Constrained optimality")
+        axes[1,1].legend()
+        for ax in axes.flat:
+            ax.set_xlabel("Solver iteration")
+        figure = output/"stein_perturbation_convergence.pdf"
+        fig.savefig(figure, format="pdf")
+        plt.close(fig)
+    table = output/"comparison.csv"
+    pd.DataFrame(rows).to_csv(table, index=False)
+    write_json_atomic(output/"summary.json", {"runs": rows,
+        "interpretation": "Single seed pilot, same held-out cohort used to fit and evaluate. xtol is trust-region contraction, not gradient convergence. Baseline has only final optimality and no radius history. No global optimality claim."})
+    write_json_atomic(output/"report_provenance.json", {"inputs": inputs,
+        "report_source":file_record(Path(__file__)),
+        "outputs":[file_record(p) for p in (figure, table, output/"summary.json")]})
+    print(pd.DataFrame(rows)[["sigma", "steps", "message", "mean_profit", "feasible", "optimality"]].to_string(index=False), flush=True)
 
 
 def _density(values, edges):
@@ -433,6 +574,24 @@ def run_naive_study(args, argv):
     """Prepare, optimize, or replay the manuscript revision through the shared launcher."""
     config_path, output = args.naive_optimization.resolve(), args.output_dir.resolve()
     config = _read(config_path)
+    if args.naive_stage in ("prepare-pilot", "pilot", "report-pilot"):
+        if args.naive_stage == "prepare-pilot":
+            _prepare_pilot(config, config_path, output)
+        elif args.naive_stage == "report-pilot":
+            _report_pilot(config, output)
+        else:
+            if _read(output/"resolved_config.json") != config:
+                raise ValueError("Pilot configuration changed after preparation.")
+            names = _pilot_variants(config)
+            resources = config["slurm"]
+            profile = replace(CPU_PROFILE, cpus_per_task=resources["cpus_per_task"],
+                memory=resources["mem"], time=resources["time_limit"], job_name="manuscript-stein-pilot")
+            plan = LaunchPlan(name="manuscript-stein-pilot", task_count=len(names), requires_jax=False,
+                run_task=lambda index, context:_optimize(_read(output/names[index]/"resolved_config.json"), output/names[index]),
+                collect=lambda context:_report_pilot(config, output), runs_root=str(output/"launch"),
+                default_launch="local", default_array=True, slurm_profile=profile)
+            run_launch_plan(plan, args=args, argv=[str(ROOT/"scratch/plot_generali_profit_residuals.py"), *argv], cwd=ROOT)
+        return
     if config["acceptance_constraint"] not in ("historical_model_mean", "none"):
         raise ValueError("Unknown acceptance constraint.")
     if config["optimizer"]["perturbation_space"] != "u" or config["optimizer"]["estimator"] != "stein_difference":

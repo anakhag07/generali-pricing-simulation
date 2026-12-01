@@ -7,7 +7,7 @@ import pytest
 from data.dataset_metadata import REQUIRED_DATASET_COLUMNS
 from objective.policy import SoftmaxPolicy
 from optimization import Optimization, SteinDifferenceGradient
-from scratch.generali_naive_optimization import _NaiveObjective, _density, _select_cohort
+from scratch.generali_naive_optimization import _NaiveObjective, _density, _select_cohort, _observe_minimizer
 
 
 @pytest.mark.parametrize("exclude, expected", [(True, [1, 2]), (False, [1, 2, 3])])
@@ -73,3 +73,27 @@ def test_saturated_sigmoid_endpoint_is_retained_in_histogram():
     np.testing.assert_array_equal(actions,[.2,.2])
     edges = np.linspace(-.1,.2,31)
     assert np.sum(_density(actions,edges)*np.diff(edges)) == pytest.approx(1.)
+
+
+def test_solver_observer_preserves_exact_trajectory_queries_and_rng(tmp_path):
+    X = np.array([[-1.], [0.], [1.]])
+    config = {"action_bounds":[-.1,.2], "optimizer":{"n_grad_samples":7,"sigma":.005,"perturbation_space":"u"}}
+    results = []
+    for observe in (False, True):
+        response = QuadraticResponse()
+        rng = np.random.default_rng(91)
+        objective = _NaiveObjective(response, X, config, .89, np.random.default_rng(92))
+        optimizer = Optimization(objective, X, SteinDifferenceGradient(), algorithm="trust-constr",
+            t_steps=12, n_grad_samples=7, sigma=.005, perturbation_space="u", gradient_rng=rng,
+            grad_norm_tol=1e-6, initial_constr_penalty=1.)
+        if observe:
+            optimizer._minimize_fn = _observe_minimizer(optimizer._minimize_fn, tmp_path)
+        theta, trace = optimizer.solve(np.zeros(2))
+        results.append((theta, trace, np.array(response.queries), rng.bit_generator.state))
+    np.testing.assert_array_equal(results[0][0], results[1][0])
+    np.testing.assert_array_equal(results[0][1].theta_values, results[1][1].theta_values)
+    np.testing.assert_array_equal(results[0][2], results[1][2])
+    assert results[0][3] == results[1][3]
+    diagnostics = pd.read_json(tmp_path/"solver_trace.jsonl", lines=True)
+    assert len(diagnostics) == 12
+    assert (diagnostics.tr_radius > 0).all()

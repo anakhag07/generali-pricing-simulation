@@ -1,0 +1,46 @@
+{
+  "reason": "Shorten a clipped synthetic width-axis label; clarify that noise trajectories are not fixed-DGP Pareto frontiers. Numerical outputs and completed contracts unchanged.",
+  "relocations": [
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-outside-noise/coverage_vs_reference_width.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-report-layout/coverage_vs_reference_width.pdf",
+      "bytes": 37253,
+      "sha256": "3ac25cc3f27d2824e6793f1ce4c2a46a3663139a61ec4fe89ac80f89d8430248"
+    },
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-outside-noise/joint_coverage_by_outside_noise.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-report-layout/joint_coverage_by_outside_noise.pdf",
+      "bytes": 35174,
+      "sha256": "cd85887d28b21ad93056b3b9d72f43a3194b1536e70478485344777630b39ac0"
+    },
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-outside-noise/outside_coverage_by_noise.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-report-layout/outside_coverage_by_noise.pdf",
+      "bytes": 34569,
+      "sha256": "0377cad5ec821b42c6f7f68764ec4c3afdc518691a81ac9311c8ec98839c67a5"
+    },
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-outside-noise/quantile_by_outside_noise.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-report-layout/quantile_by_outside_noise.pdf",
+      "bytes": 34619,
+      "sha256": "1add9e1c6c3d9815203990d4520f86766e0653fb11716cf7604186d474b6bdf4"
+    },
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-outside-noise/reference_width_by_outside_noise.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-report-layout/reference_width_by_outside_noise.pdf",
+      "bytes": 34881,
+      "sha256": "a34bcfb2b3ec712f1e3aca05e7981e34e96b15d62e75970c51461f54d1126136"
+    },
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-outside-noise/report_provenance.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-report-layout/report_provenance.json",
+      "bytes": 2670,
+      "sha256": "2843088525ad1f97486b6b67c6938a9b7ef202ca4b7ca6453ea27c4da89a2fb2"
+    }
+  ],
+  "original_reporting_source": {
+    "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-design-weighted-leverage/src/experiments/envelopes/wild_reporting.py",
+    "archive": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-report-layout/wild_reporting.py",
+    "sha256": "404ee9d7f6edcd3335722c032b6221fde33cd44f1ade26653584e9fcdc805c8c"
+  }
+}

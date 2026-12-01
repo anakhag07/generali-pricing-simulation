@@ -2305,6 +2305,102 @@ and calibration state; do not clamp the norm or impute a coverage decision.
 An unavailable headline query cannot provide a policy or a complete regret
 comparison, even if its fitted prediction scores remain finite.
 
+### 7.24 Design-weighted linear residual bands
+
+The one-moved-observation comparison assumes the mean residual
+$g=f-\widehat f=\phi^{\top}\beta^{\star}$ is linear in fixed features, with
+independent heteroskedastic Gaussian observation errors. It does not require
+linearity of $f$ or $\widehat f$. The 299 unchanged rows form a fixed trusted
+design; every trusted weight remains one. With its Gram matrix $G_C$, define
+
+$$
+b_i=\phi_i^{\top}G_C^{-1}\phi_i,\qquad
+\tau_0=\max_{i\in C} b_i,\qquad
+w_i=\min(1,\tau/b_i),\qquad \tau\in\{\tau_0,2\tau_0,4\tau_0\}.
+$$
+
+Use weight one for zero $b_i$. Require full central rank, more central rows than
+features, and $0<\tau<1$. Since $G_W=P^{\top}WP\succeq G_C$,
+$h_i^W=w_i\phi_i^{\top}G_W^{-1}\phi_i\leq w_i b_i\leq\tau$.
+The numerical implementation uses QR of $W^{1/2}P$ for weighted fitting and
+queries; the unweighted path is exactly the unit-weight special case.
+
+For observed residual vector $y_{\rm res}=Y-\widehat f$, the fitted coefficient,
+wild-bootstrap perturbation, and coefficient covariance are
+
+$$
+\widetilde\beta_W=G_W^{-1}P^{\top}Wy_{\rm res},\qquad
+d_b=G_W^{-1}P^{\top}W\,\mathrm{diag}(e)\xi_b,\qquad
+V_W=G_W^{-1}P^{\top}W\Sigma WP G_W^{-1}.
+$$
+
+Here $e=y_{\rm res}-P\widetilde\beta_W$ is the unscaled fitted residual.
+Weights and the trusted set are frozen across response and multiplier repeats.
+The normalization $\ell_W(z)=\sqrt{\phi(z)^{\top}G_W^{-1}\phi(z)}$ is not a
+standard error. The existing affine all-real statistic calibrates its multiplier
+quantile over all saved context fibers. Use the same symmetric transfer for
+OLS and WLS: $r_W=|\widetilde g_W|+q_W\ell_W$, with full width $2r_W$.
+The historical asymmetric transferred results remain distinct.
+
+Replay the original six designs, observation innovations and exact Rademacher
+arrays; validate saved hashes and OLS parity. Central-width grids are descriptive
+only. Coverage is evaluated against the known conditional mean, both at the moved
+logged observation and jointly over all contexts and real actions. Bootstrap
+coverage is empirical; the leverage inequality alone does not prove it.
+
+A separately labeled quadratic companion uses
+$f_Q=x_1-.5x_2+.25x_3+.5a-.5a^2$ and $\widehat f_Q=f_Q-g$, preserving the exact
+residual experiment. Common-reference optimum widths use every response repeat;
+own-policy metrics use repetition zero. All actions come from repository solvers.
+For a scalar negative lower envelope with strong-convexity constant $\mu=1$,
+choose any $s\in[-1,1]$ and let $v$ be the smooth derivative plus $s$ times the
+fitted residual slope. Its global gap at a returned action is bounded by
+
+$$
+\frac{v^2}{2\mu}+|\widetilde g_W|-s\widetilde g_W.
+$$
+
+This epsilon-subgradient certificate handles kinks without changing the
+objective. Selecting the dual certificate never selects or replaces the action.
+Repository scalar refinements target bounds above $10^{-5}$; retain both solver
+status and the final certificate. See `docs/design_weighted_leverage.md` and
+`tests/experiments/test_design_weighted.py`.
+
+### 7.25. Outside-noise continuation and weighted Generali feature bands
+
+The paired outside-noise continuation changes only the moved row's scale:
+$$
+R_i=\phi_i^\top\beta^\star+\sigma_i\kappa_i Z_i,\qquad
+\kappa_i=1\ (i\ne0),\quad\kappa_0\in\{1,2,5,10\}.
+$$
+The saved innovations, bootstrap signs, central design, linear residual truth,
+and quadratic companion are unchanged. This is heteroskedasticity, not mean
+misspecification. Each scale is a named condition in the existing study.
+
+For the Generali coefficient ellipsoid, factor $W^{1/2}P=QR$ and use
+$$
+\widehat\beta_W=R^{-1}Q^\top W^{1/2}r,\qquad
+d_b=R^{-1}Q^\top W^{1/2}\mathrm{diag}(e)\xi_b,\qquad
+T_b=\|R d_b\|_2.
+$$
+Keep raw fitted residuals $e=r-P\widehat\beta_W$. The query half-width is
+$q\|R^{-\top}\phi\|_2$; the saved asymmetric transfer is unchanged.
+This extends `feature_wild.py` with fixed positive weights, without changing
+the unit-weight arithmetic. It does not assume weights equal inverse variances.
+
+The real-data trusted region is a design-only ellipsoid proxy for central
+support. Compute coordinate medians and interquartile ranges on the saved
+representation split (standard-deviation fallback for zero IQR; unit scale for
+constant coordinates). The central region contains points whose squared
+standardized distance is at most the representation split's 90th percentile.
+On the beta split use this region in the existing central-design leverage cap,
+with $\tau_0=\max_{i\in C}\phi_i^\top G_C^{-1}\phi_i$ and multipliers 1, 2, 4.
+The region is frozen before using responses and is not an estimated density or
+evidence of larger outside noise. All saved customer splits and multiplier
+coordinates are retained. Widths are evaluated at common action grids and exact
+saved repository policy actions; no new policy optimization occurs. True-mean
+coverage on observed Generali data remains unknown.
+
 ## 8. Gradients and Estimators
 
 For a differentiable action objective and policy, the population chain rule is

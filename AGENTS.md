@@ -70,7 +70,35 @@ current main sources or rewrite completed contracts. Five historical Generali
 source worktrees, the unmerged Design-Bench worktree, and all result artifacts
 remain in place. The unmerged `feature/generali-interaction-bands` and
 `chore/cleanup-merged-worktrees-20261102` branches are also retained; this cleanup
-is recorded on `chore/cleanup-merged-worktrees-20261115`. PR #195 is merged;
+is recorded on `chore/cleanup-merged-worktrees-20261115`. The design-weighted continuation uses `manifests/residual-design-weighted-outside-noise.json`
+and `scratch/generali_residual_wild_design_weighted.json` through the existing
+wild manifest and Generali basis entry points. See
+`docs/design_weighted_noise_and_generali.md` and MATH 7.25. Only the moved row's
+synthetic noise SD changes; the residual mean remains linear. Generali keeps
+its saved affine basis, coefficient ellipsoid and asymmetric transfer, using
+a representation-only median/IQR central-support rule. `WildFeatureDesign`
+now accepts fixed positive weights; unit weights preserve the saved fit.
+The real-data continuation evaluates saved repository policy actions without
+new optimization. Do not mix its transferred widths with the symmetric
+synthetic envelopes. Preserve prior sources via the completed study's snapshot
+and commit `28c921d`; never rewrite historical source contracts.
+The follow-up numerical implementation is pinned at `0e93150`, and both studies
+completed. Its report-only synthetic axis-label fix is indexed in
+`scratch/retired_experiments/design_weighted_noise_report_layout_20261119.json`;
+the separate validation archive index is
+`scratch/retired_experiments/design_weighted_noise_validation_20261119.json`.
+Runtime source snapshots preserve the original reporting file for exact
+collector replay; current plotting helpers can replay saved summary/CSV data.
+The existing Generali entry point's `--render-weighted-outside SUMMARY_JSON`
+adds `outside_logged_envelope_endpoints.pdf`, CSV and separate replay provenance
+to the chosen report folder. It verifies saved fits and reproduces outside
+logged mean widths before averaging separately transferred endpoints. These
+intervals summarize outside rows relative to their predictors; they are not
+individual-customer bands or confidence intervals for a population mean. The
+trusted-region mask stays fixed across tau values. No fitting or optimization
+occurs and completed numerical contracts remain unchanged.
+
+PR #195 is merged;
 new implementation work starts from main.
 
 PR #195 review fixes were developed in `worktrees/pr-synthetic-residual-review`
@@ -311,6 +339,24 @@ checkpoints are archived in the matching `-checkpoints` directory, indexed by
 Do not replace the retained comparison variants or change their source contracts.
 
 Project context: simulation and optimization repo. Users should be able to specify an experiment config and compare how different gradient methods perform across different objectives and policy types. Primary entry point is `main.py`.
+
+The design-weighted one-point comparison is a `design_weighted` study mode of
+the existing `wild_bootstrap_envelopes` family, configured by
+`manifests/residual-design-weighted.json`. Reusable optional WLS geometry lives
+in `envelopes/wild.py`; `design_weighted_study.py` verifies historical input and
+draw hashes and owns checkpoints/collection, while `design_weighted_companion.py`
+owns repository policy solves and convex gap certificates. Results live in
+`residual-heteroskedastic-leverage-fixed-noise/design-weighted-ols/` under the
+shared results root. All 299 unchanged rows have weight one; only moved row zero
+is downweighted. Tau comes from central design leverage and never from responses.
+Assume linearity of g=f-fhat, not f. Both methods use symmetric residual transfer;
+do not compare these widths/coverage directly with the old asymmetric transfer.
+The labeled quadratic companion changes f and fhat together, leaving g and noise
+unchanged. Its common-reference widths average all repetitions; own-policy
+diagnostics use repetition zero. Every action comes from repository solvers.
+Nonsmooth solver status and the independent strong-convexity gap certificate are
+separate diagnostics; retain unsuccessful scalar refinement records even when
+their endpoints pass the certificate. See `docs/design_weighted_leverage.md`.
 
 ## Core Working Rules
 

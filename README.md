@@ -170,6 +170,11 @@ See [the study protocol](docs/generali_residual_basis_study.md) for execution an
 checkpointing through the existing diagnostic entry point. The `_trimmed.json`
 configuration repeats the study after the ten-record exclusion sensitivity
 analysis while preserving original split and multiplier coordinates.
+The `_interactions.json` configuration fits only `[1,x,a,xa]`, then adds
+`a²` and `a⁴`, and compares against cached MLP mean/customer-norm curves.
+Its separate `action-interaction-basis-study` results contain vector PDFs;
+collection does not retrain the MLP or optimize a policy. See the study protocol
+for the exact command and feature definitions.
 Wall-time interruptions retain checkpoints and stop the task; repeat the same
 command to resume MLP training or policy optimization from its saved iterate.
 

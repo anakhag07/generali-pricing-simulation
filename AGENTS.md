@@ -1,5 +1,28 @@
 # Agent Instructions
 
+## Shared agent environment
+
+Use `simulation_env` for all Python agent work, including tests, demos, analysis,
+plotting, PDF inspection and documentation tools. Activate it in every new shell
+with `source /orcd/software/core/001/pkg/miniforge/24.3.0-0/etc/profile.d/conda.sh`
+followed by `conda activate simulation_env`. Check installed packages first and
+install missing reusable tools into this environment with `python -m pip install`;
+do not use per-task `/tmp` package directories or silently fall back to base.
+The user authorizes routine required-tool installation in this environment;
+request only platform-required sandbox escalation, not repeated user permission.
+Agent/development tools are separate from application runtime dependencies.
+
+The 2026-12-01 integration stack starts with calibration/held-out support,
+then weighted-bootstrap support, then interaction bases. New thesis experiments
+must use full-design leverage and asymmetric transfer; the historical
+trusted-subset weighting studies do not implement that specification. Prepare
+a separate method-alignment change before rerunning experiments, retaining
+historical contracts. The canonical checkout stays on `main` while these PRs
+are reviewed. The local Design-Bench branch/worktree was removed at the user's
+request; remote PR #162 remains open. Its recovery and source checksums are in
+`scratch/retired_experiments/design_bench_local_20261201.json`, superseding older
+instructions to retain that checkout.
+
 The supplied held-out OLS/Stein revision is `scratch/generali_heldout_ols.json`,
 using the existing residual entry point's `--heldout-ols` and explicit stage.
 Its companion `scratch/generali_heldout_ols.py` retains only the 4,999 eligible

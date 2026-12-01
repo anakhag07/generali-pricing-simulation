@@ -140,6 +140,14 @@ checkouts, Design-Bench, and the unmerged interaction and earlier cleanup branch
 
 ## Reading and recovery
 
+The user retired Design-Bench from the thesis experiment plan on 2026-12-01.
+Its local branch and worktree were removed after checking the remote PR head,
+tracked/untracked/ignored contents, data symlinks, and local/Slurm activity.
+Remote PR #162 and its branch remain open and unchanged. The removal and
+tracked-source checksums are in
+[design_bench_local_20261201.json](design_bench_local_20261201.json).
+This supersedes the older notes above that retained the Design-Bench checkout.
+
 Read summaries, tables, PDFs, and arrays directly at the new paths. Resolve an
 old path by matching its project prefix in either relocation index and retaining the
 suffix. Original manifests/results can describe older configurations than the

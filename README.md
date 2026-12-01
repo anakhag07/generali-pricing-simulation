@@ -54,6 +54,9 @@ pytest -q
 ```
 
 The dev extra includes `Markdown` for the math-document tests; it is not a runtime dependency.
+On this workspace, activate the existing `simulation_env` for Python agent tasks
+as well as tests and demos. Install missing reusable development/PDF tools there
+instead of creating temporary package directories; see `AGENTS.md`.
 
 ### Residual-heteroskedastic studies
 

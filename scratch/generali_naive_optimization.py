@@ -426,6 +426,81 @@ def _report_pilot(config, output):
     print(pd.DataFrame(rows)[["sigma", "steps", "message", "mean_profit", "feasible", "optimality"]].to_string(index=False), flush=True)
 
 
+def _report_pilot_distributions(config, output):
+    from itertools import combinations
+    from scipy.stats import wasserstein_distance
+
+    pilot = _read(output/"contract.json")
+    if pilot["config"] != config:
+        raise ValueError("Pilot configuration differs from its saved contract.")
+    baseline = Path(config["baseline"])
+    parent = _read(_checked(pilot["parent_contract"]))
+    _, state = _load_state(baseline, parent["config"])
+    destination = output/"policy-distributions"
+    if destination.exists() and any(destination.iterdir()):
+        raise FileExistsError("Archive the existing distribution report before replacing it.")
+    destination.mkdir(exist_ok=True)
+    edges = np.linspace(*parent["config"]["action_bounds"],
+        round(np.diff(parent["config"]["action_bounds"])[0]/parent["config"]["histogram_bin_width"])+1)
+    cases, inputs, statistics, histograms = [], [file_record(output/"contract.json"), parent["prepared"]], [], []
+    for folder in [baseline, *[output/name for name in _pilot_variants(config)]]:
+        summary_path = folder/"optimization/summary.json"
+        summary = _read(summary_path)
+        contract = _read(_checked(summary["contract"]))
+        if summary["status"] != "complete" or contract["prepared"] != parent["prepared"]:
+            raise ValueError("Require completed runs on the identical saved cohort.")
+        with np.load(_checked(summary["artifact"]), allow_pickle=False) as saved:
+            np.testing.assert_array_equal(saved["row_indices"], state["row_indices"])
+            actions = saved["actions"].copy()
+        sigma = contract["config"]["optimizer"]["sigma"]
+        label = f"σ = {sigma:g}" + (" (baseline)" if folder == baseline else "")
+        cases.append((sigma, label, actions))
+        quantiles = np.quantile(actions, [.05, .5, .95])
+        statistics.append({"sigma":sigma, "contexts":len(actions), "mean":float(actions.mean()),
+            "std":float(actions.std()), "minimum":float(actions.min()), "p05":quantiles[0],
+            "median":quantiles[1], "p95":quantiles[2], "maximum":float(actions.max()),
+            "fraction_at_least_019":float(np.mean(actions >= .19))})
+        histograms.extend({"sigma":sigma, "bin_left":left, "bin_right":right,
+            "optimized_density":density, "historical_density":historical}
+            for left,right,density,historical in zip(edges[:-1],edges[1:],
+                _density(actions,edges),_density(state["historical_actions"],edges)))
+        inputs.extend([file_record(summary_path), summary["contract"], summary["artifact"]])
+    figures = []
+    with plt.rc_context(STYLE):
+        for overlay in (False, True):
+            fig, axes = plt.subplots(1, len(cases), figsize=(18,4.5), sharex=True,
+                                     sharey=True, constrained_layout=True)
+            for ax, (_, label, actions) in zip(axes, cases):
+                _action_histogram(ax, edges, actions, state["historical_actions"] if overlay else None)
+                _axis(ax, "Density", label)
+                ax.set_xlim(edges[0],edges[-1])
+                ax.legend()
+            path = destination/("policy_distributions_vs_historical.pdf" if overlay else "policy_distributions.pdf")
+            fig.savefig(path, format="pdf")
+            plt.close(fig)
+            figures.append(path)
+    comparisons = []
+    for (sigma_a, _, a), (sigma_b, _, b) in combinations(cases, 2):
+        counts_a = np.histogram(a,edges)[0]/len(a)
+        counts_b = np.histogram(b,edges)[0]/len(b)
+        comparisons.append({"sigma_a":sigma_a, "sigma_b":sigma_b,
+            "histogram_total_variation":float(.5*np.abs(counts_a-counts_b).sum()),
+            "wasserstein_distance_percentage_points":float(100*wasserstein_distance(a,b)),
+            "paired_mean_absolute_difference_percentage_points":float(100*np.mean(np.abs(a-b))),
+            "paired_correlation":float(np.corrcoef(a,b)[0,1])})
+    for name, rows in (("distribution_statistics",statistics),("histogram_coordinates",histograms),
+                       ("distribution_comparisons",comparisons)):
+        pd.DataFrame(rows).to_csv(destination/f"{name}.csv", index=False)
+    shutil.copy2(Path(__file__), destination/"generali_naive_optimization.py")
+    write_json_atomic(destination/"provenance.json", {"inputs":inputs,
+        "report_source":file_record(destination/"generali_naive_optimization.py"),
+        "outputs":[file_record(p) for p in [*figures,*sorted(destination.glob("*.csv"))]],
+        "histogram_bin_width":parent["config"]["histogram_bin_width"],
+        "interpretation":"Exact saved repository policies; no fitting or optimization. Same 4,999 held-out contexts, one-percentage-point bins, shared axes. Historical tails retained in density denominator. Histogram total variation depends on binning; Wasserstein distance compares marginal distributions; paired differences compare the same customers."})
+    print(pd.DataFrame(statistics).to_string(index=False), flush=True)
+    print(pd.DataFrame(comparisons).to_string(index=False), flush=True)
+
+
 def _density(values, edges):
     return np.histogram(values, edges)[0]/(len(values)*np.diff(edges))
 
@@ -575,11 +650,13 @@ def run_naive_study(args, argv):
     """Prepare, optimize, or replay the manuscript revision through the shared launcher."""
     config_path, output = args.naive_optimization.resolve(), args.output_dir.resolve()
     config = _read(config_path)
-    if args.naive_stage in ("prepare-pilot", "pilot", "report-pilot"):
+    if args.naive_stage in ("prepare-pilot", "pilot", "report-pilot", "policy-distributions"):
         if args.naive_stage == "prepare-pilot":
             _prepare_pilot(config, config_path, output)
         elif args.naive_stage == "report-pilot":
             _report_pilot(config, output)
+        elif args.naive_stage == "policy-distributions":
+            _report_pilot_distributions(config, output)
         else:
             if _read(output/"resolved_config.json") != config:
                 raise ValueError("Pilot configuration changed after preparation.")

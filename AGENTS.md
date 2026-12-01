@@ -68,6 +68,11 @@ Pilot trace readers must use Python JSON parsing: saved RNG states include
 128-bit integers rejected by pandas' JSON reader. The failed collector log is
 indexed in `scratch/retired_experiments/manuscript_stein_pilot_collector_20261201.json`;
 the corrected report replays completed artifacts without rerunning optimization.
+The pilot manifest also supports `--naive-stage policy-distributions`, replaying
+the baseline and all pilot actions into `stein-perturbation-pilot/policy-distributions/`.
+Both PDFs share one-percentage-point bins and axes; historical overlays retain
+all logged tails in their denominator. CSVs distinguish marginal histogram/Wasserstein
+comparisons from paired customer-price changes. This stage never optimizes.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

@@ -111,6 +111,17 @@ scale held fixed, use
 `manifests/residual-leverage-fixed-noise-outlier-*.json`; see
 [the fixed-scale study](docs/residual_leverage_fixed_noise.md).
 
+To compare OLS with design-weighted residual fits on those exact saved inputs,
+run `manifests/residual-design-weighted.json` through the same launcher. The
+[design-weighted study](docs/design_weighted_leverage.md) preserves the 299 trusted
+rows, downweights only the moved observation, and reports coverage, central
+widths, and width at a repository-optimized quadratic companion reference.
+The companion preserves the original linear residual and observation noise.
+
+The [outside-noise and Generali continuation](docs/design_weighted_noise_and_generali.md)
+adds a paired outside-noise multiplier sweep and compares affine OLS/WLS bands
+on the saved Generali cohort, preserving its calibration and transfer rules.
+
 ### Current data-location illustrations
 
 For the standalone quadratic wild-bootstrap data-location illustration, run

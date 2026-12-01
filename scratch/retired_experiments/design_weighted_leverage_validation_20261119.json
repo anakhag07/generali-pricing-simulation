@@ -1,0 +1,594 @@
+{
+  "created_utc": "2026-11-19T19:39:01.523566+00:00",
+  "live_jobs_checked": [
+    29672335,
+    29672336
+  ],
+  "archive_root": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation",
+  "disposition": "Validation runs were written directly to scratch-results; production artifacts are retained.",
+  "preserved_document": {
+    "original": {
+      "path": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-ols/EXPERIMENT.md",
+      "bytes": 8566,
+      "sha256": "d4b53a99a18bcad48f4cc7644fa75853a10b9ac26300bd78fdc169e628778d29"
+    },
+    "archive": {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/collector-time-EXPERIMENT.md",
+      "bytes": 8566,
+      "sha256": "d4b53a99a18bcad48f4cc7644fa75853a10b9ac26300bd78fdc169e628778d29"
+    },
+    "current": {
+      "path": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-ols/EXPERIMENT.md",
+      "bytes": 9832,
+      "sha256": "e133733af4f441334ca08bd8a25d3a9eb382af77a09dfff0fa65c33b2cfcaa1d"
+    }
+  },
+  "empty_directories_removed": [],
+  "files": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/collector-time-EXPERIMENT.md",
+      "bytes": 8566,
+      "sha256": "d4b53a99a18bcad48f4cc7644fa75853a10b9ac26300bd78fdc169e628778d29"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/demo/synthetic_quadratic_base__20261119_142744/plots/optimization/steps.csv",
+      "bytes": 423,
+      "sha256": "215f4171bfd16cfc1952896cfcc44add58d4fb613be60df491ca15c372ad6084"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/demo/synthetic_quadratic_base__20261119_142744/summary.json",
+      "bytes": 4036,
+      "sha256": "3445469115b09e9e186079bedc71fd85afd197a1bf41443df3ec69f01039ebca"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/manifest.json",
+      "bytes": 1022,
+      "sha256": "ef00720298ead201daf9e5564300893cda74c13c6a43c3b6f2d7395dc4112c2f"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_ols.json",
+      "bytes": 1269,
+      "sha256": "f33fb1ea1d3afa807222a32ec3c0eb945889373d65eeb76fa01e790411e15d2d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_ols.npz",
+      "bytes": 1019686,
+      "sha256": "d9ed52f0b80a95f7bd6aff82ba49640f406e6485ec2a1a08cd92f46f0f490fef"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_truth.json",
+      "bytes": 705,
+      "sha256": "6849949f22cb6aa5501389025e2d9272cfc6fd12f7ac893f543a8a322b6ad1f4"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_truth.npz",
+      "bytes": 933,
+      "sha256": "1940298e4eca2872f7aaec0bc84a9789b51df0a54bfca809765478d9dcb50280"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x1.json",
+      "bytes": 1282,
+      "sha256": "808a0b2c6a14365c377fce6196013d633062b30121f6dad7a8394420890d0236"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x1.npz",
+      "bytes": 1062094,
+      "sha256": "dbb22d67c91eb9efc2a17bcff98bcade0fd2e6c827ca306ef497cfab3015012d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x2.json",
+      "bytes": 1281,
+      "sha256": "71279ab2324ae1df73802b188af0e301826b79d47cb0366e6f9042e126c1d09a"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x2.npz",
+      "bytes": 702895,
+      "sha256": "7fa3a6a357cd5ad5434d9fb4239688c622001427b145e7936de87bf151bdeec6"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x4.json",
+      "bytes": 1281,
+      "sha256": "059a44c7c857fedf616c5f3dd9c89e95941703e084f6ab3a8369ca6f8c15a2c4"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x4.npz",
+      "bytes": 1220099,
+      "sha256": "0560c173ddb30d028151fd5c597ff68d94864b361acc0338daa6d5f1fec238f3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/headline.npz",
+      "bytes": 383238,
+      "sha256": "47f528c35ffbb7fc837ffe3bbfae536238beee0e24404e8daa7e21ffc5f53207"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/repetitions.npz",
+      "bytes": 7981,
+      "sha256": "ea438f135b7db494691cb6ea0c65506b48c5032038e821c7e3abbdc7fb725a6c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/pilot/conditions/residual-leverage-fixed-noise-outlier-1000/state.json",
+      "bytes": 21194,
+      "sha256": "5226d953ad949f52bb5c0334beaf9f8d1cf7f2356fdec0cfa32e33fe78c1d8cc"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_ols.json",
+      "bytes": 5496,
+      "sha256": "bb9885622e46d52374c0dd0f8e18cdf731b74d73f28991c1376302fdfc4e0ee7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_ols.npz",
+      "bytes": 1022026,
+      "sha256": "9916fdddee495d3c8cb2072bc463f86b084bf4366a0d89fc3415c4698e792af8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_truth.json",
+      "bytes": 723,
+      "sha256": "bed326cd0c55acdc57563240d8daf41760565f0b0145e2dbe5ce4cbc3da62b24"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_truth.npz",
+      "bytes": 933,
+      "sha256": "1940298e4eca2872f7aaec0bc84a9789b51df0a54bfca809765478d9dcb50280"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x1.json",
+      "bytes": 40511,
+      "sha256": "16d5a1f3d15aa2f0816e899c68eb63eec3c067bd06564a4c5c85f3cabace0cb8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x1.npz",
+      "bytes": 1064591,
+      "sha256": "430c1239a6ab69f1920c76ac9471e133530dd913f70d240fedb4e35dab943e2d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x2.json",
+      "bytes": 70654,
+      "sha256": "c8fc342eda6715524abcaede01ac6e6fbe93f3a90d3a4a389294ff9f65770f45"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x2.npz",
+      "bytes": 705400,
+      "sha256": "2ded87ce96691e13b90b2d37dc292ae7adca0a6519c111475cfbd696f1d574c0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x4.json",
+      "bytes": 67734,
+      "sha256": "8e16ddf9b1840b8bc4d6b0a4cdc557fef9e785323dfbeb820c137d7200b309f0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x4.npz",
+      "bytes": 1222601,
+      "sha256": "b33421b44db90d1f4b899634a960102109401774f3bac197e5d8548bb56f681b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/headline.npz",
+      "bytes": 383238,
+      "sha256": "47f528c35ffbb7fc837ffe3bbfae536238beee0e24404e8daa7e21ffc5f53207"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/repetitions.npz",
+      "bytes": 7981,
+      "sha256": "ea438f135b7db494691cb6ea0c65506b48c5032038e821c7e3abbdc7fb725a6c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/scalar-refinement-pilot/conditions/residual-leverage-fixed-noise-outlier-1000/state.json",
+      "bytes": 21455,
+      "sha256": "69747fb613c09888e0562745f498aeb350fe13e08bf2e2cd663598a12aad56d4"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/sweeps/scalar-refinement-validation/tasks/task_005.json",
+      "bytes": 368,
+      "sha256": "820a9819fc9e48d3952c796083979f312430b02469d33477fd4e55f81c0ce089"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/sweeps/trust-region-validation/tasks/task_005.json",
+      "bytes": 368,
+      "sha256": "c095df24819b5a7e0091a0b8e4eeae4de10838f898560824669c0d91405f40ae"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/sweeps/validation/tasks/task_005.json",
+      "bytes": 350,
+      "sha256": "c0e5482b45dcedebd640b7f4e4676689aa15c56123b0d6bf532d628dc637d4a9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_ols.json",
+      "bytes": 5906,
+      "sha256": "df2f234b13e380bf4db49aedfeb218c325e37c71dd2412062ebe41bedcf2858c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_ols.npz",
+      "bytes": 1022026,
+      "sha256": "9916fdddee495d3c8cb2072bc463f86b084bf4366a0d89fc3415c4698e792af8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_truth.json",
+      "bytes": 723,
+      "sha256": "7619c3ae09276923dcc32861fa1cdb0254f73654aa547803502732d9d9839deb"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_truth.npz",
+      "bytes": 933,
+      "sha256": "1940298e4eca2872f7aaec0bc84a9789b51df0a54bfca809765478d9dcb50280"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x1.json",
+      "bytes": 43556,
+      "sha256": "bc9b935f5d5c754df7808172b23110f3ca78416bab022798a70639b02b78a352"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x1.npz",
+      "bytes": 1064591,
+      "sha256": "430c1239a6ab69f1920c76ac9471e133530dd913f70d240fedb4e35dab943e2d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x2.json",
+      "bytes": 82774,
+      "sha256": "49d02158aae14edc0675ea6d21b458617cc1fecddf7a3455d3d4985478155fb6"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x2.npz",
+      "bytes": 705401,
+      "sha256": "79a505416074725004ac49f033334e9b3354b9b4ac2bd413378283b73d616158"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x4.json",
+      "bytes": 73353,
+      "sha256": "93eb386cb425fad52d84cb307d5417c9ae9047c54a24f8cdc0db364facdfea48"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/companion_wls_tau_x4.npz",
+      "bytes": 1222601,
+      "sha256": "b33421b44db90d1f4b899634a960102109401774f3bac197e5d8548bb56f681b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/headline.npz",
+      "bytes": 383238,
+      "sha256": "47f528c35ffbb7fc837ffe3bbfae536238beee0e24404e8daa7e21ffc5f53207"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/repetitions.npz",
+      "bytes": 7981,
+      "sha256": "ea438f135b7db494691cb6ea0c65506b48c5032038e821c7e3abbdc7fb725a6c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/residual-heteroskedastic-leverage-fixed-noise/trust-region-validation/conditions/residual-leverage-fixed-noise-outlier-1000/state.json",
+      "bytes": 21457,
+      "sha256": "84260e3759537c6568c75ad184e05c4ba5de24a9b54a80e8dfcf946e42cdafc7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/scalar-refinement-manifest.json",
+      "bytes": 1040,
+      "sha256": "9998aed794022e464dacc9b445f1625840ceaa2f72a62865c2c4a50dbd871bac"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/source-contract.json",
+      "bytes": 11024,
+      "sha256": "12d55b1b880c3d0d866e23454f53cccff3ff53975377c4574345857e47e3af42"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/envelopes/core.py",
+      "bytes": 12761,
+      "sha256": "0e44c2577a052e93a8f08658c883a5ff5f98280a1cbb877ad84774f567b17eae"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/envelopes/design_weighted_companion.py",
+      "bytes": 8357,
+      "sha256": "b11a33eeb0d37ecbeef07a072dcad32843baa35d56630257b8ef4024a2e9406d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/envelopes/design_weighted_study.py",
+      "bytes": 23384,
+      "sha256": "76f831154cdf477d0bfa6b556670407f85e0b26c30474290e9e555058214496d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/envelopes/linear.py",
+      "bytes": 15924,
+      "sha256": "d191af6bc430ea485700f9f235b9cd8f13902661a117da86dc50b5cc6dc914a2"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/envelopes/quadratic.py",
+      "bytes": 9559,
+      "sha256": "9857d9f33e2e65546dd5631ed9f99da10560b8a1790fdf24ec9a3c8352abe974"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/envelopes/wild.py",
+      "bytes": 19251,
+      "sha256": "5d439900893640f147d49d2940b7bc8dfe29dc3a35690f8dea0392be58b53b16"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/offline_bootstrap_math.py",
+      "bytes": 9261,
+      "sha256": "bed975dca6cf83b7d6031d8b0feec98408eb30beb62d20ce2627e6d9fc959115"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/results.py",
+      "bytes": 3428,
+      "sha256": "acf5c8046df6a9dfcac7d32eb0d6b2d606a065d6699769c968d9a383556ef14e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/seeds/__init__.py",
+      "bytes": 585,
+      "sha256": "bfa4b9b1e27f40a775ebb7dd1069fdde6f1b74b51641d5890692434ce5b1bbd3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/seeds/replicate.py",
+      "bytes": 2829,
+      "sha256": "d7c9e7b47bc864a8fc2274ecb4911c156c1d6c69991ece5c6be8a72c985cc8e6"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/seeds/streams.py",
+      "bytes": 6167,
+      "sha256": "04ca16b7fdc11a19a72f0221bb227fcbfbc70e247cbc9b0c9a6fcf386967c52b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/experiments/settings.py",
+      "bytes": 10339,
+      "sha256": "c145b7dab5c8a4dfaf74144fbd85dbae19f7819bb77f4a3be9e79847851a91f9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/objective/base.py",
+      "bytes": 2330,
+      "sha256": "b1b64ab71ed33fd70618bf5f40218a5d2c48f6650f0821178177ca0028d3bb32"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/__init__.py",
+      "bytes": 736,
+      "sha256": "7c66568c620517d21f346eac3f767c09f6ec90835387dd12654ef5183a7f1bbe"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/base.py",
+      "bytes": 21533,
+      "sha256": "e86073c63f02f0b6c79a0938cbc6300b450474e35244aef7468a9bfe3479c6ec"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/gradients/__init__.py",
+      "bytes": 364,
+      "sha256": "f28a9b4013921c2d41f10ea08e3df419f78f59f477a376c64fe2867527f47c3e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/gradients/methods.py",
+      "bytes": 16570,
+      "sha256": "fdb0eb572f054de06ed7ee2742902b73412af0b5b09621201433cdc55370b6b5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/helpers.py",
+      "bytes": 5851,
+      "sha256": "3a4bdcd027de35543124c0f3f2f5cde65b7f53cc62b26e473db78d879bfc58d7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/optax_loop.py",
+      "bytes": 2925,
+      "sha256": "5c6cc5ce1fab38dddc5e097ffe9893d8b7494204303ca389da012545477ca215"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/solvers.py",
+      "bytes": 9450,
+      "sha256": "c75f377d747c8cd8e7053d393da9ecdc2d17961957a8639247b125c6ec574153"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/pilot/src/optimization/steps.py",
+      "bytes": 2538,
+      "sha256": "7e687ee5a5733842c6f28417eea892fec2a1938487e3c0819c4c4504ad3998a3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/source-contract.json",
+      "bytes": 11066,
+      "sha256": "4031961fc71e3fd60c634d20159cb75c69704857a783cca2df89de0eed7b8b98"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/envelopes/core.py",
+      "bytes": 12761,
+      "sha256": "0e44c2577a052e93a8f08658c883a5ff5f98280a1cbb877ad84774f567b17eae"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/envelopes/design_weighted_companion.py",
+      "bytes": 10022,
+      "sha256": "2feaf20e50b18d0a6725a6b1179b796622c2dfba3d53dc46372a580793afc3b3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/envelopes/design_weighted_study.py",
+      "bytes": 23454,
+      "sha256": "118397de8d16b133279811ad3410fe421d87b0e02a7177bc4246b5914787bccb"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/envelopes/linear.py",
+      "bytes": 15924,
+      "sha256": "d191af6bc430ea485700f9f235b9cd8f13902661a117da86dc50b5cc6dc914a2"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/envelopes/quadratic.py",
+      "bytes": 9559,
+      "sha256": "9857d9f33e2e65546dd5631ed9f99da10560b8a1790fdf24ec9a3c8352abe974"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/envelopes/wild.py",
+      "bytes": 19251,
+      "sha256": "5d439900893640f147d49d2940b7bc8dfe29dc3a35690f8dea0392be58b53b16"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/offline_bootstrap_math.py",
+      "bytes": 9261,
+      "sha256": "bed975dca6cf83b7d6031d8b0feec98408eb30beb62d20ce2627e6d9fc959115"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/results.py",
+      "bytes": 3428,
+      "sha256": "acf5c8046df6a9dfcac7d32eb0d6b2d606a065d6699769c968d9a383556ef14e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/seeds/__init__.py",
+      "bytes": 585,
+      "sha256": "bfa4b9b1e27f40a775ebb7dd1069fdde6f1b74b51641d5890692434ce5b1bbd3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/seeds/replicate.py",
+      "bytes": 2829,
+      "sha256": "d7c9e7b47bc864a8fc2274ecb4911c156c1d6c69991ece5c6be8a72c985cc8e6"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/seeds/streams.py",
+      "bytes": 6167,
+      "sha256": "04ca16b7fdc11a19a72f0221bb227fcbfbc70e247cbc9b0c9a6fcf386967c52b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/experiments/settings.py",
+      "bytes": 10339,
+      "sha256": "c145b7dab5c8a4dfaf74144fbd85dbae19f7819bb77f4a3be9e79847851a91f9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/objective/base.py",
+      "bytes": 2330,
+      "sha256": "b1b64ab71ed33fd70618bf5f40218a5d2c48f6650f0821178177ca0028d3bb32"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/__init__.py",
+      "bytes": 736,
+      "sha256": "7c66568c620517d21f346eac3f767c09f6ec90835387dd12654ef5183a7f1bbe"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/base.py",
+      "bytes": 21533,
+      "sha256": "e86073c63f02f0b6c79a0938cbc6300b450474e35244aef7468a9bfe3479c6ec"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/gradients/__init__.py",
+      "bytes": 364,
+      "sha256": "f28a9b4013921c2d41f10ea08e3df419f78f59f477a376c64fe2867527f47c3e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/gradients/methods.py",
+      "bytes": 16570,
+      "sha256": "fdb0eb572f054de06ed7ee2742902b73412af0b5b09621201433cdc55370b6b5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/helpers.py",
+      "bytes": 5851,
+      "sha256": "3a4bdcd027de35543124c0f3f2f5cde65b7f53cc62b26e473db78d879bfc58d7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/optax_loop.py",
+      "bytes": 2925,
+      "sha256": "5c6cc5ce1fab38dddc5e097ffe9893d8b7494204303ca389da012545477ca215"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/solvers.py",
+      "bytes": 9450,
+      "sha256": "c75f377d747c8cd8e7053d393da9ecdc2d17961957a8639247b125c6ec574153"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/scalar-refinement-pilot/src/optimization/steps.py",
+      "bytes": 2538,
+      "sha256": "7e687ee5a5733842c6f28417eea892fec2a1938487e3c0819c4c4504ad3998a3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/envelopes/core.py",
+      "bytes": 12761,
+      "sha256": "0e44c2577a052e93a8f08658c883a5ff5f98280a1cbb877ad84774f567b17eae"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/envelopes/design_weighted_companion.py",
+      "bytes": 10478,
+      "sha256": "4f7576f187a6a9a094d87227b240f755829890de89f4436d4d437ae4c9770b69"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/envelopes/design_weighted_study.py",
+      "bytes": 23454,
+      "sha256": "118397de8d16b133279811ad3410fe421d87b0e02a7177bc4246b5914787bccb"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/envelopes/linear.py",
+      "bytes": 15924,
+      "sha256": "d191af6bc430ea485700f9f235b9cd8f13902661a117da86dc50b5cc6dc914a2"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/envelopes/quadratic.py",
+      "bytes": 9559,
+      "sha256": "9857d9f33e2e65546dd5631ed9f99da10560b8a1790fdf24ec9a3c8352abe974"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/envelopes/wild.py",
+      "bytes": 19251,
+      "sha256": "5d439900893640f147d49d2940b7bc8dfe29dc3a35690f8dea0392be58b53b16"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/offline_bootstrap_math.py",
+      "bytes": 9261,
+      "sha256": "bed975dca6cf83b7d6031d8b0feec98408eb30beb62d20ce2627e6d9fc959115"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/results.py",
+      "bytes": 3428,
+      "sha256": "acf5c8046df6a9dfcac7d32eb0d6b2d606a065d6699769c968d9a383556ef14e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/seeds/__init__.py",
+      "bytes": 585,
+      "sha256": "bfa4b9b1e27f40a775ebb7dd1069fdde6f1b74b51641d5890692434ce5b1bbd3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/seeds/replicate.py",
+      "bytes": 2829,
+      "sha256": "d7c9e7b47bc864a8fc2274ecb4911c156c1d6c69991ece5c6be8a72c985cc8e6"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/seeds/streams.py",
+      "bytes": 6167,
+      "sha256": "04ca16b7fdc11a19a72f0221bb227fcbfbc70e247cbc9b0c9a6fcf386967c52b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/experiments/settings.py",
+      "bytes": 10339,
+      "sha256": "c145b7dab5c8a4dfaf74144fbd85dbae19f7819bb77f4a3be9e79847851a91f9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/objective/base.py",
+      "bytes": 2330,
+      "sha256": "b1b64ab71ed33fd70618bf5f40218a5d2c48f6650f0821178177ca0028d3bb32"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/__init__.py",
+      "bytes": 736,
+      "sha256": "7c66568c620517d21f346eac3f767c09f6ec90835387dd12654ef5183a7f1bbe"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/base.py",
+      "bytes": 21533,
+      "sha256": "e86073c63f02f0b6c79a0938cbc6300b450474e35244aef7468a9bfe3479c6ec"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/gradients/__init__.py",
+      "bytes": 364,
+      "sha256": "f28a9b4013921c2d41f10ea08e3df419f78f59f477a376c64fe2867527f47c3e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/gradients/methods.py",
+      "bytes": 16570,
+      "sha256": "fdb0eb572f054de06ed7ee2742902b73412af0b5b09621201433cdc55370b6b5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/helpers.py",
+      "bytes": 5851,
+      "sha256": "3a4bdcd027de35543124c0f3f2f5cde65b7f53cc62b26e473db78d879bfc58d7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/optax_loop.py",
+      "bytes": 2925,
+      "sha256": "5c6cc5ce1fab38dddc5e097ffe9893d8b7494204303ca389da012545477ca215"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/solvers.py",
+      "bytes": 9450,
+      "sha256": "c75f377d747c8cd8e7053d393da9ecdc2d17961957a8639247b125c6ec574153"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/source-snapshots/trust-region-validation/src/optimization/steps.py",
+      "bytes": 2538,
+      "sha256": "7e687ee5a5733842c6f28417eea892fec2a1938487e3c0819c4c4504ad3998a3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-leverage-validation/trust-region-manifest.json",
+      "bytes": 1040,
+      "sha256": "9318338763ff5dcd02aef23d56f50028e54717c77f45607c6f3546d33ee4a1ee"
+    }
+  ]
+}

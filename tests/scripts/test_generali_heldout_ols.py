@@ -47,12 +47,14 @@ def test_ols_and_bootstrap_equal_independent_refits_and_are_deterministic():
 
 
 @pytest.mark.parametrize('seed', range(5))
-def test_continuous_bounded_supremum_matches_independent_polynomial_roots(seed):
+@pytest.mark.parametrize('weighted', [False, True])
+def test_continuous_bounded_supremum_matches_independent_polynomial_roots(seed, weighted):
     rng = np.random.default_rng(seed)
-    design = WildLinearDesign(rng.normal(size=(23, 2)), rng.normal(size=23))
+    weights = np.linspace(.05, 1., 23) if weighted else np.ones(23)
+    design = WildLinearDesign(rng.normal(size=(23, 2)), rng.normal(size=23), weights=weights)
     errors = rng.normal(size=(11, 4))
     bounds = (-.1, .2)
-    V = np.linalg.inv(design.design.T@design.design)
+    V = np.linalg.inv(design.design.T@(weights[:, None]*design.design))
     expected = []
     for error in errors:
         candidates = []

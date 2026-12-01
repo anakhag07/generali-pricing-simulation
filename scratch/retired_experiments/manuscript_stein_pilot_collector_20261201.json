@@ -1,0 +1,18 @@
+{
+  "reason": "Numerical runs completed. Collector failed when pandas JSON parser read saved 128-bit RNG-state integers. Reporting now uses standard-library JSON parser; no optimization rerun. No completed pilot report artifacts existed.",
+  "source_revision": "b622eac",
+  "files": [
+    {
+      "source": {
+        "path": "/home/anakhag/projects/generali-pricing/results/slurm/manuscript-stein-pilot-31249742.out",
+        "bytes": 2885,
+        "sha256": "2c04db33666084b2d711e498c31704a5e66f3707e0fc4431f0d955df52c0400d"
+      },
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/stein-pilot-collector-json-parser/manuscript-stein-pilot-31249742.out",
+        "bytes": 2885,
+        "sha256": "2c04db33666084b2d711e498c31704a5e66f3707e0fc4431f0d955df52c0400d"
+      }
+    }
+  ]
+}

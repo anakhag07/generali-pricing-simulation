@@ -375,7 +375,8 @@ def _report_pilot(config, output):
                 raise ValueError(f"Incomplete pilot run: {folder}")
             _checked(summary["artifact"])
             trace_path = _checked(summary["trace"])
-            trace = pd.read_json(trace_path, lines=True)
+            # Python's JSON parser preserves the saved 128-bit RNG state integers.
+            trace = pd.DataFrame([json.loads(line) for line in trace_path.read_text().splitlines()])
             sigma = run_contract["config"]["optimizer"]["sigma"]
             solver = summary["solver"]
             label = f"σ = {sigma:g}" + (" (baseline)" if index == 0 else "")

@@ -58,6 +58,16 @@ without extra model/gradient calls or changes to the repository solver.
 The inherited xtol and barrier_tol are 1e-8; gtol remains 1e-6.
 Report trust-region contraction separately from gradient convergence; baseline
 radius history was not recorded. Never rewrite the original numerical contract.
+The completed pilot (source b622eac; Slurm array 31249738) retained feasible
+endpoints at all three scales. Sigma .01/.001 reached 300 iterations, with
+profits 119.032245/119.001337 and optimalities .41845/.31344. Sigma .005
+terminated on xtol at 277 iterations, profit 119.146206, acceptance .883811895,
+radius 2.84e-9, optimality .15517. None met gtol; preserve these as pilot
+comparisons without replacing the baseline or claiming gradient convergence.
+Pilot trace readers must use Python JSON parsing: saved RNG states include
+128-bit integers rejected by pandas' JSON reader. The failed collector log is
+indexed in `scratch/retired_experiments/manuscript_stein_pilot_collector_20261201.json`;
+the corrected report replays completed artifacts without rerunning optimization.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

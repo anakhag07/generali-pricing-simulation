@@ -159,6 +159,21 @@ horizontal axis with separate vertical scales. The current thesis note is
 
 ### Generali residual diagnostics
 
+The manuscript naive-policy revision uses the two supplied `calibration-xgb`
+models and the unchanged-byte `dataset-calibration-split.csv` alias. It selects
+only labeled held-out rows. From this checkout, use the existing diagnostic
+entry point with `--naive-optimization scratch/generali_naive_optimization.json`,
+`--naive-stage prepare|optimize|report`, and
+`--output-dir ../../results/manuscript-generali-results/naive-optimization`.
+The optimize stage supports `--launch slurm`; report replays saved arrays without
+model evaluation or optimization. The seven PDF figures include context means,
+optimized/historical action distributions, sensitivity groups and representative
+customers, and a logged-policy sanity check. See MATH section 6 and the sibling
+thesis's `appendices/experimental-details.tex` for definitions. The confirmed
+configuration excludes the policy ID shared with training, retaining 4,999
+contexts, and preserves the exact historical-model acceptance floor.
+
+
 The supplied held-out OLS revision uses only 4,999 held-out rows, continuous
 bounded-action wild calibration and paired constrained Stein policies. See
 [the execution and replay guide](docs/generali_heldout_ols.md) for the explicit

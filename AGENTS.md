@@ -12,6 +12,27 @@ The user authorizes routine required-tool installation in this environment;
 request only platform-required sandbox escalation, not repeated user permission.
 Agent/development tools are separate from application runtime dependencies.
 
+New manuscript Generali experiments use the supplied `calibration-xgb` pair
+and `src/data/dataset-calibration-split.csv`, an unchanged-byte alias of
+`df_raw_single_year_with_predictions_tp_split.csv`. Select only `split=held_out`;
+never use `train` or unlabeled rows for these studies. Preserve historical
+datasets, model registries, and completed contracts. The manuscript result root
+is shared `results/manuscript-generali-results/`; naive policy figures live in
+`naive-optimization/`. The existing residual entry point now accepts
+`--naive-optimization scratch/generali_naive_optimization.json --naive-stage
+prepare|optimize|report`. Its companion adapter uses repository action-space
+Stein difference, exact supplied-tree queries, and a bounded sigmoid policy.
+The report only replays saved arrays. Elasticity labels mean finite-scale
+acceptance sensitivity; ordinary derivatives of trees cannot rank customers.
+Historical action tails remain in all metrics and histogram denominators.
+The user confirmed the 4,999-context strict training-ID exclusion and exact
+historical-model acceptance floor. The initial policy is the inherited 8% rule;
+objective and constraint use independently seeded action-space Stein gradients,
+sigma .05, m=50, and a 1,000-iteration trust-constr budget.
+Experimental details belong in the sibling thesis's
+`appendices/experimental-details.tex`. Keep that appendix synchronized with the
+resolved experiment contract and actual solver status.
+
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments
 must use full-design leverage and asymmetric transfer; the historical

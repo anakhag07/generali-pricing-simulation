@@ -1,0 +1,421 @@
+"""Calibration-XGB manuscript revision of the Generali diagnostic family (MATH §6)."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import time
+from types import SimpleNamespace
+
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+import numpy as np
+import pandas as pd
+
+from data.dataset_metadata import REQUIRED_DATASET_COLUMNS
+from experiments.launch import LaunchPlan, run_launch_plan
+from experiments.policy_utils import constant_softmax_theta, optimization_trace_summary
+from experiments.provenance import file_record, jsonable, save_arrays_atomic, write_json_atomic
+from experiments.seeds import derive_seed
+from experiments.slurm import CPU_PROFILE
+from objective.policy import SoftmaxPolicy
+from objective.policy_preprocessing import PolicyFeaturePreprocessor
+from optimization import Optimization, SteinDifferenceGradient
+from scratch.generali_heldout_ols import _PreparedResponses, _checked, _models, _read
+
+ROOT = Path(__file__).resolve().parents[1]
+STYLE = {"font.size": 10, "axes.titlesize": 14, "axes.labelsize": 12,
+         "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 10,
+         "figure.titlesize": 16, "font.weight": "normal", "axes.titleweight": "normal"}
+
+
+def _select_cohort(raw, config):
+    if raw.duplicated(["id", "start_date"]).any():
+        raise ValueError("Policy/start-date keys must be unique.")
+    held = raw.split.eq("held_out")
+    overlap = held & raw.id.isin(raw.loc[raw.split.eq("train"), "id"])
+    mask = held & raw[list(REQUIRED_DATASET_COLUMNS)].notna().all(axis=1)
+    if config["exclude_training_ids"]:
+        mask &= ~overlap
+    frame = raw.loc[mask].copy()
+    if len(frame) != config["expected_rows"] or not frame.split.eq("held_out").all():
+        raise ValueError("Unexpected held-out cohort; training and unlabeled rows are forbidden.")
+    if not np.isin(frame.is_churn, [0, 1]).all():
+        raise ValueError("Observed churn must be binary.")
+    return frame, raw.loc[overlap, ["id", "start_date"]].copy()
+
+
+def _sensitivity_groups(derivative):
+    ordered = np.argsort(np.abs(derivative), kind="stable")
+    groups = np.empty(len(derivative), dtype=int)
+    representatives = []
+    for label, indices in enumerate(np.array_split(ordered, 3)):
+        groups[indices] = label
+        representatives.append(indices[len(indices)//2])
+    return groups, np.array(representatives)
+
+
+class _NaiveObjective:
+    """Negative mean predicted profit, with native action-space Stein Jacobians."""
+
+    def __init__(self, response, X, config, floor, constraint_rng):
+        self.response, self.X = response, X
+        self.policy = SoftmaxPolicy(action_low=config["action_bounds"][0],
+                                    action_high=config["action_bounds"][1])
+        self.acceptance_floor = floor
+        self._theta, self._parts = None, None
+        opt = config["optimizer"]
+        acceptance = SimpleNamespace(policy=self.policy, value=self.mean_acceptance,
+            _value_batch=lambda x, u: self._query(x, u)["acceptance"])
+        self.constraint_estimator = Optimization(acceptance, X, SteinDifferenceGradient(),
+            t_steps=1, n_grad_samples=opt["n_grad_samples"], sigma=opt["sigma"],
+            perturbation_space=opt["perturbation_space"], gradient_rng=constraint_rng)
+
+    def _query(self, X, actions):
+        if X is not self.X and not np.array_equal(X, self.X):
+            raise ValueError("Require the full ordered held-out cohort.")
+        # Exact trees, including Gaussian probes outside the policy interval.
+        return self.response.evaluate(actions)
+
+    def _value_batch(self, X, actions):
+        return -self._query(X, actions)["nominal"]
+
+    def parts(self, theta, X):
+        if self._theta is None or not np.array_equal(theta, self._theta):
+            actions = self.policy.value(theta, X)
+            self._parts = {**self._query(X, actions), "actions": actions}
+            self._theta = np.array(theta, copy=True)
+        elif X is not self.X and not np.array_equal(X, self.X):
+            raise ValueError("Require the full ordered held-out cohort.")
+        return self._parts
+
+    def value(self, theta, X):
+        return -float(self.parts(theta, X)["nominal"].mean())
+
+    def mean_acceptance(self, theta, X):
+        return float(self.parts(theta, X)["acceptance"].mean())
+
+    def mean_acceptance_grad(self, theta, X):
+        if X is not self.X and not np.array_equal(X, self.X):
+            raise ValueError("Require the full ordered held-out cohort.")
+        estimator = self.constraint_estimator
+        return estimator.gradient.theta_grad(estimator, np.asarray(theta), estimator._full_indices)
+
+    def _step_metrics(self, theta, X):
+        self.record_theta = np.array(theta, copy=True)
+        return {"mean_acceptance": self.mean_acceptance(theta, X)}
+
+
+def _snapshot(output):
+    paths = [*sorted((ROOT/"src").rglob("*.py")), ROOT/"MATH.md",
+             *[ROOT/"scratch"/name for name in ("generali_naive_optimization.py",
+                "generali_heldout_ols.py", "generali_wild_policy.py", "plot_generali_profit_residuals.py")]]
+    records = []
+    for path in paths:
+        destination = output/"sources"/path.relative_to(ROOT)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, destination)
+        records.append({"source": file_record(path), "snapshot": file_record(destination)})
+    return records
+
+
+def _prepare(config, config_path, output):
+    if output.exists() and any(output.iterdir()):
+        raise FileExistsError(f"Refuse to replace existing experiment: {output}")
+    output.mkdir(parents=True, exist_ok=True)
+    dataset = ROOT/config["dataset"]
+    raw = pd.read_csv(dataset, sep=";", low_memory=False, float_precision="round_trip")
+    frame, overlap = _select_cohort(raw, config)
+    split_counts = raw.split.fillna("unlabeled").value_counts().to_dict()
+    del raw
+    frame.to_csv(output/"heldout_rows.csv", index_label="source_row_index")
+    overlap.to_csv(output/"cross_split_policy_ids.csv", index_label="source_row_index")
+    models, paths = _models(config)
+    acceptance = models["acceptance"]
+    model_frame = acceptance.model_frame(frame)
+    premium = frame.X_policy_premium.to_numpy(float)
+    loss = np.asarray(models["loss"].model.predict(models["loss"].model_frame(frame)), dtype=float)
+    response = _PreparedResponses(acceptance, model_frame, premium, loss)
+    historical_actions = frame.U.to_numpy(float)
+    historical = response.evaluate(historical_actions)
+    direct = acceptance.model.predict_proba(model_frame)[:, 1].astype(float)
+    np.testing.assert_array_equal(historical["acceptance"], direct)
+    observed_acceptance = 1-frame.is_churn.to_numpy(float)
+    observed = observed_acceptance*((1+historical_actions)*premium-frame.Y_G_Loss.to_numpy(float))
+    premium_error = float(np.max(np.abs((1+historical_actions)*premium-frame.X_upcoming_premium)))
+    artifact_features = acceptance.preprocessor.transform(frame[list(acceptance.x_feature_cols)]).to_numpy(float)
+    processor = PolicyFeaturePreprocessor(standardize=True, sphere=True, pca_dim=None)
+    X = processor.fit_transform(artifact_features)
+    reference = float(np.median(historical_actions))
+    h = config["elasticity"]["difference_step"]
+    derivative = (response.evaluate(reference+h)["acceptance"]-response.evaluate(reference-h)["acceptance"])/(2*h)
+    groups, representatives = _sensitivity_groups(derivative)
+    grid = np.linspace(*config["action_bounds"], config["action_grid_count"])
+    # Store every individual curve; reports do not evaluate or refit models.
+    profit, probability = [], []
+    for j, action in enumerate(grid):
+        parts = response.evaluate(action)
+        profit.append(parts["nominal"])
+        probability.append(parts["acceptance"])
+        if j % 100 == 0:
+            print(f"Prepared exact model curves: {j+1}/{len(grid)}", flush=True)
+    state = processor.to_state()
+    save_arrays_atomic(output/"prepared.npz", row_indices=frame.index.to_numpy(), X=X,
+        model_inputs=model_frame.to_numpy(float), premium=premium, loss=loss,
+        historical_actions=historical_actions, historical_profit=historical["nominal"],
+        historical_acceptance=direct, observed_profit=observed, observed_acceptance=observed_acceptance,
+        grid=grid, profit_curves=np.array(profit), acceptance_curves=np.array(probability),
+        derivative=derivative, groups=groups, representatives=representatives,
+        **{f"policy_{key}": value for key, value in state["arrays"].items()})
+    write_json_atomic(output/"resolved_config.json", config)
+    floor = float(direct.mean()) if config["acceptance_constraint"] == "historical_model_mean" else None
+    contract = {"config": config, "config_input": file_record(config_path),
+        "dataset": file_record(dataset), "models": {k: file_record(p) for k,p in paths.items()},
+        "rows": file_record(output/"heldout_rows.csv"), "prepared": file_record(output/"prepared.npz"),
+        "split_counts": split_counts, "selected_rows": len(frame), "cross_split_ids": len(overlap),
+        "training_rows_selected": 0, "unlabeled_rows_selected": 0,
+        "acceptance_floor": floor, "initial_acceptance": float(response.evaluate(config["initial_action"])["acceptance"].mean()),
+        "logged_actions_outside_bounds": int(np.sum((historical_actions < grid[0]) | (historical_actions > grid[-1]))),
+        "historical_premium_identity_max_error": premium_error,
+        "sensitivity_reference_action": reference, "policy_preprocessor": state["metadata"],
+        "policy_feature_columns": list(acceptance.preprocessor.output_feature_names_),
+        "model_columns": list(model_frame.columns),
+        "seeds": {name: derive_seed(config["seed_root"], f"manuscript-naive:{name}")
+                  for name in ("objective_gradient", "constraint_gradient")},
+        "sources": _snapshot(output), "source_root": str(ROOT),
+        "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+        "environment": {p: importlib.metadata.version(p) for p in
+            ("numpy", "scipy", "pandas", "matplotlib", "xgboost", "scikit-learn")},
+        "interpretation": "Supplied fixed models; held_out label verified, original training lineage remains unverified. Policy fitted and evaluated on same cohort. Historical observations are not counterfactuals. No bands or global optimum certificate."}
+    write_json_atomic(output/"contract.json", contract)
+    print(f"Prepared {len(frame)} held-out contexts; acceptance floor={floor}", flush=True)
+
+
+def _load_state(output, config, *, numerical=False):
+    contract = _read(output/"contract.json")
+    if contract["config"] != config:
+        raise ValueError("Configuration differs from immutable prepared contract.")
+    _checked(contract["rows"])
+    for record in contract["sources"]:
+        _checked(record["snapshot"])
+        if numerical:
+            _checked(record["source"])
+    with np.load(_checked(contract["prepared"]), allow_pickle=False) as saved:
+        return contract, dict(saved)
+
+
+class _Progress:
+    def __init__(self, output, objective, rngs):
+        self.output, self.objective, self.rngs = output, objective, rngs
+        self.started = time.perf_counter()
+
+    def log_step(self, method, step, mean_u, value, gradient_norm, **metrics):
+        entry = {"step": step, "theta": self.objective.record_theta,
+                 "mean_action": mean_u, "objective": value, "gradient_norm": gradient_norm,
+                 "seconds": time.perf_counter()-self.started, **metrics,
+                 "rngs": {k:r.bit_generator.state for k,r in self.rngs.items()}}
+        with (self.output/"trace.jsonl").open("a") as stream:
+            stream.write(json.dumps(jsonable(entry), allow_nan=False)+"\n")
+        if step <= 5 or step % 10 == 0:
+            print(f"Stein step {step}: profit={-value:.6f}, acceptance={metrics['mean_acceptance']:.9f}", flush=True)
+
+
+def _optimize(config, output):
+    contract, state = _load_state(output, config, numerical=True)
+    destination = output/"optimization"
+    if destination.exists():
+        raise FileExistsError("A run already exists; archive interrupted work before restarting.")
+    destination.mkdir()
+    models, _ = _models(config, contract["models"])
+    response = _PreparedResponses(models["acceptance"], pd.DataFrame(state["model_inputs"],
+        columns=contract["model_columns"]), state["premium"], state["loss"])
+    rngs = {k:np.random.default_rng(v) for k,v in contract["seeds"].items()}
+    objective = _NaiveObjective(response, state["X"], config, contract["acceptance_floor"], rngs["constraint_gradient"])
+    theta0 = constant_softmax_theta(objective.policy, state["X"].shape[1], config["initial_action"])
+    opt = config["optimizer"]
+    progress = _Progress(destination, objective, rngs)
+    optimizer = Optimization(objective, state["X"], SteinDifferenceGradient(),
+        algorithm=opt["algorithm"], t_steps=opt["max_steps"], n_grad_samples=opt["n_grad_samples"],
+        sigma=opt["sigma"], perturbation_space=opt["perturbation_space"],
+        grad_norm_tol=opt["grad_norm_tol"], initial_constr_penalty=opt["initial_constr_penalty"],
+        gradient_rng=rngs["objective_gradient"], step_reporter=progress)
+    base = {"status": "running", "pid": os.getpid(), "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+            "contract": file_record(output/"contract.json"),
+            "optimizer_entry": "optimization.Optimization.solve / SteinDifferenceGradient",
+            "rng_before": {k:r.bit_generator.state for k,r in rngs.items()}}
+    write_json_atomic(destination/"summary.json", base)
+    theta, trace = optimizer.solve(theta0)
+    parts = objective.parts(theta, state["X"])
+    # Independently replay the saved artifact API, bypassing the prepared evaluator.
+    check = pd.DataFrame(state["model_inputs"], columns=contract["model_columns"])
+    check["U"] = parts["actions"]
+    independent = models["acceptance"].model.predict_proba(check)[:,1].astype(float)
+    np.testing.assert_array_equal(independent, parts["acceptance"])
+    np.testing.assert_allclose(parts["nominal"], independent*((1+parts["actions"])*state["premium"]-state["loss"]), atol=0, rtol=0)
+    assert np.all(parts["actions"] >= config["action_bounds"][0]) and np.all(parts["actions"] <= config["action_bounds"][1])
+    save_arrays_atomic(destination/"policy.npz", theta=theta, theta0=theta0, **parts,
+        row_indices=state["row_indices"], theta_trace=np.array(trace.theta_values),
+        objective_trace=trace.objective_values, gradient_norm_trace=trace.theta_grad_norms,
+        acceptance_trace=trace.mean_acceptance_values)
+    floor = contract["acceptance_floor"]
+    result = {**base, "status": "complete", "solver": optimization_trace_summary(trace),
+        "mean_profit": float(parts["nominal"].mean()), "mean_acceptance": float(independent.mean()),
+        "feasible": floor is None or independent.mean() >= floor,
+        "exact_constraint_violation": 0. if floor is None else max(0., floor-independent.mean()),
+        "mean_action": float(parts["actions"].mean()), "seconds": time.perf_counter()-progress.started,
+        "model_query_calls": response.calls, "artifact": file_record(destination/"policy.npz"),
+        "trace": file_record(destination/"trace.jsonl"),
+        "rng_after": {k:r.bit_generator.state for k,r in rngs.items()}}
+    write_json_atomic(destination/"summary.json", result)
+    print(json.dumps(jsonable(result["solver"])), flush=True)
+    return result
+
+
+def _density(values, edges):
+    return np.histogram(values, edges)[0]/(len(values)*np.diff(edges))
+
+
+def _axis(ax, ylabel, title=None):
+    ax.set(xlabel="Price change", ylabel=ylabel)
+    ax.xaxis.set_major_formatter(PercentFormatter(1, decimals=0))
+    if title:
+        ax.set_title(title)
+
+
+def _report(config, output):
+    contract, state = _load_state(output, config)
+    result = _read(output/"optimization/summary.json")
+    if result["status"] != "complete":
+        raise ValueError("Optimization is incomplete.")
+    with np.load(_checked(result["artifact"]), allow_pickle=False) as saved:
+        policy = dict(saved)
+    np.testing.assert_array_equal(state["row_indices"], policy["row_indices"])
+    figures = output/"figures"
+    figures.mkdir(exist_ok=True)
+    grid, groups = state["grid"], state["groups"]
+    bounds = config["action_bounds"]
+    edges = np.linspace(*bounds, round((bounds[1]-bounds[0])/config["histogram_bin_width"])+1)
+    masks = {"All":np.ones(len(groups), dtype=bool), **{name:groups==i for i,name in enumerate(("Low", "Medium", "High"))}}
+    metrics, curve_rows, density_rows = [], [], []
+    for group, mask in masks.items():
+        for name, actions, profit, acceptance in (
+            ("Optimized", policy["actions"], policy["nominal"], policy["acceptance"]),
+            ("Historical model", state["historical_actions"], state["historical_profit"], state["historical_acceptance"]),
+            ("Historical observed", state["historical_actions"], state["observed_profit"], state["observed_acceptance"])):
+            metrics.append({"group":group, "policy":name, "n":int(mask.sum()),
+                "mean_action":float(actions[mask].mean()), "mean_profit":float(profit[mask].mean()),
+                "mean_acceptance":float(acceptance[mask].mean()),
+                "actions_outside_display":int(np.sum((actions[mask]<bounds[0]) | (actions[mask]>bounds[1])))})
+        for j,u in enumerate(grid):
+            curve_rows.append({"group":group, "action":u, "mean_profit":state["profit_curves"][j,mask].mean(),
+                               "mean_acceptance":state["acceptance_curves"][j,mask].mean()})
+        for name, actions in (("Optimized",policy["actions"]), ("Historical",state["historical_actions"])):
+            density = _density(actions[mask], edges)
+            for j,value in enumerate(density):
+                density_rows.append({"group":group,"policy":name,"left":edges[j],"right":edges[j+1],"density":value})
+    pd.DataFrame(metrics).to_csv(output/"policy_metrics.csv", index=False)
+    pd.DataFrame(curve_rows).to_csv(output/"context_average_curves.csv", index=False)
+    pd.DataFrame(density_rows).to_csv(output/"action_histograms.csv", index=False)
+    pd.DataFrame({"source_row_index":state["row_indices"], "sensitivity":state["derivative"],
+                  "elasticity_group":np.array(["Low","Medium","High"])[groups],
+                  "historical_action":state["historical_actions"], "optimized_action":policy["actions"],
+                  "historical_model_profit":state["historical_profit"], "historical_observed_profit":state["observed_profit"],
+                  "optimized_model_profit":policy["nominal"]}).to_csv(output/"customer_results.csv",index=False)
+    with plt.rc_context(STYLE):
+        for historical in (False, True):
+            suffix = "vs_historical" if historical else "optimized"
+            for grouped in (False, True):
+                selected = list(masks.items())[1:] if grouped else [("All", masks["All"])]
+                fig, axes = plt.subplots(2,len(selected), figsize=(13,7) if grouped else (7,7),
+                                         squeeze=False, constrained_layout=True)
+                for col,(name,mask) in enumerate(selected):
+                    ax, hist = axes[:,col]
+                    ax.plot(grid, state["profit_curves"][:,mask].mean(axis=1), label="Common-price prediction")
+                    ax.axhline(policy["nominal"][mask].mean(), color="C1", linestyle="--", label="Optimized policy mean")
+                    hist.stairs(_density(policy["actions"][mask],edges),edges,color="C1",label="Optimized")
+                    if historical:
+                        ax.axhline(state["historical_profit"][mask].mean(),color="C2",linestyle=":",label="Historical policy mean (model)")
+                        ax.axhline(state["observed_profit"][mask].mean(),color="C3",linestyle="-.",label="Historical mean (observed)")
+                        hist.stairs(_density(state["historical_actions"][mask],edges),edges,color="C2",label="Historical")
+                    title = f"{name} elasticity" if grouped else "Context-averaged profit"
+                    _axis(ax,"Mean predicted profit (€)",title)
+                    if historical:
+                        ax.set_ylabel("Mean profit (€)")
+                    _axis(hist,"Density",f"Price changes (n = {mask.sum():,})")
+                    for panel in (ax,hist):
+                        panel.set_xlim(bounds)
+                        panel.legend()
+                filename = f"{'elasticity_groups' if grouped else 'context_average'}_{suffix}.pdf"
+                fig.savefig(figures/filename,format="pdf")
+                plt.close(fig)
+            # Preserve the earlier median-sensitivity individual-customer view.
+            fig, axes = plt.subplots(1,3,figsize=(13,4.5),constrained_layout=True)
+            for ax,name,i in zip(axes,("Low","Medium","High"),state["representatives"]):
+                ax.plot(grid,state["profit_curves"][:,i],label="Predicted profit")
+                ax.scatter(policy["actions"][i],policy["nominal"][i],color="C1",label="Optimized price",zorder=3)
+                if historical:
+                    ax.scatter(state["historical_actions"][i],state["historical_profit"][i],color="C2",marker="s",label="Historical price (model)",zorder=3)
+                    ax.scatter(state["historical_actions"][i],state["observed_profit"][i],color="C3",marker="D",label="Historical observation",zorder=3)
+                _axis(ax,"Profit (€)",f"{name} elasticity")
+                ax.set_xlim(bounds)
+                ax.legend()
+            fig.savefig(figures/f"representative_customers_{suffix}.pdf",format="pdf")
+            plt.close(fig)
+        # Actual logged-action sanity check: full cohort, no clipped actions.
+        bins = np.unique(np.quantile(state["historical_actions"],np.linspace(0,1,11)))
+        indices = np.clip(np.searchsorted(bins,state["historical_actions"],side="right")-1,0,len(bins)-2)
+        sanity = []
+        for j in range(len(bins)-1):
+            mask = indices==j
+            if mask.any():
+                sanity.append({"n":int(mask.sum()),"mean_action":state["historical_actions"][mask].mean(),
+                    **{k:state[k][mask].mean() for k in ("historical_profit","observed_profit","historical_acceptance","observed_acceptance")}})
+        sanity = pd.DataFrame(sanity)
+        sanity.to_csv(output/"historical_sanity_check.csv",index=False)
+        fig, axes = plt.subplots(1,2,figsize=(11,4.5),constrained_layout=True)
+        for ax,kind,ylabel in zip(axes,("profit","acceptance"),("Mean profit (€)","Mean acceptance")):
+            for prefix,label in (("historical","Model at logged prices"),("observed","Observed at logged prices")):
+                ax.plot(sanity.mean_action,sanity[f"{prefix}_{kind}"],marker="o",label=label)
+            _axis(ax,ylabel,"Historical profit" if kind=="profit" else "Historical acceptance")
+            ax.set_xlabel("Mean logged price change in bin")
+            ax.legend()
+        fig.savefig(figures/"historical_policy_sanity_check.pdf",format="pdf")
+        plt.close(fig)
+    write_json_atomic(output/"summary.json", {"selected_rows":len(groups),"optimizer":result,
+        "metrics":metrics,"sensitivity_reference_action":contract["sensitivity_reference_action"],
+        "sensitivity_step":config["elasticity"]["difference_step"],
+        "representative_source_rows":state["row_indices"][state["representatives"]],
+        "positive_sensitivity_rows":int(np.sum(state["derivative"]>0)),
+        "new_optimization_in_report":False,"new_model_evaluation_in_report":False})
+    write_json_atomic(output/"report_provenance.json", {"contract":file_record(output/"contract.json"),
+        "policy":result["artifact"],"report_source":file_record(Path(__file__)),
+        "outputs":[file_record(p) for p in [*sorted(figures.glob("*.pdf")),*sorted(output.glob("*.csv")),output/"summary.json"]]})
+    print(f"Saved seven vector PDFs to {figures}",flush=True)
+
+
+def run_naive_study(args, argv):
+    """Prepare, optimize, or replay the manuscript revision through the shared launcher."""
+    config_path, output = args.naive_optimization.resolve(), args.output_dir.resolve()
+    config = _read(config_path)
+    if config["acceptance_constraint"] not in ("historical_model_mean", "none"):
+        raise ValueError("Unknown acceptance constraint.")
+    if config["optimizer"]["perturbation_space"] != "u" or config["optimizer"]["estimator"] != "stein_difference":
+        raise ValueError("Manuscript revision requires native action-space Stein difference.")
+    if args.naive_stage == "report":
+        _report(config,output)
+        return
+    if args.naive_stage == "prepare":
+        _prepare(config,config_path,output)
+        return
+    resources = config["slurm"]
+    profile = replace(CPU_PROFILE,cpus_per_task=resources["cpus_per_task"],memory=resources["mem"],
+                      time=resources["time_limit"],job_name="manuscript-naive")
+    plan = LaunchPlan(name="manuscript-naive",task_count=1,requires_jax=False,
+        run_task=lambda index,context:_optimize(config,output),collect=lambda context:_report(config,output),
+        runs_root=str(output/"launch"),default_launch="local",slurm_profile=profile)
+    run_launch_plan(plan,args=args,argv=[str(ROOT/"scratch/plot_generali_profit_residuals.py"),*argv],cwd=ROOT)

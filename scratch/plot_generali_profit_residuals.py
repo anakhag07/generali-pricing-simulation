@@ -1,7 +1,8 @@
 """Descriptive GLM/spline profit residuals at logged actions (MATH section 6).
 
-Replays the validated full-population spline cache; no model training, sampling,
-band fitting, or optimization. Use --replay to render saved residuals afresh.
+The default mode replays the validated full-population spline cache. Explicit
+study modes enable band fitting or optimization; --naive-optimization uses the
+supplied calibration-XGB models and only labeled held-out contexts.
 """
 
 from __future__ import annotations
@@ -590,6 +591,9 @@ def main(argv=None):
     parser.add_argument("--fit-wild-linear", type=Path, help="Explicit JSON setup for affine residual fitting and paired wild-bootstrap bands.")
     parser.add_argument("--fit-wild-bases", type=Path, help="JSON setup for the resumable 40/40/20 residual-basis comparison.")
     parser.add_argument("--heldout-ols", type=Path, help="Supplied held-out CSV/model OLS and paired constrained Stein setup.")
+    parser.add_argument("--naive-optimization", type=Path, help="Calibration-XGB manuscript setup without residual fitting or bands.")
+    parser.add_argument("--naive-stage", choices=("prepare", "optimize", "report"),
+                        help="Explicit manuscript operation; report only replays saved arrays.")
     parser.add_argument("--heldout-stage", choices=("prepare", "pilot", "optimize", "report"),
                         help="Explicit held-out operation; report only replays saved artifacts.")
     parser.add_argument("--render-wild", type=Path, help="Replay a completed wild run's saved band coordinates without fitting.")
@@ -608,6 +612,18 @@ def main(argv=None):
     add_launch_args(parser)
     parser.set_defaults(array_max_parallel=2)
     args = parser.parse_args(argv)
+    if args.naive_optimization or args.naive_stage:
+        if (not args.naive_optimization or not args.naive_stage or args.heldout_ols
+                or args.heldout_stage or args.replay or args.slide_report or args.fit_wild_linear
+                or args.fit_wild_bases or args.optimize_wild or args.render_wild or args.explore_wild
+                or args.render_wild_slices or args.explore or args.split_churn or args.trim_actions
+                or args.render_weighted_outside or args.central_fraction != 1
+                or args.wild_action_bounds or args.wild_elasticity or args.wild_elasticity_reference is not None
+                or any((args.mlp_actions, args.mlp_lower_bands, args.mlp_norm_bands, args.mlp_heldout_residuals))):
+            raise ValueError("--naive-optimization requires --naive-stage and no other analysis mode.")
+        from scratch.generali_naive_optimization import run_naive_study
+        run_naive_study(args, list(sys.argv[1:] if argv is None else argv))
+        return
     if args.heldout_ols:
         if (args.heldout_stage is None or args.render_weighted_outside or args.replay
                 or args.slide_report or args.fit_wild_linear

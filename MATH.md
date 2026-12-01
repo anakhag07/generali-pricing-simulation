@@ -515,6 +515,51 @@ objective but never selects a reported optimum.
 Sources: `src/reporting/profit_dispersion.py`, `src/reporting/real_data.py`,
 `src/data/coverage.py`, `src/objective/gridded.py`.
 
+### Manuscript calibration-XGB naive policy
+
+The `--naive-optimization` revision uses only rows labeled `held_out` in
+`dataset-calibration-split.csv`, optionally excluding IDs present in `train`.
+It evaluates the two frozen `calibration-xgb` models directly, without fitting
+an acceptance model, loss model, residual model, or uncertainty band. With
+baseline premium $P_i$, predicted loss $\widehat L_i$, and acceptance
+$\widehat q_i(u)$, its objective and policy are
+
+$$
+\widehat f_i(u)=\widehat q_i(u)((1+u)P_i-\widehat L_i),\qquad
+\pi_\theta(x_i)=-0.1+0.3\,\mathrm{sigmoid}(\theta^\top[1,z_i]),\qquad
+\min_\theta-\frac1n\sum_i\widehat f_i(\pi_\theta(x_i)).
+$$
+
+Here $z_i$ uses the supplied artifact's context transform followed by
+held-out-only standardization and whitening, with covariance eigenvalues
+floored at $10^{-6}$ and no PCA truncation. If enabled, the acceptance constraint
+uses the exact frozen-model historical mean, $n^{-1}\sum_i\widehat q_i(U_i)$.
+Both objective and constraint Jacobians use repository scalar-action
+Stein difference (section 8), with independent Gaussian streams and exact
+sigmoid policy Jacobians. Policy outputs are bounded; Gaussian model probes
+are not clipped or truncated and use the original trees at every queried action.
+The numerical objective and constraint values remain unsmoothed; a smoothed
+gradient surrogate is not a global or stationary-point certificate for trees.
+
+At the common reference $u_0=\operatorname{median}_i U_i$, descriptive sensitivity is
+$d_i=[\widehat q_i(u_0+h)-\widehat q_i(u_0-h)]/(2h)$ with $h=0.01$.
+Sort $|d_i|$ stably by source-row order and split into equal-count tertiles;
+the middle-ranked row represents each group. This is finite-scale acceptance
+sensitivity, not a classical derivative of the stepwise trees or dimensionless
+elasticity. It never selects an optimizer action.
+
+Curves average individual predictions at each common price; policy performance
+averages predictions at the individual policy prices and is a horizontal
+reference, not the value of the common-price curve at the mean policy action.
+Historical observed profit uses $(1-c_i)((1+U_i)P_i-L_i)$ only at the logged
+price. Historical actions outside the policy interval are retained in all
+metrics. Histogram density divides by the full cohort size and bin width,
+so a cropped historical display need not integrate to one. No counterfactual
+outcomes, fresh policy-test scores, or global optima are claimed.
+
+Sources: `scratch/generali_naive_optimization.py`,
+`scratch/generali_naive_optimization.json`.
+
 ## 7. Uncertainty and Lower Bounds
 
 For finite policy class $\Pi$, simultaneous error widths $\mathcal{E}^{\pi}$ give

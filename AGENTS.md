@@ -297,6 +297,16 @@ query source; the active rendering source is recorded separately. The first
 report and completed bootstrap checkpoints are archived via
 `scratch/retired_experiments/generali_action_power_outputs_20261028.json`.
 
+The interaction comparison uses the existing `--fit-wild-bases` entry point
+with `scratch/generali_residual_wild_basis_interactions.json`. Its `fit_only`
+mode fits/calibrates bands without policy optimization; `--collect` compares
+the three interaction bases against checksummed MLP curves from
+`mlp-action-diagnostics` via `generali_slide_report.run_interaction_comparison`.
+Current deliverables are in the separate `action-interaction-basis-study`
+revision of the same family. Preserve all 11 customer/action products, raw
+action powers, original split and full-length multiplier coordinates. MATH
+7.20 specifies the 24/25/26-column spaces; no MLP training occurs in this mode.
+
 The Generali residual-basis follow-up uses the existing diagnostic entry point's
 `--fit-wild-bases scratch/generali_residual_wild_basis_study.json` mode and
 `scratch/generali_residual_basis_study.py` adapter. Its reusable

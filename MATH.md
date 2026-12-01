@@ -2002,6 +2002,27 @@ Implementation: `src/experiments/envelopes/feature_wild.py`,
 coefficient-ball inequalities, direct/cache parity, and finite-difference
 derivatives are checked by `tests/experiments/test_feature_wild.py`.
 
+The interaction-only revision uses the same construction with
+$$
+\phi_{xa}(x,a)=(1,z_1,\ldots,z_d,a,z_1a,\ldots,z_da),\qquad
+\phi_{xa,2}=(\phi_{xa},a^2),\qquad
+\phi_{xa,2,4}=(\phi_{xa},a^2,a^4),
+$$
+where $z_j$ are the representation-pool standardized saved customer
+coordinates. Non-intercept columns are subsequently centered and scaled on
+the beta pool. These invertible transforms preserve the indicated function
+spaces. Powers use raw action: replacing $a^4$ by a centered fourth power
+would introduce a cubic term and change this restricted model. Before final
+column scaling, the action derivatives are $(0,0_d,1,z)$, with appended
+$2a$ and $4a^3$. With $d=11$, there are 24, 25 and 26 coefficients.
+The fitted residual's action slope can vary with customer coordinates; the
+additional quadratic and quartic coefficients are shared across customers.
+Exact polynomial caches use raw action for these bases. Tests check explicit
+columns, finite-difference derivatives, and direct/cache band agreement.
+This band-only revision reuses the original split and multiplier coordinates;
+it evaluates the cached MLP on the identical saved grids and does not select
+an optimum or retrain the MLP.
+
 ### 7.21 Generali action-power residual comparison
 
 The `action-powers` revision of `glm-spline-profit-dispersion` keeps the eleven

@@ -707,3 +707,12 @@ The reusable band adapter is NumPy-only and intentionally validates its current
 polynomial/support method and domain capabilities. New Generali response-based
 calibration or a different stochastic representation still needs an explicit
 scientific setup; this refactor does not supply arbitrary assumptions.
+
+The Generali customer/action interaction revision uses the same residual study
+entry point with `scratch/generali_residual_wild_basis_interactions.json`.
+`fit_only` suppresses policy solves, and `comparison_cache` requests comparison
+with saved MLP curves during collection. Only the three new interaction bands
+are fitted. Results stay in `glm-spline-profit-dispersion/action-interaction-basis-study/`;
+see `docs/generali_residual_basis_study.md` for paired seeds, commands, and the
+24/25/26-column feature definitions. Reporting reuses exact MLP coordinates and
+frozen-predictor curves, verifies their hashes, and writes separate provenance.

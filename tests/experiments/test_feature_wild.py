@@ -66,7 +66,51 @@ def test_coefficient_bootstrap_matches_independent_refits_and_bounds_new_queries
     np.testing.assert_allclose(design.leverage.sum(), matrix.shape[1], atol=1e-12)
 
 
-@pytest.mark.parametrize("kind", ["affine", "quadratic", "cubic", "mlp", "action_a2", "action_a2_a4"])
+def test_weighted_feature_bootstrap_matches_direct_refits_and_joint_ball():
+    rng = np.random.default_rng(940)
+    matrix = np.column_stack((np.ones(60), rng.normal(size=(60, 4))))
+    matrix[0, 1:] *= 30
+    weights = np.r_[.0003, np.ones(59)]
+    y, signs = rng.normal(size=60), rng.choice([-1, 1], size=(21, 60))
+    design = WildFeatureDesign(matrix, weights=weights)
+    beta = design.fit(y)
+    sw = np.sqrt(weights)
+    np.testing.assert_allclose(beta, np.linalg.lstsq(sw[:, None]*matrix, sw*y, rcond=None)[0], atol=1e-13)
+    errors, statistics = design.bootstrap_errors(y-matrix@beta, signs)
+    for j, sign in enumerate(signs):
+        refit = np.linalg.lstsq(sw[:, None]*matrix, sw*(matrix@beta+(y-matrix@beta)*sign), rcond=None)[0]
+        np.testing.assert_allclose(refit-beta, errors[j], atol=1e-13)
+        phi = rng.normal(size=(20, 5))
+        half = feature_band_components(phi, beta, design.triangular, statistics[j])["width"]
+        assert np.all(np.abs(phi@errors[j]) <= half+1e-12)
+    ordinary, unit = WildFeatureDesign(matrix), WildFeatureDesign(matrix, weights=np.ones(60))
+    np.testing.assert_array_equal(ordinary.fit(y), unit.fit(y))
+    for a, b in zip(ordinary.bootstrap_errors(y, signs), unit.bootstrap_errors(y, signs)):
+        np.testing.assert_array_equal(a, b)
+
+
+def test_trusted_region_is_frozen_on_representation_locations():
+    rng = np.random.default_rng(941)
+    x = rng.normal(size=(160, 4))
+    x[:, 3] = 1
+    representation = np.arange(80)
+    central, region = study._central_support(x, representation, .9)
+    changed = x.copy()
+    changed[80:] *= 10000
+    other, other_region = study._central_support(changed, representation, .9)
+    np.testing.assert_array_equal(central[:80], other[:80])
+    for key in region:
+        np.testing.assert_array_equal(region[key], other_region[key])
+    assert not other[80:].any()
+
+
+@pytest.mark.parametrize("weights", [np.zeros(10), -np.ones(10), np.full(10, 2.), np.full(10, np.nan), np.ones(9)])
+def test_weighted_features_reject_invalid_weights(weights):
+    with pytest.raises(ValueError, match="weight"):
+        WildFeatureDesign(np.column_stack((np.ones(10), np.arange(10))), weights=weights)
+
+
+@pytest.mark.parametrize("kind", ["affine", "quadratic", "cubic", "mlp", "action_a2", "action_a2_a4", *study.INTERACTION_POWERS])
 def test_basis_action_derivative_and_exact_polynomial_cache(kind):
     rng = np.random.default_rng(411)
     x = rng.normal(size=(240, 4))
@@ -180,6 +224,30 @@ def test_width_report_csv_replay_preserves_distinct_nearby_action_coordinates():
     assert replay.action.is_unique
     matched = replay.merge(replay, on="action", validate="one_to_one")
     assert len(matched) == len(actions)
+
+
+def test_interaction_columns_use_raw_action_powers_and_all_context_interactions():
+    inputs = np.array([[2., -3., .2], [5., 1., -.1], [-2., 4., .08]])
+    mean, scale = np.array([1., 2., .07]), np.array([2., 3., .04])
+    x, a = (inputs[:, :-1]-mean[:-1])/scale[:-1], inputs[:, -1]
+    expected = np.column_stack((np.ones(3), x, a, x*a[:, None], a*a, a**4))
+    for kind, size in (("interaction", 6), ("interaction_a2", 7), ("interaction_a2_a4", 8)):
+        basis = _Basis(kind, mean, scale)
+        np.testing.assert_array_equal(basis.raw(inputs), expected[:, :size])
+
+
+def test_fit_only_task_never_calls_policy_optimizer(tmp_path, monkeypatch):
+    config = {"bases": ["interaction"], "models": ["spline_xgb"], "fit_only": True}
+    monkeypatch.setattr(study, "_contract", lambda *a: {})
+    monkeypatch.setattr(study, "_inputs", lambda *a: (None, None, None, None, None))
+    monkeypatch.setattr(study, "_fit", lambda *a: (None, None, {"artifact": {}}))
+    monkeypatch.setattr(study, "_policies", lambda *a: pytest.fail("Fit-only mode must not optimize"))
+    monkeypatch.setattr(study, "_verify", lambda *a: None)
+    result = study._run_task(config, tmp_path, tmp_path/"config.json", tmp_path, 0)
+    assert result["status"] == "complete"
+    saved = json.loads((tmp_path/"interaction/spline_xgb/summary.json").read_text())
+    assert saved["fit_only"] and not saved["new_policy_optimization"]
+    assert study._run_task(config, tmp_path, tmp_path/"config.json", tmp_path, 0)["status"] == "replayed_completed_task"
 
 
 def test_customer_split_preserves_holdout_and_repeated_id_groups():

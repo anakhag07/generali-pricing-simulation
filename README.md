@@ -111,6 +111,17 @@ scale held fixed, use
 `manifests/residual-leverage-fixed-noise-outlier-*.json`; see
 [the fixed-scale study](docs/residual_leverage_fixed_noise.md).
 
+To compare OLS with design-weighted residual fits on those exact saved inputs,
+run `manifests/residual-design-weighted.json` through the same launcher. The
+[design-weighted study](docs/design_weighted_leverage.md) preserves the 299 trusted
+rows, downweights only the moved observation, and reports coverage, central
+widths, and width at a repository-optimized quadratic companion reference.
+The companion preserves the original linear residual and observation noise.
+
+The [outside-noise and Generali continuation](docs/design_weighted_noise_and_generali.md)
+adds a paired outside-noise multiplier sweep and compares affine OLS/WLS bands
+on the saved Generali cohort, preserving its calibration and transfer rules.
+
 ### Current data-location illustrations
 
 For the standalone quadratic wild-bootstrap data-location illustration, run
@@ -159,6 +170,11 @@ See [the study protocol](docs/generali_residual_basis_study.md) for execution an
 checkpointing through the existing diagnostic entry point. The `_trimmed.json`
 configuration repeats the study after the ten-record exclusion sensitivity
 analysis while preserving original split and multiplier coordinates.
+The `_interactions.json` configuration fits only `[1,x,a,xa]`, then adds
+`a²` and `a⁴`, and compares against cached MLP mean/customer-norm curves.
+Its separate `action-interaction-basis-study` results contain vector PDFs;
+collection does not retrain the MLP or optimize a policy. See the study protocol
+for the exact command and feature definitions.
 Wall-time interruptions retain checkpoints and stop the task; repeat the same
 command to resume MLP training or policy optimization from its saved iterate.
 

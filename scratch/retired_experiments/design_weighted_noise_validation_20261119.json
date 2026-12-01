@@ -1,0 +1,25 @@
+{
+  "purpose": "CPU main.py validation with the existing planted_logistic_base preset; no production experiment outputs moved",
+  "generated_directly_in_archive": true,
+  "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-validation/demo",
+  "artifacts": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-validation/demo/planted_logistic_base__20261119_160519/plots/optimization/steps.csv",
+      "bytes": 314,
+      "sha256": "c61833ff60103d5fb7cf8e15f4d810b64874335bf64b67600c4c5f04f80043b8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/design-weighted-noise-validation/demo/planted_logistic_base__20261119_160519/summary.json",
+      "bytes": 4316,
+      "sha256": "0d86f13d4731098151110888a2cc2f2f478318d174e174626bbee257ef6924c5"
+    }
+  ],
+  "prior_weighted_sources": {
+    "commit": "28c921d",
+    "snapshot": "/home/anakhag/projects/generali-pricing/results/residual-heteroskedastic-leverage-fixed-noise/design-weighted-ols/source_snapshot"
+  },
+  "data_links": {
+    "/home/anakhag/projects/generali-pricing/worktrees/feature-design-weighted-leverage/src/data/dataset.csv": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+    "/home/anakhag/projects/generali-pricing/worktrees/feature-design-weighted-leverage/src/data/models": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models"
+  }
+}

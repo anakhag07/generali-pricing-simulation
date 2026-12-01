@@ -19,7 +19,7 @@ from data.dataset_metadata import DATASET_PATH
 from data.full_monotone_spline_cache import ShardedMonotoneSplineCache
 from data.loader import load_x_frame
 from experiments.envelopes.feature_wild import WildFeatureDesign, feature_band_components
-from experiments.envelopes.wild import residual_radii
+from experiments.envelopes.wild import residual_radii, central_design_weights
 from experiments.launch import LaunchPlan, run_launch_plan
 from experiments.paths import results_root
 from experiments.policy_utils import artifact_policy_features, constant_softmax_theta, optimization_trace_summary
@@ -36,6 +36,7 @@ from scratch.generali_wild_policy import _Responses, _AcceptanceBandObjective, _
 ROOT = Path(__file__).resolve().parents[1]
 DEGREES = {"affine": 1, "quadratic": 2, "cubic": 3}
 ACTION_POWERS = {"action_a2": (1, 2), "action_a2_a4": (1, 2, 4)}
+INTERACTION_POWERS = {"interaction": (), "interaction_a2": (2,), "interaction_a2_a4": (2, 4)}
 
 
 def _load(path):
@@ -73,7 +74,9 @@ class _Basis:
         self.hidden, self.weights = hidden, weights
         self.feature_mean, self.feature_scale = feature_mean, feature_scale
         self.action_powers = ACTION_POWERS.get(kind)
-        if kind not in DEGREES and kind not in ACTION_POWERS and kind != "mlp":
+        self.interaction_powers = INTERACTION_POWERS.get(kind)
+        if (kind not in DEGREES and kind not in ACTION_POWERS
+                and kind not in INTERACTION_POWERS and kind != "mlp"):
             raise ValueError(f"Unknown residual basis: {kind}")
         self.poly = PolynomialFeatures(DEGREES[kind], include_bias=True).fit(
             np.zeros((1, len(input_mean)))) if kind in DEGREES else None
@@ -90,6 +93,17 @@ class _Basis:
             d = np.zeros_like(out)
             d[:, len(self.input_mean):] = np.column_stack(
                 [power*a**(power-1) for power in self.action_powers])
+            return out, d
+        if self.interaction_powers is not None:
+            # Raw action powers preserve the requested span without a cubic term.
+            a, x = np.asarray(inputs)[:, -1], z[:, :-1]
+            out = np.column_stack((np.ones(len(a)), x, a, x*a[:, None],
+                                   *[a**k for k in self.interaction_powers]))
+            if not derivative:
+                return out
+            d = np.column_stack((np.zeros((len(a), len(self.input_mean))),
+                                 np.ones(len(a)), x,
+                                 *[k*a**(k-1) for k in self.interaction_powers]))
             return out, d
         if self.poly is not None:
             out = self.poly.transform(z)
@@ -337,6 +351,20 @@ class _FeatureFibers:
                     phi[:, column] = 1/self.basis.feature_scale[column]
                 g.append(phi@self.beta)
                 vectors.append(solve_triangular(self.triangular.T, phi.T, lower=True).T)
+        elif self.basis.interaction_powers is not None:
+            x = self.inputs[positions].copy()
+            x[:, -1] = 1.
+            base = self.basis.raw(x)/self.basis.feature_scale
+            d = len(self.basis.input_mean)
+            action_powers = np.r_[np.zeros(d), np.ones(d), self.basis.interaction_powers]
+            degree = int(action_powers.max())
+            vectors, g = [], []
+            for k in range(degree+1):
+                phi = base*(action_powers == k)
+                if k == 0:
+                    phi -= self.basis.feature_mean/self.basis.feature_scale
+                g.append(phi@self.beta)
+                vectors.append(solve_triangular(self.triangular.T, phi.T, lower=True).T)
         elif self.basis.poly is None:
             return
         else:
@@ -364,7 +392,7 @@ class _FeatureFibers:
             np.testing.assert_allclose(actual[key], expected[key], rtol=2e-7, atol=1e-6)
 
     def action_coordinate(self, actions):
-        if self.basis.action_powers is not None:
+        if self.basis.action_powers is not None or self.basis.interaction_powers is not None:
             return np.asarray(actions), 1.
         scale = self.basis.input_scale[-1]
         return (np.asarray(actions)-self.basis.input_mean[-1])/scale, scale
@@ -437,6 +465,18 @@ def _inputs(config, source):
     return arrays, inputs, split, provenance, state["bootstrap_draw_seeds"]
 
 
+def _central_support(inputs, representation, fraction):
+    reference = inputs[representation]
+    location = np.median(reference, axis=0)
+    low, high = np.quantile(reference, [.25, .75], axis=0)
+    scale = high-low
+    scale = np.where(scale > 0, scale, reference.std(axis=0))
+    scale = np.where(scale > 0, scale, 1.)
+    distance = np.sum(((inputs-location)/scale)**2, axis=1)
+    cutoff = float(np.quantile(distance[representation], fraction))
+    return distance <= cutoff, {"location": location, "scale": scale, "cutoff": cutoff}
+
+
 def _fit(config, kind, name, arrays, inputs, split, draw_seeds, output):
     fit_path = output/"band.npz"
     if (output/"fit.json").exists():
@@ -447,7 +487,27 @@ def _fit(config, kind, name, arrays, inputs, split, draw_seeds, output):
     residual = arrays[f"{name}_residual"]
     basis, matrix, network = _learn_basis(kind, inputs, residual, split, config, output, name)
     print(f"{name}/{kind}: QR of {matrix.shape}", flush=True)
-    design = WildFeatureDesign(matrix)
+    weighting, extra_state = None, {}
+    weights = None
+    if config.get("design_weighted"):
+        spec = config["design_weighted"]
+        central, region = _central_support(inputs, split["representation"], spec["central_fraction"])
+        trusted = central[split["beta"]]
+        factor = config["_tau_multiplier"]
+        cap = central_design_weights(matrix, trusted, tau_multiplier=factor or 1.)
+        weights = np.ones(len(matrix)) if factor is None else cap["weights"]
+        extra_state = {"weights": weights, "trusted": trusted, "central_support": central,
+                       **{f"central_{key}": np.asarray(value) for key, value in region.items()}}
+        weighting = {"method": config["_method"], "tau_multiplier": factor,
+                     "base_tau": cap["base_tau"], "tau": cap["tau"] if factor else None,
+                     "central_beta_count": int(trusted.sum()), "outside_beta_count": int((~trusted).sum()),
+                     "downweighted_count": int(np.sum(weights < 1)), "min_weight": float(weights.min()),
+                     "weight_quantiles": np.quantile(weights, [0,.01,.05,.5,1]).tolist(),
+                     "central_fraction": spec["central_fraction"],
+                     "region": "representation median/IQR standardized distance quantile"}
+    design = WildFeatureDesign(matrix, weights=weights)
+    if weighting and weighting["tau"] is not None and design.leverage.max() > weighting["tau"]+1e-12:
+        raise ValueError("Generali weighted leverage exceeds its cap.")
     beta = design.fit(residual[split["beta"]])
     errors = residual[split["beta"]]-matrix@beta
     setup_seconds = time.monotonic()-started
@@ -493,7 +553,7 @@ def _fit(config, kind, name, arrays, inputs, split, draw_seeds, output):
             prediction[first:stop] = basis.evaluate(inputs[indices[first:stop]])@beta
         fit_metrics.extend(_metrics(residual[indices], prediction, arrays["is_churn"][indices],
                                     model=name, stage=stage))
-    state = {**basis.state(), "beta": beta, "triangular": design.triangular,
+    state = {**basis.state(), **extra_state, "beta": beta, "triangular": design.triangular,
              "critical": np.array(critical), "statistics": statistics,
              "bootstrap_errors": coefficients, "draw_seeds": draw_seeds[:count],
              "row_indices": arrays["row_indices"], "original_positions": original_positions,
@@ -511,6 +571,8 @@ def _fit(config, kind, name, arrays, inputs, split, draw_seeds, output):
             "setup_seconds": setup_seconds, "fit_bootstrap_seconds": time.monotonic()-started,
             "artifact": file_record(fit_path), "calibration": "coefficient_ellipsoid",
             "coverage": None, "coverage_status": "unknown; conditional frozen-feature bootstrap approximation"}
+    if weighting:
+        info["weighting"] = weighting
     write_json_atomic(output/"fit.json", info)
     return basis, state, info
 
@@ -646,14 +708,19 @@ def _run_task(config, source, config_path, output, index):
     write_json_atomic(contract_path, contract)
     if (folder/"summary.json").exists():
         saved = json.loads((folder/"summary.json").read_text())
-        _verify(saved["policy"])
+        if not config.get("fit_only", False):
+            _verify(saved["policy"])
         _verify(saved["fit"]["artifact"])
         return {"status": "replayed_completed_task", "summary": file_record(folder/"summary.json")}
     started = time.monotonic()
     try:
         arrays, inputs, split, provenance, seeds = _inputs(config, source)
         basis, state, fit_info = _fit(config, kind, name, arrays, inputs, split, seeds, folder)
-        summary = _policies(config, kind, name, arrays, inputs, basis, state, fit_info, provenance, folder)
+        if config.get("fit_only", False):
+            summary = {"model": name, "basis": kind, "fit": fit_info, "fit_only": True,
+                       "metrics": [], "new_policy_optimization": False}
+        else:
+            summary = _policies(config, kind, name, arrays, inputs, basis, state, fit_info, provenance, folder)
         summary["total_seconds"] = time.monotonic()-started
         write_json_atomic(folder/"summary.json", summary)
         return {"status": "complete", "summary": file_record(folder/"summary.json")}
@@ -677,13 +744,16 @@ def _collect(config, output):
             outcomes.append({"basis": kind, "model": name, "beta_features": saved["fit"]["beta_features"],
                 "max_leverage": saved["fit"]["max_leverage"], "condition_number": saved["fit"]["condition_number"],
                 "critical": saved["fit"]["critical"], "total_seconds": saved["total_seconds"],
-                "optimizer_success": saved["optimizer"]["success"], "optimizer_message": saved["optimizer"]["message"]})
-    pd.DataFrame(metrics).to_csv(output/"policy_metrics.csv", index=False)
+                "optimizer_success": saved.get("optimizer", {}).get("success"),
+                "optimizer_message": saved.get("optimizer", {}).get("message", "No policy optimization requested")})
+    if not config.get("fit_only", False):
+        pd.DataFrame(metrics).to_csv(output/"policy_metrics.csv", index=False)
     pd.DataFrame(fits).to_csv(output/"residual_fit_metrics.csv", index=False)
     pd.DataFrame(outcomes).to_csv(output/"solver_and_geometry.csv", index=False)
     write_json_atomic(output/"summary.json", {"family": config["family"], "config": config,
         "completed": len(outcomes), "missing": missing, "outcomes": outcomes, "metrics": metrics,
-        "coverage": None, "evaluation": "equal-weight all-row scores at personalized actions",
+        "coverage": None, "evaluation": ("residual fitting and frozen-band curves" if config.get("fit_only", False)
+                                         else "equal-weight all-row scores at personalized actions"),
         "split": "40% representation / 40% beta and bootstrap / original 20% residual validation",
         "historical_baseline": config["baseline_policy"]})
     (output/"EXPERIMENT.md").write_text((ROOT/"docs/generali_residual_basis_study.md").read_text())
@@ -692,18 +762,279 @@ def _collect(config, output):
     if config.get("action_power_report") and not missing:
         from scratch.generali_action_power_reporting import write_action_power_report
         write_action_power_report(config, output)
+    if config.get("comparison_cache") and not missing:
+        from scratch.generali_slide_report import run_interaction_comparison
+        run_interaction_comparison(config, output)
     print(f"Collected {len(outcomes)}/{len(config['bases'])*len(config['models'])} residual-basis tasks; missing={missing}", flush=True)
+
+
+def _weighted_tasks(config):
+    settings = [("ols", None), *[(f"wls_tau_x{v:g}", v) for v in config["design_weighted"]["tau_multipliers"]]]
+    return [(method, factor, name) for method, factor in settings for name in config["models"]]
+
+
+def _weighted_contract(config, source, config_path):
+    contract = _contract(config, source, config_path)
+    contract["sources"].append(file_record(ROOT/"src/experiments/envelopes/wild_reporting.py"))
+    references = []
+    for name in config["models"]:
+        folder = results_root()/config["design_weighted"]["reference"]/"affine"/name
+        summary = json.loads((folder/"summary.json").read_text())
+        report = json.loads((folder/"width_report.json").read_text())
+        for record in [summary["fit"]["artifact"], summary["policy"], report["curves"]]:
+            references.append(file_record(_verify(record)))
+        references.extend([file_record(folder/"summary.json"), file_record(folder/"contract.json"),
+                           file_record(folder/"width_report.json")])
+    contract["weighted_references"] = references
+    return contract
+
+
+def _weighted_evaluation(config, name, arrays, inputs, split, basis, state, reference):
+    # The historical policy is an exact saved repository optimizer output.
+    saved = _load(_verify(reference["policy"]))
+    positions = _subset_positions(saved["row_indices"], arrays["row_indices"])
+    policy_actions = saved["actions"][positions]
+    fibers = _FeatureFibers(inputs, basis, state["beta"], state["triangular"], state["critical"])
+    central = state["central_support"]
+    metrics = []
+    for stage, indices in [("full", np.arange(len(inputs))), ("holdout", split["holdout"])]:
+        for region, mask in [("all", np.ones(len(indices), dtype=bool)),
+                             ("central", central[indices]), ("outside", ~central[indices])]:
+            selected = indices[mask]
+            if not len(selected):
+                continue
+            for query, actions in [("logged", arrays["a"]), ("saved_affine_policy", policy_actions)]:
+                totals = {key: 0. for key in ("half_width", "full_envelope_width", "residual_fit",
+                                            "absolute_residual_fit", "geometry")}
+                errors = []
+                for first in range(0, len(selected), config["evaluation_batch_size"]):
+                    idx = selected[first:first+config["evaluation_batch_size"]]
+                    parts = fibers.direct(idx, actions[idx])
+                    totals["half_width"] += parts["width"].sum()
+                    totals["geometry"] += (parts["width"]/float(state["critical"])).sum()
+                    totals["full_envelope_width"] += (parts["radius_lower"]+parts["radius_upper"]).sum()
+                    totals["residual_fit"] += parts["residual_fit"].sum()
+                    totals["absolute_residual_fit"] += np.abs(parts["residual_fit"]).sum()
+                    if query == "logged":
+                        errors.append(arrays[f"{name}_residual"][idx]-parts["residual_fit"])
+                row = {"model": name, "method": config["_method"], "stage": stage, "region": region,
+                       "query": query, "n": len(selected),
+                       **{f"mean_{key}": float(value/len(selected)) for key, value in totals.items()}}
+                if errors:
+                    error = np.concatenate(errors)
+                    row.update(observed_residual_error_mean=float(error.mean()),
+                               observed_residual_rmse=float(np.sqrt(np.mean(error**2))),
+                               observed_residual_mae=float(np.mean(np.abs(error))),
+                               observed_residual_error_sd=float(error.std()))
+                metrics.append(row)
+    return metrics
+
+
+def _run_weighted_task(config, source, config_path, output, index):
+    from scratch.generali_action_power_reporting import _width_curves, _read_width_cache
+    method, factor, name = _weighted_tasks(config)[index]
+    folder = output/method/name
+    folder.mkdir(parents=True, exist_ok=True)
+    contract = {**_weighted_contract(config, source, config_path), "method": method, "tau_multiplier": factor}
+    path = folder/"contract.json"
+    if path.exists() and json.loads(path.read_text()) != contract:
+        raise ValueError("Weighted Generali contract changed; preserve this revision.")
+    write_json_atomic(path, contract)
+    if (folder/"summary.json").exists():
+        summary = json.loads((folder/"summary.json").read_text())
+        _verify(summary["fit"]["artifact"])
+        _verify(summary["curves"])
+        return {"status": "replayed_completed_task", "summary": file_record(folder/"summary.json")}
+    started = time.monotonic()
+    try:
+        arrays, inputs, split, _, seeds = _inputs(config, source)
+        settings = {**config, "_method": method, "_tau_multiplier": factor}
+        basis, state, info = _fit(settings, "affine", name, arrays, inputs, split, seeds, folder)
+        original = results_root()/config["design_weighted"]["reference"]/"affine"/name
+        reference = json.loads((original/"summary.json").read_text())
+        old = _load(_verify(reference["fit"]["artifact"]))
+        for key in ("row_indices", "beta_row_indices", "draw_seeds", "representation_positions", "beta_positions", "holdout_positions"):
+            np.testing.assert_array_equal(state[key], old[key])
+        assert info["full_row_multiplier_sha256"] == reference["fit"]["full_row_multiplier_sha256"]
+        parity = {}
+        if method == "ols":
+            for key in ("beta", "triangular", "critical", "statistics", "bootstrap_errors"):
+                np.testing.assert_allclose(state[key], old[key], rtol=2e-10, atol=1e-9)
+                parity[key+"_max_absdiff"] = float(np.max(np.abs(state[key]-old[key])))
+        old_report = json.loads((original/"width_report.json").read_text())
+        old_curves = _read_width_cache(_verify(old_report["curves"]))
+        curves = _width_curves(inputs, basis, state, old_curves.action.to_numpy(), config["evaluation_batch_size"])
+        curves["model"], curves["method"] = name, method
+        if method == "ols":
+            for column in curves.columns:
+                if column.startswith("mean_"):
+                    np.testing.assert_allclose(curves[column], old_curves[column], rtol=2e-9, atol=1e-8)
+                    parity[column+"_max_absdiff"] = float(np.max(np.abs(curves[column]-old_curves[column])))
+        curves.to_csv(folder/"width_by_action.csv", index=False)
+        metrics = _weighted_evaluation(settings, name, arrays, inputs, split, basis, state, reference)
+        summary = {"model": name, "method": method, "fit": info, "metrics": metrics,
+                   "curves": file_record(folder/"width_by_action.csv"), "ols_parity": parity,
+                   "saved_policy": reference["policy"], "saved_optimizer": reference["optimizer"],
+                   "optimization": "none; exact saved affine repository policy evaluation only",
+                   "coverage": None, "total_seconds": time.monotonic()-started}
+        write_json_atomic(folder/"summary.json", summary)
+        return {"status": "complete", "summary": file_record(folder/"summary.json")}
+    except Exception as error:
+        write_json_atomic(folder/"failure.json", {"type": type(error).__name__, "message": str(error),
+            "elapsed_seconds": time.monotonic()-started, "completed_fit": (folder/"fit.json").exists()})
+        raise
+
+
+def _collect_weighted_generali(config, source, config_path, output):
+    from experiments.envelopes.wild_reporting import write_generali_weighted_report
+    expected = _weighted_contract(config, source, config_path)
+    outcomes, metrics, frames, inputs, missing = [], [], [], [], []
+    hashes = set()
+    for method, factor, name in _weighted_tasks(config):
+        folder = output/method/name
+        if not (folder/"summary.json").exists():
+            missing.append(f"{method}/{name}")
+            continue
+        contract = json.loads((folder/"contract.json").read_text())
+        if contract != {**expected, "method": method, "tau_multiplier": factor}:
+            raise ValueError("Incompatible weighted Generali task contract.")
+        saved = json.loads((folder/"summary.json").read_text())
+        _verify(saved["fit"]["artifact"])
+        curves = pd.read_csv(_verify(saved["curves"]), float_precision="round_trip")
+        frames.append(curves)
+        inputs.append(file_record(folder/"summary.json"))
+        hashes.add(saved["fit"]["full_row_multiplier_sha256"])
+        metrics.extend(saved["metrics"])
+        outcomes.append({"model": name, "method": method, "critical": saved["fit"]["critical"],
+                         "max_leverage": saved["fit"]["max_leverage"],
+                         **saved["fit"]["weighting"], "ols_parity": saved["ols_parity"],
+                         "total_seconds": saved["total_seconds"]})
+    if missing:
+        write_json_atomic(output/"report-unavailable.json", {"missing": missing})
+        raise ValueError(f"Weighted Generali tasks unavailable: {missing}")
+    if len(hashes) != 1:
+        raise ValueError("Weighted Generali tasks have different multiplier draws.")
+    frame = pd.concat(frames, ignore_index=True)
+    base = frame[frame.method == "ols"][["model", "action", "mean_half_width", "mean_profit_envelope_width"]].rename(
+        columns={"mean_half_width": "ols_half_width", "mean_profit_envelope_width": "ols_full_width"})
+    frame = frame.merge(base, on=["model", "action"], validate="many_to_one")
+    frame["half_width_ratio_to_ols"] = frame.mean_half_width/frame.ols_half_width
+    frame["full_width_ratio_to_ols"] = frame.mean_profit_envelope_width/frame.ols_full_width
+    frame.to_csv(output/"width_by_action.csv", index=False)
+    pd.DataFrame(metrics).to_csv(output/"evaluation_metrics.csv", index=False)
+    summary = {"config": config, "contract": expected, "outcomes": outcomes, "metrics": metrics,
+               "inputs": inputs, "full_row_multiplier_sha256": hashes.pop(), "completed": len(outcomes),
+               "coverage": None, "coverage_status": "unknown conditional-mean truth in observed Generali data",
+               "optimization": "none; evaluate verified historical repository policy actions"}
+    write_json_atomic(output/"summary.json", summary)
+    plots = write_generali_weighted_report(summary, frame, output)
+    (output/"EXPERIMENT.md").write_text((ROOT/"docs/design_weighted_noise_and_generali.md").read_text())
+    write_json_atomic(output/"report_provenance.json", {
+        "inputs": [file_record(output/"summary.json"), file_record(output/"width_by_action.csv")],
+        "sources": [file_record(Path(__file__)), file_record(ROOT/"src/experiments/envelopes/wild_reporting.py")],
+        "outputs": [file_record(path) for path in plots]})
+    return summary
+
+
+def _render_weighted_outside(summary_path, output):
+    from experiments.envelopes.wild_reporting import _write_generali_outside_endpoints
+    summary = json.loads(summary_path.read_text())
+    config, contract = summary["config"], summary["contract"]
+    if not config.get("design_weighted") or config["bases"] != ["affine"]:
+        raise ValueError("Outside endpoint replay requires a completed weighted affine study.")
+    records = [file_record(summary_path)]
+    for record in contract["sources"]:
+        if Path(record["path"]).name in ("feature_wild.py", "wild.py"):
+            records.append(file_record(_verify(record, ROOT/"src/experiments/envelopes"/Path(record["path"]).name)))
+    for key in ("residuals", "baseline_fit", "baseline_provenance", "cohort_filter"):
+        if key in contract:
+            records.append(file_record(_verify(contract[key])))
+    arrays, inputs, split, _, _ = _inputs(config, Path(contract["residuals"]["path"]).parent)
+    rows, central = [], None
+    for record in summary["inputs"]:
+        saved = json.loads(_verify(record).read_text())
+        records.append(file_record(_verify(record)))
+        band_path = _verify(saved["fit"]["artifact"])
+        records.append(file_record(band_path))
+        state = _load(band_path)
+        np.testing.assert_array_equal(state["row_indices"], arrays["row_indices"])
+        for key, indices in split.items():
+            np.testing.assert_array_equal(state[key+"_positions"], indices)
+        if central is None:
+            central = state["central_support"]
+        np.testing.assert_array_equal(state["central_support"], central)
+        parts = feature_band_components(_Basis.restore(state).evaluate(inputs[~central]),
+                                        state["beta"], state["triangular"], float(state["critical"]))
+        lower, upper = -parts["radius_lower"], parts["radius_upper"]
+        width = upper-lower
+        if not np.all(np.isfinite(width)):
+            raise ValueError("Nonfinite outside band query; no endpoint report was written.")
+        row = {"model": saved["model"], "method": saved["method"],
+               "tau": saved["fit"]["weighting"]["tau"], "n": len(width),
+               "mean_lower_offset": float(lower.mean()), "mean_upper_offset": float(upper.mean()),
+               "mean_residual_fit": float(parts["residual_fit"].mean()),
+               "mean_full_width": float(width.mean()),
+               **{f"p{p}_full_width": float(np.percentile(width, p)) for p in (50, 90, 99)}}
+        reference = next(r for r in saved["metrics"] if
+                         (r["stage"], r["region"], r["query"]) == ("full", "outside", "logged"))
+        np.testing.assert_allclose(row["mean_full_width"], reference["mean_full_envelope_width"],
+                                   rtol=1e-12, atol=1e-10)
+        np.testing.assert_allclose(row["mean_residual_fit"], reference["mean_residual_fit"],
+                                   rtol=1e-12, atol=1e-10)
+        rows.append(row)
+    expected = {(method, model) for method, _, model in _weighted_tasks(config)}
+    if len(rows) != len(expected) or {(r["method"], r["model"]) for r in rows} != expected:
+        raise ValueError("Require all saved model/method fits for the endpoint comparison.")
+    output.mkdir(parents=True, exist_ok=True)
+    csv_path = output/"outside_logged_envelope_endpoints.csv"
+    pd.DataFrame(rows).to_csv(csv_path, index=False)
+    figure = _write_generali_outside_endpoints(rows, output)
+    write_json_atomic(output/"outside_logged_envelope_provenance.json", {
+        "inputs": records, "outputs": [file_record(csv_path), file_record(figure)],
+        "sources": [file_record(p) for p in (Path(__file__),
+            ROOT/"scratch/plot_generali_profit_residuals.py",
+            ROOT/"src/experiments/envelopes/feature_wild.py",
+            ROOT/"src/experiments/envelopes/wild.py",
+            ROOT/"src/experiments/envelopes/wild_reporting.py")],
+        "evaluation": "Equal-weight average of separately transferred pointwise endpoints; "
+                      f"{int((~central).sum()):,} outside rows at their logged actions, relative to each predictor.",
+        "interpretation": "Not a representative customer's band or a confidence interval for the mean.",
+        "optimization": "none", "fitting": "none; verified saved bands only",
+        "checks": "Saved input hashes, row and split identities, common region mask, finite queries, "
+                  "complete model/method set and parity with saved outside mean widths/residual fits.",
+        "coverage": None})
+    print(f"Outside endpoint display saved to {figure}", flush=True)
 
 
 def run_basis_study(args, argv):
     config_path = args.fit_wild_bases.resolve()
     config = json.loads(config_path.read_text())
+    if config.get("comparison_cache") and (not config.get("fit_only") or config["models"] != ["spline_xgb"]
+            or config["bases"] != list(INTERACTION_POWERS)):
+        raise ValueError("Cached MLP comparison requires the three spline/XGBoost interaction fits only.")
     if (config["family"] != "glm-spline-profit-dispersion"
             or config["representation_fraction_of_saved_train"] != .5
             or config["bootstrap"]["calibration"] != "coefficient_ellipsoid"):
         raise ValueError("Use the approved family, 40/40/20 split and common calibration.")
     output, source = args.output_dir.resolve(), args.replay.resolve()
+    if config.get("comparison_cache") and source != (results_root()/config["residuals"]).resolve():
+        raise ValueError("Fit and cached-curve comparison must use the same residual source.")
     output.mkdir(parents=True, exist_ok=True)
+    if config.get("design_weighted"):
+        spec = config["design_weighted"]
+        if config["bases"] != ["affine"] or not 0 < spec["central_fraction"] < 1:
+            raise ValueError("Weighted Generali study requires affine residuals and a central fraction in (0,1).")
+        factors = spec["tau_multipliers"]
+        if (not factors or len(set(factors)) != len(factors)
+                or any(isinstance(v, bool) or not np.isfinite(v) or v < 1 for v in factors)):
+            raise ValueError("Require distinct finite tau multipliers >= 1.")
+        plan = LaunchPlan(name="generali-design-weighted", task_count=len(_weighted_tasks(config)),
+            requires_jax=False, runs_root=str(output), default_array=True,
+            slurm_profile=replace(CPU_PROFILE, job_name="generali-design-weighted", cpus_per_task=4,
+                                  memory="12G", time="00:30:00"),
+            run_task=lambda index, context: _run_weighted_task(config, source, config_path, output, index),
+            collect=lambda context: _collect_weighted_generali(config, source, config_path, output))
+        return run_launch_plan(plan, args=args, argv=[str(ROOT/"scratch/plot_generali_profit_residuals.py"), *argv], cwd=ROOT)
     plan = LaunchPlan(name="generali-residual-bases", task_count=len(config["bases"])*len(config["models"]),
         requires_jax=False, runs_root=str(output), default_array=True,
         slurm_profile=replace(CPU_PROFILE, job_name="generali-residual-bases"),

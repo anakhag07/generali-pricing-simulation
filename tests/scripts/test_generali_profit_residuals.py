@@ -8,6 +8,26 @@ from scratch import plot_generali_profit_residuals as report
 from reporting.real_data import ResolvedRealDataModel, model_spec
 
 
+def test_heldout_and_weighted_replay_modes_are_mutually_exclusive(tmp_path):
+    with pytest.raises(ValueError, match="no other analysis mode"):
+        report.main(["--output-dir", str(tmp_path), "--heldout-ols", "config.json",
+                     "--heldout-stage", "report", "--render-weighted-outside", "summary.json"])
+
+
+def test_heldout_and_weighted_replay_dispatch_remain_available(tmp_path, monkeypatch):
+    from scratch import generali_heldout_ols, generali_residual_basis_study
+
+    calls = []
+    monkeypatch.setattr(generali_heldout_ols, "run_heldout_study",
+                        lambda args, argv: calls.append(("heldout", args.heldout_stage)))
+    monkeypatch.setattr(generali_residual_basis_study, "_render_weighted_outside",
+                        lambda source, output: calls.append(("weighted", output)))
+    report.main(["--output-dir", str(tmp_path), "--heldout-ols", "config.json",
+                 "--heldout-stage", "report"])
+    report.main(["--output-dir", str(tmp_path), "--render-weighted-outside", "summary.json"])
+    assert calls == [("heldout", "report"), ("weighted", tmp_path.resolve())]
+
+
 def _history():
     return pd.DataFrame({"U": [.1, -.2, 0.], "X_policy_premium": [100., 200., 80.],
                          "X_upcoming_premium": [110., 160., 80.],

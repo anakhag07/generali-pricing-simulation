@@ -9,7 +9,7 @@ from scipy.linalg import qr, solve_triangular
 class WildFeatureDesign:
     """Cache full-rank QR geometry for the frozen-feature ball in MATH section 7.20."""
 
-    def __init__(self, features):
+    def __init__(self, features, *, weights=None):
         matrix = np.asarray(features, dtype=float)
         if matrix.ndim != 2 or not np.isfinite(matrix).all():
             raise ValueError("Require a finite two-dimensional frozen design.")
@@ -17,7 +17,13 @@ class WildFeatureDesign:
         if not 0 < p < n:
             raise ValueError("Require n > p > 0.")
         self.design = matrix
-        self.orthogonal, self.triangular = qr(matrix, mode="economic", check_finite=False)
+        self.weights = np.ones(n) if weights is None else np.asarray(weights, dtype=float).copy()
+        if (self.weights.shape != (n,) or not np.isfinite(self.weights).all()
+                or np.any(self.weights <= 0) or np.any(self.weights > 1)):
+            raise ValueError("Require one finite weight in (0,1] per design row.")
+        self.sqrt_weights = np.sqrt(self.weights)
+        self.orthogonal, self.triangular = qr(
+            self.sqrt_weights[:, None]*matrix, mode="economic", check_finite=False)
         singular = np.linalg.svd(self.triangular, compute_uv=False)
         self.rank_tolerance = float(np.finfo(float).eps * max(n, p) * singular[0])
         if singular[-1] <= self.rank_tolerance:
@@ -31,7 +37,7 @@ class WildFeatureDesign:
         y = np.asarray(responses, dtype=float)
         if y.shape != (len(self.design),) or not np.isfinite(y).all():
             raise ValueError("Require one finite response per design row.")
-        return solve_triangular(self.triangular, self.orthogonal.T @ y)
+        return solve_triangular(self.triangular, self.orthogonal.T @ (self.sqrt_weights*y))
 
     def bootstrap_errors(self, residuals, multipliers):
         """Return raw-residual wild coefficient errors and their joint-ball norms."""
@@ -41,7 +47,7 @@ class WildFeatureDesign:
         if (signs.ndim != 2 or signs.shape[1] != len(residuals) or len(signs) == 0
                 or not np.all((signs == -1) | (signs == 1))):
             raise ValueError("Require nonempty (B,n) Rademacher multipliers.")
-        whitened = self.orthogonal.T @ (signs * residuals).T
+        whitened = self.orthogonal.T @ (signs * (self.sqrt_weights*residuals)).T
         errors = solve_triangular(self.triangular, whitened).T
         return errors, np.linalg.norm(whitened, axis=0)
 

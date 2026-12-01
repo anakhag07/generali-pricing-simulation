@@ -29,6 +29,9 @@ from optimization import Optimization, SteinDifferenceGradient
 from scratch.generali_heldout_ols import _PreparedResponses, _checked, _models, _read
 
 ROOT = Path(__file__).resolve().parents[1]
+# Original conference slideshow, PDF pages 27--28 (not the later band deck).
+OPTIMIZED_COLOR = "#86002d"
+HISTORICAL_COLOR = "#737373"
 STYLE = {"font.size": 10, "axes.titlesize": 14, "axes.labelsize": 12,
          "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 10,
          "figure.titlesize": 16, "font.weight": "normal", "axes.titleweight": "normal"}
@@ -292,6 +295,15 @@ def _axis(ax, ylabel, title=None):
         ax.set_title(title)
 
 
+def _action_histogram(ax, edges, optimized, historical=None):
+    if historical is not None:
+        ax.bar(edges[:-1], _density(historical, edges), width=np.diff(edges), align="edge",
+               color=HISTORICAL_COLOR, alpha=.55, edgecolor="white", linewidth=.4, label="Historical")
+    ax.bar(edges[:-1], _density(optimized, edges), width=np.diff(edges), align="edge",
+           color=OPTIMIZED_COLOR, alpha=.68 if historical is not None else .75,
+           edgecolor="white", linewidth=.4, label="Optimized")
+
+
 def _report(config, output):
     contract, state = _load_state(output, config)
     result = _read(output/"optimization/summary.json")
@@ -336,17 +348,21 @@ def _report(config, output):
             suffix = "vs_historical" if historical else "optimized"
             for grouped in (False, True):
                 selected = list(masks.items())[1:] if grouped else [("All", masks["All"])]
-                fig, axes = plt.subplots(2,len(selected), figsize=(13,7) if grouped else (7,7),
-                                         squeeze=False, constrained_layout=True)
+                if grouped:
+                    fig, axes = plt.subplots(2,3,figsize=(15,8),constrained_layout=True)
+                    panels = list(zip(axes[0], axes[1]))
+                else:
+                    fig, axes = plt.subplots(1,2,figsize=(14,4.5),constrained_layout=True)
+                    panels = [tuple(axes)]
                 for col,(name,mask) in enumerate(selected):
-                    ax, hist = axes[:,col]
+                    ax, hist = panels[col]
                     ax.plot(grid, state["profit_curves"][:,mask].mean(axis=1), label="Common-price prediction")
-                    ax.axhline(policy["nominal"][mask].mean(), color="C1", linestyle="--", label="Optimized policy mean")
-                    hist.stairs(_density(policy["actions"][mask],edges),edges,color="C1",label="Optimized")
+                    ax.axhline(policy["nominal"][mask].mean(), color=OPTIMIZED_COLOR, linestyle="--", label="Optimized policy mean")
+                    _action_histogram(hist,edges,policy["actions"][mask],
+                        state["historical_actions"][mask] if historical else None)
                     if historical:
-                        ax.axhline(state["historical_profit"][mask].mean(),color="C2",linestyle=":",label="Historical policy mean (model)")
-                        ax.axhline(state["observed_profit"][mask].mean(),color="C3",linestyle="-.",label="Historical mean (observed)")
-                        hist.stairs(_density(state["historical_actions"][mask],edges),edges,color="C2",label="Historical")
+                        ax.axhline(state["historical_profit"][mask].mean(),color=HISTORICAL_COLOR,linestyle=":",label="Historical policy mean (model)")
+                        ax.axhline(state["observed_profit"][mask].mean(),color=HISTORICAL_COLOR,linestyle="-.",label="Historical mean (observed)")
                     title = f"{name} elasticity" if grouped else "Context-averaged profit"
                     _axis(ax,"Mean predicted profit (€)",title)
                     if historical:
@@ -359,7 +375,7 @@ def _report(config, output):
                 fig.savefig(figures/filename,format="pdf")
                 plt.close(fig)
             # Preserve the earlier median-sensitivity individual-customer view.
-            fig, axes = plt.subplots(1,3,figsize=(13,4.5),constrained_layout=True)
+            fig, axes = plt.subplots(1,3,figsize=(15,4.5),constrained_layout=True)
             for ax,name,i in zip(axes,("Low","Medium","High"),state["representatives"]):
                 # Raw-tree jumps may fall between display grid points. Include the
                 # exact saved queries at both prices; sorting only draws the curve.
@@ -367,10 +383,10 @@ def _report(config, output):
                 display_profit = np.r_[state["profit_curves"][:,i], policy["nominal"][i], state["historical_profit"][i]]
                 order = np.argsort(display_actions, kind="stable")
                 ax.plot(display_actions[order],display_profit[order],label="Predicted profit")
-                ax.scatter(policy["actions"][i],policy["nominal"][i],color="C1",label="Optimized price",zorder=5)
+                ax.scatter(policy["actions"][i],policy["nominal"][i],color=OPTIMIZED_COLOR,label="Optimized price",zorder=5)
                 if historical:
-                    ax.scatter(state["historical_actions"][i],state["historical_profit"][i],facecolors="none",edgecolors="C2",marker="s",label="Historical price (model)",zorder=4)
-                    ax.scatter(state["historical_actions"][i],state["observed_profit"][i],color="C3",marker="D",label="Historical observation",zorder=3)
+                    ax.scatter(state["historical_actions"][i],state["historical_profit"][i],facecolors="none",edgecolors=HISTORICAL_COLOR,marker="s",label="Historical price (model)",zorder=4)
+                    ax.scatter(state["historical_actions"][i],state["observed_profit"][i],color=HISTORICAL_COLOR,marker="D",label="Historical observation",zorder=3)
                 _axis(ax,"Profit (€)",f"{name} elasticity")
                 ax.set_xlim(bounds)
                 ax.legend()
@@ -387,10 +403,11 @@ def _report(config, output):
                     **{k:state[k][mask].mean() for k in ("historical_profit","observed_profit","historical_acceptance","observed_acceptance")}})
         sanity = pd.DataFrame(sanity)
         sanity.to_csv(output/"historical_sanity_check.csv",index=False)
-        fig, axes = plt.subplots(1,2,figsize=(11,4.5),constrained_layout=True)
+        fig, axes = plt.subplots(1,2,figsize=(14,4.5),constrained_layout=True)
         for ax,kind,ylabel in zip(axes,("profit","acceptance"),("Mean profit (€)","Mean acceptance")):
             for prefix,label in (("historical","Model at logged prices"),("observed","Observed at logged prices")):
-                ax.plot(sanity.mean_action,sanity[f"{prefix}_{kind}"],marker="o",label=label)
+                ax.plot(sanity.mean_action,sanity[f"{prefix}_{kind}"],marker="o",label=label,
+                        color=HISTORICAL_COLOR if prefix=="observed" else "C0")
             _axis(ax,ylabel,"Historical profit" if kind=="profit" else "Historical acceptance")
             ax.set_xlabel("Mean logged price change in bin")
             ax.legend()
@@ -404,6 +421,10 @@ def _report(config, output):
         "new_optimization_in_report":False,"new_model_evaluation_in_report":False})
     write_json_atomic(output/"report_provenance.json", {"contract":file_record(output/"contract.json"),
         "policy":result["artifact"],"report_source":file_record(Path(__file__)),
+        "presentation":{"reference":"Generali_MIT_Conference_Slides (9) (1).pdf, PDF pages 27--28",
+            "optimized_color":OPTIMIZED_COLOR,"historical_color":HISTORICAL_COLOR,
+            "histogram_alpha":{"historical":.55,"optimized_overlay":.68,"optimized_only":.75},
+            "layout":"Landscape; context-average profit and action histogram side by side"},
         "outputs":[file_record(p) for p in [*sorted(figures.glob("*.pdf")),*sorted(output.glob("*.csv")),output/"summary.json"]]})
     print(f"Saved seven vector PDFs to {figures}",flush=True)
 

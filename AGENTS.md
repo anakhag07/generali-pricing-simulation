@@ -41,6 +41,13 @@ syntax, report marker layering, and insertion of exact saved price-query points
 into representative display curves; the saved numerical source snapshot remains
 immutable. Preparation/marker archives are indexed by
 `scratch/retired_experiments/manuscript_naive_*_20261201.json`.
+For manuscript presentation, follow the original conference slideshow:
+historical prices gray (`#737373`), optimized prices maroon (`#86002d`),
+filled histograms and rectangular landscape figures. This is the user-confirmed
+reference, not the later diagnostic deck's blue/green policy palette.
+The context-average figures place profit and action distribution side by side.
+Style replays must retain the original cohort, histogram denominators, policy,
+numerical contracts and source snapshots; archive prior report artifacts first.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

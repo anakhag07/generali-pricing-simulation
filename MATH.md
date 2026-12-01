@@ -527,7 +527,7 @@ $\widehat q_i(u)$, its objective and policy are
 $$
 \widehat f_i(u)=\widehat q_i(u)((1+u)P_i-\widehat L_i),\qquad
 \pi_\theta(x_i)=-0.1+0.3\,\mathrm{sigmoid}(\theta^\top[1,z_i]),\qquad
-\min_\theta-\frac1n\sum_i\widehat f_i(\pi_\theta(x_i)).
+\min_\theta-\frac{1}{n}\sum_i\widehat f_i(\pi_\theta(x_i)).
 $$
 
 Here $z_i$ uses the supplied artifact's context transform followed by
@@ -541,7 +541,7 @@ are not clipped or truncated and use the original trees at every queried action.
 The numerical objective and constraint values remain unsmoothed; a smoothed
 gradient surrogate is not a global or stationary-point certificate for trees.
 
-At the common reference $u_0=\operatorname{median}_i U_i$, descriptive sensitivity is
+At the common reference $u_0=\mathrm{median}_i U_i$, descriptive sensitivity is
 $d_i=[\widehat q_i(u_0+h)-\widehat q_i(u_0-h)]/(2h)$ with $h=0.01$.
 Sort $|d_i|$ stably by source-row order and split into equal-count tertiles;
 the middle-ranked row represents each group. This is finite-scale acceptance

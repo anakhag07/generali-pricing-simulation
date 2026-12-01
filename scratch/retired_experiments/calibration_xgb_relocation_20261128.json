@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-28",
+  "reason": "User-requested organization of calibration-split XGBoost artifacts; original filenames and bytes preserved.",
+  "relocations": [
+    {
+      "source": "src/data/models/acceptance_model_xgb_calib_split.pkl",
+      "destination": "src/data/models/calibration-xgb/acceptance_model_xgb_calib_split.pkl",
+      "sha256": "7c05f6cc646b90a555ae6e5a9f17ddf71c1f5679e8ada70776582eab42c1568c",
+      "bytes": 1359224
+    },
+    {
+      "source": "src/data/models/financial_loss_model_xgb_calib_split.pkl",
+      "destination": "src/data/models/calibration-xgb/financial_loss_model_xgb_calib_split.pkl",
+      "sha256": "80a82927db39b57374c912462a8a721bb2dbaf46859070d6bf60891dd8a5643b",
+      "bytes": 8558700
+    }
+  ]
+}

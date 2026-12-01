@@ -1,0 +1,28 @@
+{
+  "family": "glm-spline-profit-dispersion",
+  "revision": "heldout-ols-stein-20261129",
+  "dataset": "src/data/df_raw_single_year_with_predictions_tp_split.csv",
+  "models": {
+    "acceptance": "src/data/models/calibration-xgb/acceptance_model_xgb_calib_split.pkl",
+    "loss": "src/data/models/calibration-xgb/financial_loss_model_xgb_calib_split.pkl"
+  },
+  "expected_rows": 4999,
+  "expected_outside_logged_actions": 115,
+  "weighting": "none",
+  "action_bounds": [-0.1, 0.2],
+  "initial_action": 0.08,
+  "acceptance_floor": 0.8837987691265365,
+  "expected_initial_acceptance": 0.8808195087451366,
+  "bootstrap": {"draws": 1999, "delta": 0.05, "order_statistic": 1900},
+  "seed_root": 20261129,
+  "policy": {"kind": "softmax", "feature_order": "linear", "preprocessing": "no_pca"},
+  "objectives": ["nominal", "asymmetric_lower"],
+  "optimizer": {
+    "algorithm": "trust-constr", "estimator": "stein_difference",
+    "perturbation_space": "theta", "sigma": 0.05, "n_grad_samples": 50,
+    "max_steps": 1000, "grad_norm_tol": 0.000001, "initial_constr_penalty": 1.0
+  },
+  "pilot_steps": 5,
+  "action_grid_count": 301,
+  "slurm": {"time_limit": "04:00:00", "cpus_per_task": 1, "mem": "4G"}
+}

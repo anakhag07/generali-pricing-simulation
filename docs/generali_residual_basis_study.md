@@ -97,13 +97,15 @@ particular the fourth-power calibration remains a high-leverage approximation,
 not an established real-data coverage certificate.
 
 The completed run's source worktree `feature-generali-action-powers` is pinned
-at commit `df19ad5` to preserve all absolute source/hash contracts. The active
-`feature/generali-action-powers` branch continues in
-`worktrees/feature-generali-action-powers-replay`. A reporting-only fix uses
+at commit `df19ad5` to preserve all absolute source/hash contracts. The report
+source remains at `worktrees/feature-generali-action-powers-replay`, detached at
+`56b40f4` after PR #194 merged. Its retired branch and exact source are indexed in
+[`worktrees_20261102.json`](../scratch/retired_experiments/worktrees_20261102.json).
+Current development uses the canonical checkout. A reporting-only fix uses
 round-trip CSV parsing so distinct nearby action-grid coordinates stay distinct.
 It reuses the original checked numerical width caches, records the current
-reporting source separately, and never refits or reoptimizes. From the active
-worktree, append `--launch local --collect` in place of the Slurm flags above
+reporting source separately, and never refits or reoptimizes. From the retained
+report-source worktree, append `--launch local --collect` in place of the Slurm flags above
 to regenerate reports. The archived first report and completed bootstrap
 checkpoints are indexed in
 `scratch/retired_experiments/generali_action_power_outputs_20261028.json`;

@@ -1,9 +1,82 @@
 # Agent Instructions
 
-PR #195 review fixes continue in `worktrees/pr-synthetic-residual-review` on
-`feature/synthetic-envelope-dataset0`. The original
-`worktrees/feature-synthetic-envelope-dataset0` is detached at `ff1947e`;
-preserve its files and path for saved report provenance. Polynomial bands reject
+## Shared agent environment
+
+Use `simulation_env` for all Python agent work, including tests, demos, analysis,
+plotting, PDF inspection and documentation tools. Activate it in every new shell
+with `source /orcd/software/core/001/pkg/miniforge/24.3.0-0/etc/profile.d/conda.sh`
+followed by `conda activate simulation_env`. Check installed packages first and
+install missing reusable tools into this environment with `python -m pip install`;
+do not use per-task `/tmp` package directories or silently fall back to base.
+The user authorizes routine required-tool installation in this environment;
+request only platform-required sandbox escalation, not repeated user permission.
+Agent/development tools are separate from application runtime dependencies.
+
+The 2026-12-01 integration stack starts with calibration/held-out support,
+then weighted-bootstrap support, then interaction bases. New thesis experiments
+must use full-design leverage and asymmetric transfer; the historical
+trusted-subset weighting studies do not implement that specification. Prepare
+a separate method-alignment change before rerunning experiments, retaining
+historical contracts. The canonical checkout stays on `main` while these PRs
+are reviewed. The local Design-Bench branch/worktree was removed at the user's
+request; remote PR #162 remains open. Its recovery and source checksums are in
+`scratch/retired_experiments/design_bench_local_20261201.json`, superseding older
+instructions to retain that checkout.
+
+The supplied held-out OLS/Stein revision is `scratch/generali_heldout_ols.json`,
+using the existing residual entry point's `--heldout-ols` and explicit stage.
+Its companion `scratch/generali_heldout_ols.py` retains only the 4,999 eligible
+held-out rows, including 115 outside-bound logged actions. It uses supplied
+models, ordinary QR OLS, bounded `WildLinearDesign.statistics(action_bounds=...)`,
+asymmetric transfer and repository parameter-space Stein for both objective and
+constraint Jacobians. The .08 start is infeasible; never relax the exact floor.
+Numerical source snapshots and hashes are immutable after preparation. Reports
+only replay stored arrays. Failed/limited solver outcomes remain reported;
+interruptions require explicit archival/restart provenance. See
+`docs/generali_heldout_ols.md` and MATH §7.9a. Existing defaults are unchanged.
+The completed production run uses numerical commit `9ad0884` and shared
+`results/glm-spline-profit-dispersion/heldout-ols-stein-20261129/`. Both endpoints
+are independently feasible but terminated on xtol with large optimality measures;
+the lower run even exceeds the nominal run's nominal profit. Do not describe
+these as global optima or gradient-converged solutions. All 95 focused/math tests,
+the synthetic demo, exact pilot-prefix replay and guarded report replay passed.
+Pilot/collector-report archives are indexed by
+`scratch/retired_experiments/heldout_ols_stein_20261129.json`.
+
+The 2026-11-28 calibration-split CSV/model audit is reproduced by
+`python scratch/verify_calibration_xgb.py`, with one deliverables folder at shared
+`results/calibration-xgb-verification/`. See `docs/calibration_xgb_verification.md`.
+The supplied pickles retain their original filenames and bytes under
+`src/data/models/calibration-xgb/`; their relocation hashes are in
+`scratch/retired_experiments/calibration_xgb_relocation_20261128.json`.
+`dataset_metadata.py` records these analysis paths separately from the three
+runtime model families. Runtime artifact `--prune` must preserve this folder.
+The candidate CSV is a filtered subset, not a drop-in canonical replacement;
+its unlabeled rows must not be interpreted as held out. Preserve the canonical
+CSV and existing model registry. The audit checks policy/start-date keys because
+policy IDs recur and one ID spans train/held-out. Inspect the recorded OOF replay
+discrepancy before treating repository inference as verified training replay.
+
+The user-requested merged-worktree cleanup started on 2026-11-15 and completed on
+2026-11-18 is recorded in `scratch/retired_experiments/worktrees_20261115.json`.
+The index records removal of eight worktrees and eight merged local branches,
+plus the archive checks and retained-source verification. Its recovery instructions
+supersede the retain-worktree notes below for the eight listed synthetic/review
+checkouts. Their exact tracked sources and file checksums are archived under
+shared `scratch-results/worktree-cleanup-20261115/`; their commits remain reachable
+from main and archive refs. Before historical replay, restore the original
+absolute source path and recorded data symlinks using the index. Do not substitute
+current main sources or rewrite completed contracts. Five historical Generali
+source worktrees, the unmerged Design-Bench worktree, and all result artifacts
+remain in place. The unmerged `feature/generali-interaction-bands` and
+`chore/cleanup-merged-worktrees-20261102` branches are also retained; this cleanup
+is recorded on `chore/cleanup-merged-worktrees-20261115`. PR #195 is merged;
+new implementation work starts from main.
+
+PR #195 review fixes were developed in `worktrees/pr-synthetic-residual-review`
+on `feature/synthetic-envelope-dataset0`. The original dataset-zero source at
+`worktrees/feature-synthetic-envelope-dataset0` is archived at `ff1947e`;
+restore its exact files and path for saved report provenance. Polynomial bands reject
 empty context matrices. Interaction indices accept NumPy integer scalars and
 normalize them to Python integers, while rejecting booleans and floating indices.
 Numerical band-query failures preserve fitted/bootstrap arrays and prediction
@@ -186,8 +259,10 @@ the inherited-source index in the pinned original worktree's
 See MATH section 7.21 for action powers and section 7.20 for the underlying
 frozen-feature ellipsoid, plus the existing study documentation.
 All six tasks completed and converged. Preserve the original source worktree
-`feature-generali-action-powers` pinned at df19ad5; active code continues in
-`feature-generali-action-powers-replay`. Report replay must read width CSVs with
+`feature-generali-action-powers` pinned at df19ad5 and the report-source checkout
+`feature-generali-action-powers-replay` detached at 56b40f4. Both remain at their
+original paths after PR #194 merged; current development uses the canonical
+checkout. Report replay must read width CSVs with
 round-trip floating precision, since merged action grids contain distinct nearby
 coordinates. Numerical cache provenance stays attached to the original verified
 query source; the active rendering source is recorded separately. The first
@@ -399,6 +474,14 @@ git worktree add ../worktrees/feature-policy-grid -b feature/policy-grid
   pre-rebase histories under local `refs/archive/worktree-cleanup-20261028/`.
   The two dirty residual-basis source worktrees remain required by saved
   contracts even though their implementation PRs have merged.
+  The 2026-11-02 cleanup is indexed in
+  `scratch/retired_experiments/worktrees_20261102.json`: the two PR #193/#194
+  integration worktrees and eight merged/superseded branch names were removed.
+  Five exact-source checkouts remain detached at their original paths: both
+  residual-basis sources, the action-power source and reporter, and the slide
+  source. Local `refs/archive/worktree-cleanup-20261102/` preserve branch tips
+  and exact snapshots of dirty source files. Keep Design-Bench and the unmerged
+  interaction-bands branch. No experiment outputs or source contracts changed.
 - Gitignored data artifacts (`src/data/dataset.csv` and `src/data/models/`)
   exist only in the canonical checkout, so real-data tests fail in a fresh
   worktree until they are symlinked in:
@@ -503,11 +586,10 @@ When modifying or adding code that implements a mathematical formula:
 ## Source of Truth
 
 The 2026-11-02 branch audit and suggested integration sequence are in
-`docs/branch_merge_20261102.md`. The current order is PR #193 (reporting), then
-PR #194 (action powers); Design-Bench remains deferred. Preserve the dirty source
-worktrees. Action-power integration applies only `df19ad5` and `56b40f4` onto
-current main, retaining the newer interrupted-solver behavior and excluding
-duplicated history.
+`docs/branch_merge_20261102.md`. PR #193 (reporting) and PR #194 (action powers)
+merged in that order; Design-Bench remains deferred. Preserve the detached source
+worktrees listed in the cleanup index above. Action-power integration retained
+the newer interrupted-solver behavior and excluded duplicated history.
 The residual driver's `--slide-report ... --mlp-heldout-residuals` view replays
 the latest trimmed spline/XGBoost MLP into one test-residual scatter at shared
 `glm-spline-profit-dispersion/mlp-heldout-residuals/`. Its x-axis is saved
@@ -1791,7 +1873,7 @@ exclude `tests/objective/test_jax_prepared_glm*`, `tests/optimization/test_jax_*
 | `test_feature_processor.py` | Centering, sphering, PCA whitening, inverse transform, categorical encoding |
 | `test_model_artifact_inference.py` | GLM/XGB artifact inference and model-based objective smoke tests on canonical rows |
 | `test_monotone_spline_xgb.py` | Array-only round-trip, probability/monotonicity validation, cached derivatives, and raw-XGB fallback |
-| `test_model_artifact_hierarchy.py` | Three-family directory contract, fold-0 lineage, and monotone-wrapper base hash |
+| `test_model_artifact_hierarchy.py` | Three runtime families plus separate calibration inputs, fold-0 lineage, and monotone-wrapper base hash |
 
 #### `tests/experiments/`
 | Test File | Area |

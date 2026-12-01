@@ -2,10 +2,10 @@
 
 ## Integration update
 
-Merge [PR #193](https://github.com/anakhag07/generali-pricing-simulation/pull/193)
-(`pr/generali-reporting-stack`) first, then
+[PR #193](https://github.com/anakhag07/generali-pricing-simulation/pull/193)
+(`pr/generali-reporting-stack`) merged first as `91149f8`, then
 [PR #194](https://github.com/anakhag07/generali-pricing-simulation/pull/194)
-(`pr/generali-action-powers`). Design-Bench remains deferred at the user's request.
+(`pr/generali-action-powers`) as `6ac4759`. Design-Bench remains deferred at the user's request.
 The reporting PR includes the saved slide refinements without changing the
 original dirty source worktree. The action-power PR ports only the two extension
 and replay commits while preserving main's solver interruption handling.
@@ -16,6 +16,13 @@ action-power study instructions both remain; frozen-feature ellipsoids stay in
 MATH section 7.20 and action powers follow in section 7.21 with updated references.
 Original source worktrees and artifact contracts remain unchanged. The initial
 audit and proposed sequence below are retained as the historical snapshot.
+
+The subsequent cleanup removed both integration worktrees and eight
+merged/superseded local branch names. Five source checkouts remain detached at
+their original paths for exact artifact replay; their dirty contents were
+preserved and snapshotted under local archive refs. Design-Bench and the unmerged
+interaction-bands branch remain. See the
+[cleanup and recovery index](../scratch/retired_experiments/worktrees_20261102.json).
 
 ## Initial audit
 

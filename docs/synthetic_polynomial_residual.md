@@ -111,10 +111,14 @@ report when a headline policy is unavailable or a reporting query fails.
 Provenance errors and unrelated exceptions still fail normally. Saved numerical
 failures replay without refitting or retrying the optimizer.
 
-PR review fixes run from `worktrees/pr-synthetic-residual-review`. Preserve
-`worktrees/feature-synthetic-envelope-dataset0` at `ff1947e` for historical report
-replay. These source changes require a new result folder for numerical runs;
-completed study contracts and outputs are unchanged.
+PR #195 is merged. Its review checkout and the clean historical synthetic
+worktrees were archived during the cleanup started on 2026-11-15 and completed on
+2026-11-18. Restore each original absolute source path at its recorded commit
+before historical report replay;
+the [recovery index](../scratch/retired_experiments/worktrees_20261115.json)
+records the source archives, checksums, and commands, including the dataset-zero
+source at `ff1947e`. These source changes require a new result folder for numerical
+runs; completed study contracts and outputs are unchanged.
 
 ## Deliverables
 

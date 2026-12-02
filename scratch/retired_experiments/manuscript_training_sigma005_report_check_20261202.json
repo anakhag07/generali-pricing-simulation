@@ -1,0 +1,69 @@
+{
+  "reason": "PyMuPDF full font boxes exceeded the page despite unclipped glyphs. Use font-size glyph boxes and visual inspection; plot source and layout unchanged.",
+  "files": [
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/action_histograms.csv",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/action_histograms.csv",
+      "sha256": "144a9ee99b00b29785fb8a5782495032e132fb686c4a8f2e647518373b5e36a8"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/context_average_curves.csv",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/context_average_curves.csv",
+      "sha256": "f65992571261e62031b4c0b0b567e2b379d3cfda44908f04d436083f1d69eaee"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/figures/context_average_vs_historical.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/figures/context_average_vs_historical.pdf",
+      "sha256": "29271db05add012bda7a8cf2b0db8d674d99482032127861d7985ef446635269"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/figures/elasticity_mean_profit_vs_historical.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/figures/elasticity_mean_profit_vs_historical.pdf",
+      "sha256": "1aff2c1879f6ea7699cce42e9be3ee81d92a18ab22352bb71ed0fc612572648b"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/figures/elasticity_policy_distributions.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/figures/elasticity_policy_distributions.pdf",
+      "sha256": "f2a9ee30c72958a673c32f043b35e44c8f0402a6298ebaf1e6dfd92834d9de7e"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/figures/elasticity_policy_distributions_vs_historical.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/figures/elasticity_policy_distributions_vs_historical.pdf",
+      "sha256": "03d3f75e0788fe0c899ea2b82b8bb630a76654aec0dd189a07e1836088480a8b"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/figures/policy_distribution.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/figures/policy_distribution.pdf",
+      "sha256": "3b4640d53582643600037800ea1ac0361c850062020f2bfa02aab1ac3d14130f"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/figures/policy_distribution_vs_historical.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/figures/policy_distribution_vs_historical.pdf",
+      "sha256": "57ca081c8122e5107a4592182ef7320e9461388f91b581db7e18293ebc3b203e"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/figures/stein_convergence.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/figures/stein_convergence.pdf",
+      "sha256": "29999741197c52dc096ff53d002746c982ab768acb9e74742444b9710597aa7d"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/policy_metrics.csv",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/policy_metrics.csv",
+      "sha256": "5cec4cdb4da69c434be288edb5413564df860b0bb01193cabb12c54b9065dc6c"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/saved_cohort_comparison.csv",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/saved_cohort_comparison.csv",
+      "sha256": "95efd5a456d6d4562833cfc9a96b1803fc0c593bb2fbd1e712af64f454116d1c"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/summary/summary.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/report/summary.json",
+      "sha256": "11dd44615f4e02e28d8c9e46d0ec9fc995e70773c8c21f9b3b8a1df28c030dcf"
+    }
+  ],
+  "source": {
+    "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-sigma005-report-font-box-check-20261202/plot_generali_training_single.py",
+    "sha256": "6890a4e28fa03d0fe911f9ca8ce41fa56606874437a400a2541e9293f6e6e1fc"
+  }
+}

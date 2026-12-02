@@ -27,9 +27,10 @@ def report(output, sigma):
     folder = output / f"sigma-{sigma:g}"
     contract = original._read(folder / "contract.json")
     original._checked(contract["parent_contract"])
-    result = original._read(folder / "optimization/summary.json")
-    if result["status"] != "complete":
-        raise ValueError("Only a completed repository optimizer output may be reported.")
+    run = folder / ("stopped-policy" if (folder / "stopped-policy/summary.json").exists() else "optimization")
+    result = original._read(run / "summary.json")
+    if result["status"] not in ("complete", "stopped_by_user"):
+        raise ValueError("Require a completed run or an explicitly documented saved user-stopped iterate.")
     original._checked(result["contract"])
     assert contract["config"]["optimizer"]["sigma"] == sigma
     assert contract["prepared"] == parent["prepared"]
@@ -50,9 +51,10 @@ def report(output, sigma):
         original._checked(record)
     trace_path = original._checked(result["trace"])
     trace = pd.DataFrame([json.loads(line) for line in trace_path.read_text().splitlines()])
-    diagnostic_path = folder / "optimization/solver_trace.jsonl"
+    diagnostic_path = original._checked(result["solver_trace"]) if "solver_trace" in result else run / "solver_trace.jsonl"
     diagnostics = pd.DataFrame([json.loads(line) for line in diagnostic_path.read_text().splitlines()])
-    final = original._read(folder / "optimization/solver_final.json")
+    final_path = original._checked(result["solver_state"]) if "solver_state" in result else run / "solver_final.json"
+    final = original._read(final_path)
     destination = folder / "summary"
     if destination.exists() and any(destination.iterdir()):
         raise FileExistsError("Archive an existing report before regenerating it.")
@@ -132,16 +134,17 @@ def report(output, sigma):
             ax.legend()
         for ax in axes.flat:
             ax.set_xlabel("Solver iteration")
-        fig.suptitle(f"Stein-difference optimization (σ = {sigma:g})")
+        suffix = f"; stopped at iteration {result['solver']['steps']}" if result["status"] == "stopped_by_user" else ""
+        fig.suptitle(f"Stein-difference optimization (σ = {sigma:g}{suffix})")
         fig.savefig(figures / "stein_convergence.pdf", format="pdf")
         plt.close(fig)
     historical_mean = float(state["historical_profit"].mean())
-    summary = {"sigma": sigma, "contexts": len(policy["actions"]), "solver": result["solver"],
+    summary = {"sigma": sigma, "status": result["status"], "contexts": len(policy["actions"]), "solver": result["solver"],
         "solver_final": final, "mean_profit": result["mean_profit"], "historical_mean_profit": historical_mean,
         "profit_gain": result["mean_profit"] - historical_mean, "mean_acceptance": result["mean_acceptance"],
         "acceptance_floor": parent["acceptance_floor"], "feasible": result["feasible"],
         "optimized_distribution": metrics[0], "historical_distribution": metrics[1],
-        "scope": "Only the completed sigma=0.005 run is reported. Sigma=0.05 was preempted and is not a completed result.",
+        "scope": "Only sigma=0.005 is reported, using its last saved repository iterate when stopped at user request. Sigma=0.05 was preempted and is not reported.",
         "interpretation": "Predicted training-cohort outcomes; no observed outcomes or calibration covariates evaluated. Common-price curves do not select a solution. xtol termination is not gradient convergence. Cohort size, composition, floor and preprocessing differ from the earlier held-out study."}
     write_json_atomic(destination / "summary.json", summary)
     old_folder = output.parent / "stein-perturbation-pilot/sigma-0.005"
@@ -153,6 +156,9 @@ def report(output, sigma):
         for name, actions in (("Training covariates", policy["actions"]), ("Earlier held-out policy", old_actions))]).to_csv(destination / "saved_cohort_comparison.csv", index=False)
     pdfs = sorted(figures.glob("*.pdf"))
     assert len(pdfs) == 7
+    # Full font ascent/descent boxes overestimate these rotated PDF labels.
+    # Check font-size glyph boxes, followed by a visual inspection of the PDFs.
+    pymupdf.TOOLS.set_small_glyph_heights(True)
     for path in pdfs:
         with pymupdf.open(path) as document:
             assert len(document) == 1 and not document[0].get_images()
@@ -163,12 +169,15 @@ def report(output, sigma):
                             assert document[0].rect.contains(pymupdf.Rect(span["bbox"])), (path, span["text"])
     sources = destination / "sources"
     sources.mkdir()
-    for path in (Path(__file__), Path(original.__file__)):
+    source_paths = [Path(__file__), Path(original.__file__)]
+    if "replay_source" in result:
+        source_paths.append(original._checked(result["replay_source"]))
+    for path in source_paths:
         shutil.copy2(path, sources / path.name)
     write_json_atomic(destination / "provenance.json", {
         "inputs": [file_record(output / "contract.json"), result["contract"], parent["prepared"],
-            file_record(folder / "optimization/summary.json"), result["artifact"], result["trace"],
-            file_record(diagnostic_path), file_record(folder / "optimization/solver_final.json"),
+            file_record(run / "summary.json"), result["artifact"], result["trace"],
+            file_record(diagnostic_path), file_record(final_path),
             file_record(old_folder / "optimization/summary.json"), old_summary["artifact"]],
         "sources": [file_record(p) for p in sorted(sources.iterdir())],
         "outputs": [file_record(p) for p in [*pdfs, *sorted(destination.glob("*.csv")), destination / "summary.json"]],

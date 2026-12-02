@@ -110,12 +110,18 @@ hashes, cohort separation, means, histogram coordinates and vector PDFs. Its
 cross-cohort CSV replays earlier saved held-out policies; it never evaluates a
 new policy on reserved calibration covariates.
 After Slurm preempted sigma=.05 at iteration 216, the user requested only the
-completed sigma=.005 report. `scratch/plot_generali_training_single.py RESULTS`
-replays that saved repository endpoint into `sigma-0.005/summary/`, with seven
+sigma=.005 report, then explicitly stopped its optimizer at saved iteration 283.
+`scratch/plot_generali_training_single.py RESULTS`
+replays that saved repository iterate into `sigma-0.005/summary/`, with seven
 vector PDFs and coordinate/metric tables. `--after-job JOBID` schedules this
 report through the shared Slurm helper. The immutable numerical adapter and
-contracts are unchanged. Collector 31277258 depends only on 31271516_1; obsolete
-two-run collector 31271517 was cancelled. Incomplete .05 diagnostics and exact
+contracts are unchanged. Collectors 31277258 and 31271517 were cancelled.
+`scratch/replay_generali_stopped_policy.py VARIANT` reconstructs only the last
+saved theta into `stopped-policy/`, checks full-cohort native/cache equality,
+and records user-stopped status without restarting optimization. Raw .005
+diagnostics are archived with exact checksums in
+`scratch/retired_experiments/manuscript_training_sigma005_user_stop_20261202.json`.
+Incomplete .05 diagnostics and exact
 relocation hashes are indexed in
 `scratch/retired_experiments/manuscript_training_sigma005_only_20261202.json`.
 Use the single-policy reporter's validation for this scoped report; the earlier

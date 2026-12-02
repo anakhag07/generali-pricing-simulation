@@ -2300,3 +2300,11 @@ calibration; document this distinction and unknown real-data coverage. Results
 live in `results/manuscript-generali-results/wild-bootstrap-mlp/`. Source snapshots
 are immutable after prepare; reports replay arrays without refitting or solving.
 See MATH §7.24a and `tests/scripts/test_generali_manuscript_mlp.py`.
+The completed MLP comparison uses numerical commit `650d062` and Slurm array
+31283104. OLS/WLS terminate on xtol at 204/197 iterations, both feasible but
+not gradient-converged. `scratch/plot_generali_manuscript_mlp.py` replays four
+vector thesis figures and coordinate/metric CSVs; it does not refit or optimize.
+Timing pilots and the CPU smoke are archived with checksums in
+`scratch/retired_experiments/manuscript_mlp_validation_20261202.json`.
+The current result's `verification.json` records 82 focused tests, replay checks,
+and thesis validation. The scheduler-only queue adjustment is in `execution.json`.

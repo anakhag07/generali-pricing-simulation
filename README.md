@@ -60,6 +60,14 @@ instead of creating temporary package directories; see `AGENTS.md`.
 
 ### Residual-heteroskedastic studies
 
+The first December 2 synthetic manuscript round runs the correctly specified
+three-context total-degree model with matched OLS/full-design WLS, variance-matched
+noise, independent fixed evaluation contexts, continuous polynomial coverage,
+and repository first-order optimization. Use
+`python scripts/run_experiment_manifest.py manifests/synthetic-manuscript-weighting.json`;
+see [the fixed first-round protocol](docs/synthetic_manuscript.md). It extends
+the existing polynomial study and preserves previous experiments.
+
 For the fixed synthetic quartic residual versus additive action degrees 1–6,
 use `manifests/synthetic-polynomial-residual-degree4.json` through
 `scripts/run_experiment_manifest.py`. It uses asymmetric coefficient-ellipsoid

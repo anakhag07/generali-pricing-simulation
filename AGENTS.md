@@ -1,5 +1,21 @@
 # Agent Instructions
 
+The December 2 synthetic counterpart is `manifests/synthetic-manuscript-weighting.json`,
+using the existing wild-envelope/polynomial manifest family with
+`protocol: thesis_contextual`. `contextual_polynomial.py` owns affine-equivalent
+total-degree features, actual continuous function-coverage checks and unrestricted
+repository first-order endpoints; `contextual_study.py` owns immutable inputs,
+paired repetitions and launch; `contextual_reporting.py` only replays saved data.
+Keep calibration and evaluation contexts independent and fixed. Do not use the
+coefficient-containment event as measured coverage. The numerical reference uses
+quadratic tail bounds and polynomial sign checks; algebraic candidates may only
+initialize additional repository solves, never become reported actions directly.
+First-round scope is degree 3, n=1000, c=0, 5% tails, 200 contexts/repetitions,
+B=999 and all requested kappa/noise comparisons. See MATH §7.24b and
+`docs/synthetic_manuscript.md`; later sweeps and semi-synthetic work are deferred.
+Only the 12-01 experiment chapter and experiment appendix are authorized thesis
+targets for this round. Preserve the original Generali outputs and source checkout.
+
 ## Shared agent environment
 
 Use `simulation_env` for all Python agent work, including tests, demos, analysis,

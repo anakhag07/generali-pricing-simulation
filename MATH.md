@@ -2590,6 +2590,37 @@ the precedence in Section 1 and update this document.
 The implementation and tests above are authoritative. This file is the single
 mathematical reference for maintainers, not a second implementation.
 
+### 7.24b Contextual synthetic manuscript protocol
+
+Use $x\sim N(0,I_3)$, $\mu=.1+.2x_1-.15x_2+.1x_3$,
+$b=.8+.15x_1+.1x_2x_3$, $r=a-\mu$, $f=-r^2$, and
+$\widehat f=-.8r^2+br$. Thus $g=f-\widehat f=-.2r^2-br$,
+and regret is $r^2$. Analytical actions $\mu$ and $\mu+b/1.6$ validate,
+but never replace, repository first-order solver endpoints. The total-degree
+space in $(x,a)$ equals that in any invertible affine transform of $(x,r)$.
+The degree-k dimension is $\binom{k+4}{4}$; reject $p\ge n$ or deficient rank.
+
+For the full-design weights and QR bootstrap use §7.24a, with B=999 and order
+$\lceil .95B\rceil=950$. At a fixed evaluation context let fitted residual
+$H(r)$ and squared half-width $V(r)=q^2\|R_W^{-T}\phi(x,r)\|^2$.
+Write $E=g-H$, $P=V-E^2$. Residual coverage is $P\ge0$ everywhere.
+Transferred coverage fails exactly where $(g>0,E>0,P<0)$ or
+$(g<0,E<0,P<0)$. Evaluate stationary points, real sign cells and polynomial
+tails; use rational isolation for ambiguous roots/signs. Never substitute the
+sufficient coefficient-containment event for these function-level events.
+
+The lower endpoint is $L=\min(\widehat f,\widehat f+H-\sqrt V)$.
+Its branch derivatives are $\widehat f'$ and
+$\widehat f'+H'-V'/(2\sqrt V)$. At ties either active branch gives a
+one-sided derivative. Repository first-order solves are checked globally:
+$L>\ell$ iff all three polynomials $\widehat f-\ell$,
+$\widehat f+H-\ell$, and $(\widehat f+H-\ell)^2-V$ are positive.
+Since $L\le\widehat f=b^2/3.2-.8(r-b/1.6)^2$, an achieved value L0
+gives the finite reference interval documented in the protocol; the optimizer
+itself remains unrestricted. On transferred coverage, regret at an endpoint
+with global gap at most epsilon is bounded by $U(\mu)-L(\mu)+\epsilon$.
+See `docs/synthetic_manuscript.md` for fixed-design pairing and support metrics.
+
 ### 7.24a Full-design weighting for the manuscript frozen-MLP comparison
 
 For the full logged calibration feature design $P=QR$, set

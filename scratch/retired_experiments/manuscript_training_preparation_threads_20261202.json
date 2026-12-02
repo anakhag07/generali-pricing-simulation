@@ -1,0 +1,16 @@
+{
+  "job_id": "31270106",
+  "source_revision": "c767d77",
+  "reason": "Legacy pickle set_params calls get_params, which expects absent feature_weights attribute. Failed before loading data. Use native booster thread setting; exact predictions verified on 1000 rows.",
+  "files": [
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/launch/manuscript-traincov/sweeps/training-covariates-prepare-preemptable-20261202/tasks/task_000.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-preparation-legacy-thread-setting/failed_output/launch/manuscript-traincov/sweeps/training-covariates-prepare-preemptable-20261202/tasks/task_000.json",
+      "sha256": "b393acd00f9d8d03779c9204e5d114fb2bd4af8f00e98e669a666fa97ed7ef8c"
+    }
+  ],
+  "log": {
+    "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-preparation-legacy-thread-setting/manuscript-traincov-31270106.out",
+    "sha256": "40787d1db9f35a0a1bedbdb949dc6450110b8608c87d6abede7dc14e6224ffaa"
+  }
+}

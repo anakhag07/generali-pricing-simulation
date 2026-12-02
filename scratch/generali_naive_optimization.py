@@ -134,7 +134,10 @@ def _prepare_training(config, config_path, output):
     output.mkdir(parents=True, exist_ok=True)
     models, paths = _models(config)
     for artifact in models.values():
-        artifact.model.set_params(n_jobs=config["slurm"]["cpus_per_task"])
+        # Legacy pickles lack newer sklearn constructor attributes; configure
+        # native prediction threads without calling sklearn get_params().
+        artifact.model.n_jobs = config["slurm"]["cpus_per_task"]
+        artifact.model.get_booster().set_param({"nthread": artifact.model.n_jobs})
     acceptance = models["acceptance"]
     features = list(dict.fromkeys([*acceptance.x_feature_cols,*models["loss"].x_feature_cols]))
     columns = ["id", "start_date", "split", "U", *features]

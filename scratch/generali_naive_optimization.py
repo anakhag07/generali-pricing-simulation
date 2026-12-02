@@ -426,7 +426,7 @@ def _report_pilot(config, output):
     print(pd.DataFrame(rows)[["sigma", "steps", "message", "mean_profit", "feasible", "optimality"]].to_string(index=False), flush=True)
 
 
-def _report_pilot_distributions(config, output):
+def _report_pilot_distributions(config, output, *, by_elasticity=False):
     from itertools import combinations
     from scipy.stats import wasserstein_distance
 
@@ -436,12 +436,14 @@ def _report_pilot_distributions(config, output):
     baseline = Path(config["baseline"])
     parent = _read(_checked(pilot["parent_contract"]))
     _, state = _load_state(baseline, parent["config"])
-    destination = output/"policy-distributions"
+    destination = output/("elasticity-distributions" if by_elasticity else "policy-distributions")
     if destination.exists() and any(destination.iterdir()):
         raise FileExistsError("Archive the existing distribution report before replacing it.")
     destination.mkdir(exist_ok=True)
     edges = np.linspace(*parent["config"]["action_bounds"],
         round(np.diff(parent["config"]["action_bounds"])[0]/parent["config"]["histogram_bin_width"])+1)
+    masks = ([(name, state["groups"] == i) for i,name in enumerate(("Low", "Medium", "High"))]
+             if by_elasticity else [(None, np.ones(len(state["row_indices"]), dtype=bool))])
     cases, inputs, statistics, histograms = [], [file_record(output/"contract.json"), parent["prepared"]], [], []
     for folder in [baseline, *[output/name for name in _pilot_variants(config)]]:
         summary_path = folder/"optimization/summary.json"
@@ -455,39 +457,47 @@ def _report_pilot_distributions(config, output):
         sigma = contract["config"]["optimizer"]["sigma"]
         label = f"σ = {sigma:g}" + (" (baseline)" if folder == baseline else "")
         cases.append((sigma, label, actions))
-        quantiles = np.quantile(actions, [.05, .5, .95])
-        statistics.append({"sigma":sigma, "contexts":len(actions), "mean":float(actions.mean()),
-            "std":float(actions.std()), "minimum":float(actions.min()), "p05":quantiles[0],
-            "median":quantiles[1], "p95":quantiles[2], "maximum":float(actions.max()),
-            "fraction_at_least_019":float(np.mean(actions >= .19))})
-        histograms.extend({"sigma":sigma, "bin_left":left, "bin_right":right,
-            "optimized_density":density, "historical_density":historical}
-            for left,right,density,historical in zip(edges[:-1],edges[1:],
-                _density(actions,edges),_density(state["historical_actions"],edges)))
+        for group, mask in masks:
+            group_field = {"elasticity_group":group} if group else {}
+            selected = actions[mask]
+            quantiles = np.quantile(selected, [.05, .5, .95])
+            statistics.append({**group_field,"sigma":sigma, "contexts":len(selected), "mean":float(selected.mean()),
+                "std":float(selected.std()), "minimum":float(selected.min()), "p05":quantiles[0],
+                "median":quantiles[1], "p95":quantiles[2], "maximum":float(selected.max()),
+                "fraction_at_least_019":float(np.mean(selected >= .19))})
+            histograms.extend({**group_field,"sigma":sigma, "bin_left":left, "bin_right":right,
+                "optimized_density":density, "historical_density":historical}
+                for left,right,density,historical in zip(edges[:-1],edges[1:],
+                    _density(selected,edges),_density(state["historical_actions"][mask],edges)))
         inputs.extend([file_record(summary_path), summary["contract"], summary["artifact"]])
     figures = []
     with plt.rc_context(STYLE):
         for overlay in (False, True):
-            fig, axes = plt.subplots(1, len(cases), figsize=(18,4.5), sharex=True,
-                                     sharey=True, constrained_layout=True)
-            for ax, (_, label, actions) in zip(axes, cases):
-                _action_histogram(ax, edges, actions, state["historical_actions"] if overlay else None)
-                _axis(ax, "Density", label)
-                ax.set_xlim(edges[0],edges[-1])
-                ax.legend()
-            path = destination/("policy_distributions_vs_historical.pdf" if overlay else "policy_distributions.pdf")
+            fig, axes = plt.subplots(len(masks), len(cases), figsize=(18,11.5 if by_elasticity else 4.5),
+                                     sharex=True, sharey=True, squeeze=False, constrained_layout=True)
+            for row, (group, mask) in zip(axes, masks):
+                for ax, (_, label, actions) in zip(row, cases):
+                    _action_histogram(ax, edges, actions[mask], state["historical_actions"][mask] if overlay else None)
+                    title = f"{group} elasticity (n = {mask.sum():,})\n{label}" if group else label
+                    _axis(ax, "Density", title)
+                    ax.set_xlim(edges[0],edges[-1])
+                    ax.legend()
+            prefix = "elasticity_policy_distributions" if by_elasticity else "policy_distributions"
+            path = destination/f"{prefix}{'_vs_historical' if overlay else ''}.pdf"
             fig.savefig(path, format="pdf")
             plt.close(fig)
             figures.append(path)
     comparisons = []
     for (sigma_a, _, a), (sigma_b, _, b) in combinations(cases, 2):
-        counts_a = np.histogram(a,edges)[0]/len(a)
-        counts_b = np.histogram(b,edges)[0]/len(b)
-        comparisons.append({"sigma_a":sigma_a, "sigma_b":sigma_b,
-            "histogram_total_variation":float(.5*np.abs(counts_a-counts_b).sum()),
-            "wasserstein_distance_percentage_points":float(100*wasserstein_distance(a,b)),
-            "paired_mean_absolute_difference_percentage_points":float(100*np.mean(np.abs(a-b))),
-            "paired_correlation":float(np.corrcoef(a,b)[0,1])})
+        for group, mask in masks:
+            x, y = a[mask], b[mask]
+            counts_a = np.histogram(x,edges)[0]/len(x)
+            counts_b = np.histogram(y,edges)[0]/len(y)
+            comparisons.append({**({"elasticity_group":group} if group else {}),"sigma_a":sigma_a, "sigma_b":sigma_b,
+                "histogram_total_variation":float(.5*np.abs(counts_a-counts_b).sum()),
+                "wasserstein_distance_percentage_points":float(100*wasserstein_distance(x,y)),
+                "paired_mean_absolute_difference_percentage_points":float(100*np.mean(np.abs(x-y))),
+                "paired_correlation":float(np.corrcoef(x,y)[0,1])})
     for name, rows in (("distribution_statistics",statistics),("histogram_coordinates",histograms),
                        ("distribution_comparisons",comparisons)):
         pd.DataFrame(rows).to_csv(destination/f"{name}.csv", index=False)
@@ -496,6 +506,11 @@ def _report_pilot_distributions(config, output):
         "report_source":file_record(destination/"generali_naive_optimization.py"),
         "outputs":[file_record(p) for p in [*figures,*sorted(destination.glob("*.csv"))]],
         "histogram_bin_width":parent["config"]["histogram_bin_width"],
+        "elasticity_grouping":({"source":"Exact baseline prepared.npz groups; fixed across all policies",
+            "definition":"Tertiles of absolute finite-difference acceptance sensitivity at the median logged action",
+            "reference_action":parent["sensitivity_reference_action"],
+            "difference_step":parent["config"]["elasticity"]["difference_step"],
+            "group_counts":{group:int(mask.sum()) for group,mask in masks}} if by_elasticity else None),
         "interpretation":"Exact saved repository policies; no fitting or optimization. Same 4,999 held-out contexts, one-percentage-point bins, shared axes. Historical tails retained in density denominator. Histogram total variation depends on binning; Wasserstein distance compares marginal distributions; paired differences compare the same customers."})
     print(pd.DataFrame(statistics).to_string(index=False), flush=True)
     print(pd.DataFrame(comparisons).to_string(index=False), flush=True)
@@ -650,13 +665,15 @@ def run_naive_study(args, argv):
     """Prepare, optimize, or replay the manuscript revision through the shared launcher."""
     config_path, output = args.naive_optimization.resolve(), args.output_dir.resolve()
     config = _read(config_path)
-    if args.naive_stage in ("prepare-pilot", "pilot", "report-pilot", "policy-distributions"):
+    if args.naive_stage in ("prepare-pilot", "pilot", "report-pilot", "policy-distributions", "elasticity-distributions"):
         if args.naive_stage == "prepare-pilot":
             _prepare_pilot(config, config_path, output)
         elif args.naive_stage == "report-pilot":
             _report_pilot(config, output)
         elif args.naive_stage == "policy-distributions":
             _report_pilot_distributions(config, output)
+        elif args.naive_stage == "elasticity-distributions":
+            _report_pilot_distributions(config, output, by_elasticity=True)
         else:
             if _read(output/"resolved_config.json") != config:
                 raise ValueError("Pilot configuration changed after preparation.")

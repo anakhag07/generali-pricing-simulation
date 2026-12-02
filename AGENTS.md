@@ -73,6 +73,11 @@ the baseline and all pilot actions into `stein-perturbation-pilot/policy-distrib
 Both PDFs share one-percentage-point bins and axes; historical overlays retain
 all logged tails in their denominator. CSVs distinguish marginal histogram/Wasserstein
 comparisons from paired customer-price changes. This stage never optimizes.
+`--naive-stage elasticity-distributions` reuses the same reporter with the exact
+saved low/medium/high sensitivity groups (1,667/1,666/1,666 contexts), held fixed
+across all perturbation scales. Outputs live in the pilot's `elasticity-distributions/`
+folder: two landscape PDFs with groups as rows and scales as columns, plus group
+statistics and histogram coordinates. No derivatives, models or policies are refitted.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

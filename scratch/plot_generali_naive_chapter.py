@@ -54,7 +54,7 @@ def report(variant, thesis):
                 "count": int(count), "density": density}
                 for left, right, count, density in zip(edges[:-1], edges[1:], counts, original._density(actions[mask], edges)))
     with plt.rc_context(original.STYLE):
-        fig, (curve, hist) = plt.subplots(1, 2, figsize=(14, 4.5), constrained_layout=True)
+        fig, (curve, hist) = plt.subplots(1, 2, figsize=(8, 4.5), constrained_layout=True)
         curve.plot(grid, state["profit_curves"].mean(axis=1), label="Common-price prediction")
         curve.axhline(policy["nominal"].mean(), color=original.OPTIMIZED_COLOR, linestyle="--", label="Optimized policy mean")
         curve.axhline(state["historical_profit"].mean(), color=original.HISTORICAL_COLOR, linestyle=":", label="Historical policy mean")
@@ -67,7 +67,7 @@ def report(variant, thesis):
         fig.savefig(output / "naive_profit_and_pricing_sigma_001.pdf", format="pdf")
         plt.close(fig)
 
-        fig, axes = plt.subplots(2, 3, figsize=(15, 8), constrained_layout=True)
+        fig, axes = plt.subplots(2, 3, figsize=(9.5, 7.5), constrained_layout=True)
         for column, (name, i) in enumerate(zip(("Low", "Medium", "High"), state["representatives"])):
             for row, (curves, optimized, historical, label) in enumerate((
                 (state["acceptance_curves"], policy["acceptance"], state["historical_acceptance"], "Acceptance probability"),
@@ -88,10 +88,10 @@ def report(variant, thesis):
         fig.savefig(output / "naive_customer_curves_sigma_001.pdf", format="pdf")
         plt.close(fig)
 
-        fig, axes = plt.subplots(1, 3, figsize=(15, 4.5), sharex=True, sharey=True, constrained_layout=True)
+        fig, axes = plt.subplots(1, 3, figsize=(9.5, 4.0), sharex=True, sharey=True, constrained_layout=True)
         for ax, (name, mask) in zip(axes, masks[1:]):
             original._action_histogram(ax, edges, policy["actions"][mask], state["historical_actions"][mask])
-            original._axis(ax, "Density", f"{name} elasticity (n = {mask.sum():,})")
+            original._axis(ax, "Density", f"{name} elasticity\n(n = {mask.sum():,})")
             ax.set_xlim(-.1, .2)
             ax.legend()
         fig.savefig(output / "naive_elasticity_distributions_sigma_001.pdf", format="pdf")

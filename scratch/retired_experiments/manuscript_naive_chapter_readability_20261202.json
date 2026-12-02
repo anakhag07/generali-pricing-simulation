@@ -1,0 +1,65 @@
+{
+  "reason": "Reduce native figure widths so standard labels remain readable when placed at thesis text width. Preserve numerical data, panel composition, markers, colors, and curves.",
+  "files": [
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/generali_naive_optimization.py",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/generali_naive_optimization.py",
+      "sha256": "4e4558a22483a38af42384b6746acbd26a0d0c8aa3f4af25083e360c3b1780af"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/histogram_coordinates.csv",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/histogram_coordinates.csv",
+      "sha256": "cd0b07091b087afb40fc5c0546bdc85dd44d85a51080c86cafeb796049537265"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/naive_customer_curves_sigma_001.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/naive_customer_curves_sigma_001.pdf",
+      "sha256": "73cbe2572546c31dd0ae2c806c167da901cbc566b64a9c74bbab77f81f712226"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/naive_elasticity_distributions_sigma_001.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/naive_elasticity_distributions_sigma_001.pdf",
+      "sha256": "f1605f972df2795581b3f2a2df4ab624f78b93d12cd783987a7cf11cbdd7d2ed"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/naive_profit_and_pricing_sigma_001.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/naive_profit_and_pricing_sigma_001.pdf",
+      "sha256": "1ba89f998325cc8690266b4bdc04694c5e7f9281cd8bad5261b18f5ff5efcb15"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/plot_generali_naive_chapter.py",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/plot_generali_naive_chapter.py",
+      "sha256": "e3d74859bfec7f7a292f21d59d83252bfb460da4ed9bb4ebe057f1e290ae1d57"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/profit_comparison.csv",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/profit_comparison.csv",
+      "sha256": "8348e2ddabdfac916de1b0177f090aec412674681bfb13029e583827574c994b"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/provenance.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/provenance.json",
+      "sha256": "8fc3d698ebaa9623895b1f177fec0824bfa67c23960c95e27c29ef4106f913c1"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/stein-perturbation-pilot/sigma-0.01/chapter-figures/verification.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/report/verification.json",
+      "sha256": "cf591f3d4329075f9e4723650204a9b496b44b47fe2c30082c43416b4af9999a"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/MEng-Thesis/figures/12-01-generali-experiments/naive_customer_curves_sigma_001.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/thesis-copies/naive_customer_curves_sigma_001.pdf",
+      "sha256": "73cbe2572546c31dd0ae2c806c167da901cbc566b64a9c74bbab77f81f712226"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/MEng-Thesis/figures/12-01-generali-experiments/naive_elasticity_distributions_sigma_001.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/thesis-copies/naive_elasticity_distributions_sigma_001.pdf",
+      "sha256": "f1605f972df2795581b3f2a2df4ab624f78b93d12cd783987a7cf11cbdd7d2ed"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/MEng-Thesis/figures/12-01-generali-experiments/naive_profit_and_pricing_sigma_001.pdf",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/naive-chapter-page-readability-20261202/thesis-copies/naive_profit_and_pricing_sigma_001.pdf",
+      "sha256": "1ba89f998325cc8690266b4bdc04694c5e7f9281cd8bad5261b18f5ff5efcb15"
+    }
+  ]
+}

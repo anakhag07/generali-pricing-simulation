@@ -136,6 +136,9 @@ this 4,999-row illustration separately from the planned 20,000 training-covariat
 OLS/WLS comparison. The user selected the saved November 2 MLP for that later
 comparison and narrowed WLS to kappa=1.5, requesting reuse without additional
 representation-separation checks; do not claim those checks were performed.
+Wide presentation exports were replaced by figures sized for thesis readability;
+the numerical tables are byte-identical. The original exports and thesis copies
+are indexed in `scratch/retired_experiments/manuscript_naive_chapter_readability_20261202.json`.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

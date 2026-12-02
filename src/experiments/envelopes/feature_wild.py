@@ -6,6 +6,23 @@ import numpy as np
 from scipy.linalg import qr, solve_triangular
 
 
+def full_design_weights(features, kappa):
+    r"""Cap full-design leverage with $$w_i=\min(1,\kappa p/(n h_i))$$."""
+    if not np.isfinite(kappa) or kappa <= 0:
+        raise ValueError("Require finite positive kappa.")
+    design = WildFeatureDesign(features)
+    n, p = design.design.shape
+    tau = float(kappa)*p/n
+    weights = np.minimum(1., tau/np.maximum(design.leverage, np.finfo(float).tiny))
+    retention = float(np.linalg.eigvalsh(
+        design.orthogonal.T @ (weights[:, None]*design.orthogonal))[0])
+    return weights, {"tau": tau, "kappa": float(kappa), "n": n, "p": p,
+                     "information_retention": retention,
+                     "max_full_leverage": float(design.leverage.max()),
+                     "weighted_leverage_bound": tau/retention,
+                     "downweighted_rows": int(np.sum(weights < 1))}
+
+
 class WildFeatureDesign:
     """Cache full-rank QR geometry for the frozen-feature ball in MATH section 7.20."""
 

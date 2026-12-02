@@ -2589,3 +2589,37 @@ the precedence in Section 1 and update this document.
 
 The implementation and tests above are authoritative. This file is the single
 mathematical reference for maintainers, not a second implementation.
+
+### 7.24a Full-design weighting for the manuscript frozen-MLP comparison
+
+For the full logged calibration feature design $P=QR$, set
+$h_i=\lVert Q_{i,:}\rVert_2^2$, $\tau=\kappa p/n$, and
+$w_i=\min(1,\tau/h_i)$. These weights depend only on the full design and remain
+fixed across all bootstrap refits. They do not use a trusted subset.
+Let $c_n=\lambda_{\min}(Q^\top WQ)$. The weighted design's leverage satisfies
+$h_i^W\le w_i h_i/c_n\le\tau/c_n$; record $c_n$ and actual maximum leverage.
+Use the existing weighted QR coefficient-ellipsoid bootstrap of §7.20 with
+$W^{1/2}P=Q_WR_W$, fitted residuals $e=y-P\widehat\beta_W$, and
+$T_b=\lVert Q_W^\top W^{1/2}(e\odot\xi_b)\rVert_2$.
+The 95% critical value is order statistic $\lceil .95B\rceil$, $B=1999$.
+OLS and WLS share the historical draw seeds and the new calibration row order.
+
+The manuscript revision reuses the November 2 two-layer tanh feature map
+unchanged, transforms covariates with its original GLM preprocessor, then fits
+new residual heads on the 4,999 eligible calibration rows. Representation
+training/calibration separation is not audited, at the user's explicit request.
+This coefficient-ball construction bounds standardized errors uniformly in
+feature vectors, but is not an exact bootstrap supremum over the action domain;
+its bootstrap coverage and feature approximation error remain unverified.
+For every query, $L=\widehat f-[c\lVert R_W^{-\top}\phi\rVert-g]_+$ and
+$U=\widehat f+[c\lVert R_W^{-\top}\phi\rVert+g]_+$. Transfer before averaging.
+
+`scratch/generali_manuscript_mlp.py` extends the existing residual entry point
+with separate prepare, pilot, optimize, evaluate and replay-report stages.
+A shared deterministic sample of 20,000 training covariates excludes all
+held-out policy IDs; no training outcomes are loaded. Policy preprocessing is
+fitted on this sample. Both solves use the repository optimizer, the same
+sigmoid-linear policy, historical predicted acceptance floor, and independent
+objective/constraint action-Stein streams at sigma .01 with m=50. Exact tanh
+formulas and native XGB split-interval responses apply off grid, including
+Gaussian probes outside the policy bounds. Display grids never select actions.

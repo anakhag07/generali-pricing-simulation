@@ -2286,3 +2286,17 @@ pytest -q
   sees `/home/...`; use the recorded prefix for imports and result paths when
   replaying the collector. Identical hashes with different path aliases are
   not a reason to force-overwrite completed repetitions.
+
+The manuscript OLS/WLS MLP comparison uses the existing residual entry point's
+`--manuscript-mlp scratch/generali_manuscript_mlp.json --manuscript-mlp-stage`
+`prepare|pilot|optimize|evaluate|report`. Its companion adapter calibrates on the
+4,999 eligible held-out rows and selects the same deterministic 20,000 training
+covariates for OLS and WLS (kappa=1.5). Use the frozen November 2 MLP and its
+original GLM input transform; the user explicitly waived additional checks of
+representation-training/calibration separation. Use full-design leverage
+weights, not the historical trusted-subset helper. Calibration reuses the saved
+coefficient-ellipsoid bootstrap construction, distinct from exact action-supremum
+calibration; document this distinction and unknown real-data coverage. Results
+live in `results/manuscript-generali-results/wild-bootstrap-mlp/`. Source snapshots
+are immutable after prepare; reports replay arrays without refitting or solving.
+See MATH §7.24a and `tests/scripts/test_generali_manuscript_mlp.py`.

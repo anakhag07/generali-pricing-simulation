@@ -881,9 +881,10 @@ def run_naive_study(args, argv):
         if args.naive_stage not in ("prepare","optimize"):
             raise ValueError("Training-covariate setup uses prepare, optimize, or report stages.")
         resources=config["slurm"]
-        profile=replace(CPU_PROFILE,cpus_per_task=resources["cpus_per_task"],memory=resources["mem"],
-                        time=resources["time_limit"],job_name="manuscript-traincov")
         prepare=args.naive_stage == "prepare"
+        profile=replace(CPU_PROFILE,cpus_per_task=resources["cpus_per_task"],memory=resources["mem"],
+                        time=resources.get("prepare_time_limit",resources["time_limit"]) if prepare else resources["time_limit"],
+                        partition=resources.get("partition",CPU_PROFILE.partition),job_name="manuscript-traincov")
         names=_pilot_variants(config)
         plan=LaunchPlan(name="manuscript-traincov",task_count=1 if prepare else len(names),requires_jax=False,
             run_task=(lambda index,context:_prepare_training(config,config_path,output)) if prepare else

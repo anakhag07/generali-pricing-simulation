@@ -27,5 +27,5 @@
   "elasticity": {"reference": "median_historical_action", "difference_step": 0.01},
   "action_grid_count": 301,
   "histogram_bin_width": 0.01,
-  "slurm": {"time_limit": "08:00:00", "cpus_per_task": 8, "mem": "24G"}
+  "slurm": {"partition": "mit_preemptable", "prepare_time_limit": "00:30:00", "time_limit": "08:00:00", "cpus_per_task": 8, "mem": "24G"}
 }

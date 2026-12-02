@@ -1,0 +1,37 @@
+{
+  "job_id": "31267639",
+  "source_revision": "80bc7f3",
+  "state": "Cancelled before start; no numerical contract or outputs",
+  "reason": "Normal queue estimated many hours; use available preemptable CPU pool.",
+  "files": [
+    {
+      "source": {
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/launch/preparation_scheduling.json",
+        "bytes": 286,
+        "sha256": "08c47088299e4be3a7c0ff349152c7b6f0b471089e40406fb4755a588d61acdf"
+      },
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-preparation-normal-queue/pending_output/launch/preparation_scheduling.json",
+        "bytes": 286,
+        "sha256": "08c47088299e4be3a7c0ff349152c7b6f0b471089e40406fb4755a588d61acdf"
+      }
+    },
+    {
+      "source": {
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/launch/manuscript-traincov/sweeps/training-covariates-prepare-20261201/tasks/task_000.json",
+        "bytes": 166,
+        "sha256": "cfea031127dbb8fb2b927286765dca1bd59cfc75896f88b9dbb40489e9c934cd"
+      },
+      "archive": {
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-preparation-normal-queue/pending_output/launch/manuscript-traincov/sweeps/training-covariates-prepare-20261201/tasks/task_000.json",
+        "bytes": 166,
+        "sha256": "cfea031127dbb8fb2b927286765dca1bd59cfc75896f88b9dbb40489e9c934cd"
+      }
+    }
+  ],
+  "submitted_config": {
+    "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-preparation-normal-queue/submitted_config.json",
+    "bytes": 1072,
+    "sha256": "72e3f55a4f7ce0e5b1e048b7101bdbd339acbbda5663c2239d35017c6e65ddf5"
+  }
+}

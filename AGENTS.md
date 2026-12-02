@@ -95,6 +95,11 @@ casts query actions to the same float32 representation, and retains unclipped
 Gaussian probes. It changes evaluation cost, not the model or repository optimizer.
 Validate native/cache equality, including split boundaries and Stein trajectories.
 Do not interpret cohort changes as a controlled sample-size-only experiment.
+This study explicitly selects `mit_preemptable` with a 30-minute preparation
+reservation. Its unstarted normal-queue submission was cancelled and archived
+in `scratch/retired_experiments/manuscript_training_preparation_queue_20261202.json`.
+Never overwrite a preempted numerical attempt; preserve and archive its diagnostics
+before restarting with fresh copies of the original seed streams.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

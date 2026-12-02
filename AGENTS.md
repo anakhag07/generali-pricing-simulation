@@ -100,6 +100,11 @@ reservation. Its unstarted normal-queue submission was cancelled and archived
 in `scratch/retired_experiments/manuscript_training_preparation_queue_20261202.json`.
 Never overwrite a preempted numerical attempt; preserve and archive its diagnostics
 before restarting with fresh copies of the original seed streams.
+Legacy calibration-XGB pickles cannot use sklearn `set_params` in the current
+environment because newer constructor attributes are absent. Set native booster
+`nthread` and the wrapper's `n_jobs` directly; 1,000-row predictions were exactly
+unchanged. The preparation failure occurred before data loading and is archived
+in `scratch/retired_experiments/manuscript_training_preparation_threads_20261202.json`.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

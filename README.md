@@ -67,6 +67,11 @@ and repository first-order optimization. Use
 `python scripts/run_experiment_manifest.py manifests/synthetic-manuscript-weighting.json`;
 see [the fixed first-round protocol](docs/synthetic_manuscript.md). It extends
 the existing polynomial study and preserves previous experiments.
+The 200-repetition weighting round is complete in the shared
+`results/synthetic-manuscript-weighting/` folder, with `RESULTS.txt`, paired
+intervals, eight vector figures and an independent saved-output audit.
+Numerical reproduction uses pinned commit `b189dd7` and the recorded compute-node
+source paths; see the protocol's execution notes before replaying.
 
 For the fixed synthetic quartic residual versus additive action degrees 1–6,
 use `manifests/synthetic-polynomial-residual-degree4.json` through

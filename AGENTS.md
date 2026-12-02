@@ -16,6 +16,23 @@ B=999 and all requested kappa/noise comparisons. See MATH §7.24b and
 Only the 12-01 experiment chapter and experiment appendix are authorized thesis
 targets for this round. Preserve the original Generali outputs and source checkout.
 
+The weighting round completed all 200 repetitions under numerical commit
+`b189dd7`; shared deliverables are `results/synthetic-manuscript-weighting/`.
+`scratch/submit_synthetic_manuscript.sh` delegates to the normal manifest runner;
+prepare and run on compute nodes consistently because `/home` versus
+`/orcd/home/002` aliases are part of immutable source identity. The failed
+login-node preparation produced no repetitions and is indexed in
+`scratch/retired_experiments/synthetic_manuscript_preparation_20261202.json`.
+`scratch/verify_synthetic_manuscript.py` audits saved hashes, coverage witnesses,
+global gaps, quadrature and vector PDFs without fitting or selecting actions.
+Display-only revisions are indexed in `synthetic_manuscript_display_20261202.json`.
+`synthetic_manuscript_validation_20261202.json` inventories retained smoke,
+demo, preparation and display diagnostics with their checksums.
+Later MATH spelling fixes are documentation changes: restore the pinned numerical
+sources for numerical replay rather than rewriting the completed contract.
+The result folder retains `RESULTS.txt`, `verification.json`, `execution.json`,
+Slurm accounting and thesis-figure hashes. Reporting replay uses saved arrays.
+
 ## Shared agent environment
 
 Use `simulation_env` for all Python agent work, including tests, demos, analysis,
@@ -2196,7 +2213,7 @@ Regenerate docs when public API changes.
 
 ```bash
 conda activate simulation_env
-pdoc --math src/objective src/optimization src/experiments src/data src/reporting src/experiments/envelopes/feature_wild.py -o docs
+pdoc --math src/objective src/optimization src/experiments src/data src/reporting src/experiments/envelopes/feature_wild.py src/experiments/envelopes/contextual_polynomial.py src/experiments/envelopes/contextual_study.py src/experiments/envelopes/contextual_reporting.py -o docs
 ```
 
 Run this command whenever docstrings are added, updated, or removed in any
@@ -2204,6 +2221,7 @@ public class or function under `src/`. The command regenerates HTML for all
 modules at once so cross-module links stay consistent.
 Include `feature_wild.py` explicitly: its re-exported symbols alone do not
 regenerate the standalone module page through the package's `__all__`.
+The three contextual modules are also explicit standalone documentation targets.
 
 Major classes and methods MUST have docstrings that render via pdoc:
 - Objective classes (`FixedRegressionObjective`, `PlantedLogisticObjective`, `ModelBasedObjective`)

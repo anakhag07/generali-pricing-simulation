@@ -63,3 +63,58 @@ event; numerical validity and empirical bound tightness are reported separately.
 Floating polynomial checks concern the saved coefficients. They do not provide
 interval enclosures for all fitting/QR roundoff. Unresolved numerical checks
 remain unavailable, with their count and coverage bounds retained.
+
+## Completed run and interpretation
+
+All 200 repetitions completed on December 2 under numerical commit `b189dd7`.
+The current shared deliverables folder is
+`/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/`.
+Read `RESULTS.txt` for interpretation, `summary.csv` and
+`paired_comparisons.csv` for estimates and Monte Carlo intervals, and
+`verification.json` for independent saved-output checks. All eight plots are
+vector PDFs in `figures/`; four are copied unchanged into the authorized
+12-01 thesis document, with hashes in `thesis_figure_provenance.json`.
+
+At the prespecified kappa=1.5, heteroskedastic regret falls by 57.0% and width
+at truth by 28.1% relative to OLS. Homoskedastic regret falls by 7.1%, while
+width increases by 6.9%. Coverage uncertainty intervals overlap; do not infer
+an established coverage improvement. Homoskedastic coverage is conservative
+in this design. All central-support events hold, although global failures
+occur. These findings apply to one fixed, correctly specified design.
+No threshold was selected after observing the results.
+
+Validation comprises 147 numerical/neighboring tests, seven math-document
+tests, the synthetic demo and the independent saved-output audit. All 640,000
+fitted-band actions have successful selected solver termination and global-gap
+upper bounds at most 1e-6; no coverage or gap checks remain unresolved.
+The audit also checks every global failure witness, samples exact rational
+coverage/gap tests, and compares continuous checks with dense diagnostic grids.
+The next proposed round is a paired degree-2/3/5 comparison at kappa=1.5;
+it has not been executed.
+
+## Reproduction and execution provenance
+
+Use the `simulation_env` environment and export `PYTHONPATH="$PWD/src:$PWD"`
+from this worktree. Preparation and numerical execution must use the same
+absolute checkout identity: the cluster resolves `/home/...` as
+`/orcd/home/002/...`. The initial login-node preparation was archived before
+any repetitions ran, then preparation and all numerical work were performed
+on compute nodes with unchanged parameters and seeds. The archive index is
+`scratch/retired_experiments/synthetic_manuscript_preparation_20261202.json`.
+
+`scratch/submit_synthetic_manuscript.sh` is a Slurm wrapper for the ordinary
+manifest entry point. Its completed array is 31374331 (40 tasks, five
+repetitions per task), and collector 31374377. `execution.json` and
+`cluster_accounting.psv` retain the execution record. The numerical source
+snapshot includes MATH.md; subsequent TeX-command spelling fixes there are
+display-only. For numerical replay, restore commit `b189dd7` or the preserved
+source snapshot and original absolute paths. Never replace an existing
+completed contract with current sources.
+
+To audit saved outputs, run
+`python scratch/verify_synthetic_manuscript.py ../../results/synthetic-manuscript-weighting`.
+To regenerate plots, use the manifest runner with `--collect`, the recorded
+result root and its recorded source path alias. Reporting verifies saved
+source/input hashes and the query implementation, but does not refit models
+or rerun optimization. Display-only revisions and their earlier PDFs are
+indexed in `scratch/retired_experiments/synthetic_manuscript_display_20261202.json`.

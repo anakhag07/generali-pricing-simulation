@@ -42,6 +42,9 @@ def collect_contextual(project):
     """Aggregate complete paired repetitions and render vector PDFs without refitting."""
     project = Path(project)
     contract = read_json(project/'contract.json')
+    for rec in [contract['inputs'], *contract['artifacts'], *contract['source_snapshots']]:
+        if file_record(rec['path']) != rec:
+            raise ValueError('Corrupt prepared input or numerical snapshot.')
     p = contract['contract']['manifest']
     records, rows = [], []
     for i in range(p['repetitions']):
@@ -119,6 +122,13 @@ def render_contextual(project, summary=None):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     project = Path(project)
+    from . import contextual_polynomial
+    contract = read_json(project/'contract.json')
+    query_source = file_record(contextual_polynomial.__file__)
+    expected = next(rec for rec in contract['contract']['sources']
+                    if rec['path'].endswith('/contextual_polynomial.py'))
+    if query_source['sha256'] != expected['sha256']:
+        raise ValueError('Restore the recorded numerical query source before report replay.')
     summary = pd.read_csv(project/'summary.csv') if summary is None else summary
     p = read_json(project/'resolved_config.json')
     out = project/'figures'
@@ -129,7 +139,7 @@ def render_contextual(project, summary=None):
         for metric, label, name in [
             ('regret', 'Mean true regret', 'true_regret_vs_kappa.pdf'),
             ('width_at_truth', 'Mean full width at true optimum', 'width_at_true_optimum_vs_kappa.pdf')]:
-            fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), sharey=True, constrained_layout=True)
+            fig, axes = plt.subplots(1, 2, figsize=(8, 4.3), sharey=True, constrained_layout=True)
             for ax, noise in zip(axes, p['noise_settings']):
                 subset = summary[summary.noise == noise]
                 wls = subset[subset.method != 'ols'].sort_values('kappa')
@@ -139,34 +149,33 @@ def render_contextual(project, summary=None):
                 ax.errorbar(wls.kappa, wls[f'{metric}_mean'],
                     yerr=np.vstack((wls[f'{metric}_mean']-wls[f'{metric}_ci_low'],
                                     wls[f'{metric}_ci_high']-wls[f'{metric}_mean'])), color='C1', marker='o', label='WLS')
-                if metric == 'regret':
-                    ax.axhline(read_json(project/'reference.json')['nominal']['mean_regret'], color='C2', linestyle=':', label='Nominal')
-                    ax.axhline(0, color='C3', linestyle=':', label='Oracle')
                 ax.set(xlabel=r'Leverage threshold $\kappa$', ylabel=label, title=noise.capitalize())
                 ax.legend()
             fig.savefig(out/name, format='pdf')
             plt.close(fig)
             plots.append(file_record(out/name))
 
-        fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True, constrained_layout=True)
+        fig, axes = plt.subplots(1, 2, figsize=(8, 4.6), sharey=True, constrained_layout=True)
         for ax, noise in zip(axes, p['noise_settings']):
             subset = summary[summary.noise == noise]
             wls = subset[subset.method != 'ols'].sort_values('kappa')
             ols = subset[subset.method == 'ols'].iloc[0]
             for event, style, label in [('residual_global', '-', 'Residual interval'), ('transferred_global', '--', 'Transferred band')]:
                 ax.errorbar(wls.kappa, wls[event], yerr=np.vstack((wls[event]-wls[f'{event}_ci_low'],
-                    wls[f'{event}_ci_high']-wls[event])), marker='o', linestyle=style, label=f'WLS: {label}')
-                ax.axhline(ols[event], linestyle=':', label=f'OLS: {label}')
+                    wls[f'{event}_ci_high']-wls[event])), color='C1', marker='o', linestyle=style, label=f'WLS: {label}')
+                ax.axhline(ols[event], color='C0', linestyle=style, label=f'OLS: {label}')
+                ax.axhspan(ols[f'{event}_ci_low'], ols[f'{event}_ci_high'], color='C0', alpha=.08)
             ax.axhline(.95, color='0.5', linestyle='-.', label='Nominal 95%')
             ax.set(xlabel=r'Leverage threshold $\kappa$', ylabel='Simultaneous coverage probability',
-                   title=noise.capitalize(), ylim=(0, 1.03))
-            ax.legend(loc='lower left')
+                   title=noise.capitalize())
+        handles, labels = axes[0].get_legend_handles_labels()
+        fig.legend(handles, labels, loc='outside lower center', ncol=2)
         name = 'continuous_simultaneous_coverage_vs_kappa.pdf'
         fig.savefig(out/name, format='pdf'); plt.close(fig); plots.append(file_record(out/name))
 
         design = read_json(project/'design.json')
         wls = [design[f'wls-{k:g}'] for k in p['kappas']]
-        fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), constrained_layout=True)
+        fig, axes = plt.subplots(1, 2, figsize=(8, 4.3), constrained_layout=True)
         for ax, metric, label in zip(axes, ['max_weighted_leverage', 'information_retention'],
                                    ['Maximum weighted leverage', r'Information retention $c_n$']):
             ax.plot(p['kappas'], [d[metric] for d in wls], marker='o', color='C1', label='WLS')
@@ -196,7 +205,7 @@ def render_contextual(project, summary=None):
         representatives = [int(np.argmin(abs(b-np.quantile(b, q)))) for q in (.1, .5, .9)]
         grid = np.linspace(-1, 1.25, 451)
         for noise in p['noise_settings']:
-            fig, axes = plt.subplots(1, 3, figsize=(14, 4.3), sharex=True, sharey=True, constrained_layout=True)
+            fig, axes = plt.subplots(3, 1, figsize=(7, 8.8), sharex=True, sharey=True, constrained_layout=True)
             for ax, i in zip(axes, representatives):
                 truth, nominal = -grid**2, -.8*grid**2+b[i]*grid
                 ax.plot(grid, truth, color='C2', label='Truth')
@@ -215,11 +224,27 @@ def render_contextual(project, summary=None):
                 rnom = geometry['nominal_r'][i]
                 ax.scatter([rnom], [-.8*rnom*rnom+b[i]*rnom], color='C3', zorder=5)
                 ax.axvspan(*state['support'], color='0.8', alpha=.15)
-                ax.set(xlabel=r'Action offset $a-\mu(x)$', ylabel='Objective value', title=f'Context {i}; b={b[i]:.2f}')
-                ax.legend(loc='lower left')
+                ax.set(xlabel=r'Action offset $u-\mu(x)$', ylabel='Objective value', title=f'Context {i}; b={b[i]:.2f}')
+                ax.legend()
             name = f'representative_functions_and_actions_{noise}.pdf'
             fig.savefig(out/name, format='pdf'); plt.close(fig); plots.append(file_record(out/name))
+        fig, axes = plt.subplots(1, 2, figsize=(8, 4.3), sharex=True, sharey=True, constrained_layout=True)
+        displayed = [geometry['nominal_r'], geometry['oracle_r']]
+        displayed += [rep[f'{noise}_{label}_r'] for noise in p['noise_settings']
+                      for label in ('ols', 'wls-1.5') if f'{noise}_{label}_r' in rep]
+        bins = np.histogram_bin_edges(np.concatenate(displayed), bins=35)
+        for ax, noise in zip(axes, p['noise_settings']):
+            for label, color, title in [('ols', 'C0', 'OLS'), ('wls-1.5', 'C1', r'WLS ($\kappa=1.5$)')]:
+                if f'{noise}_{label}_r' in rep:
+                    ax.hist(rep[f'{noise}_{label}_r'], bins=bins, histtype='step', color=color, label=title)
+            ax.hist(geometry['nominal_r'], bins=bins, histtype='step', color='C3', label='Nominal')
+            ax.axvline(0, color='C2', linestyle=':', label='Oracle')
+            ax.set(xlabel=r'Action offset $u-\mu(x)$', ylabel='Context count', title=noise.capitalize())
+            ax.legend()
+        name = 'optimized_action_offsets_repetition_zero.pdf'
+        fig.savefig(out/name, format='pdf'); plt.close(fig); plots.append(file_record(out/name))
     write_json_atomic(project/'report_provenance.json', {'figures': plots, 'source': file_record(__file__),
+        'numerical_query_source': query_source,
         'summary': file_record(project/'summary.csv'), 'representatives': representatives,
         'representative_rule': 'Nearest fixed b to its 10th/50th/90th percentiles; repetition 0.',
         'figure_scope': 'Weighting sweep only; support shading is descriptive, action domain is R.'})

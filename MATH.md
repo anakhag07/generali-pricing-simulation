@@ -2598,24 +2598,24 @@ $\widehat f=-.8r^2+br$. Thus $g=f-\widehat f=-.2r^2-br$,
 and regret is $r^2$. Analytical actions $\mu$ and $\mu+b/1.6$ validate,
 but never replace, repository first-order solver endpoints. The total-degree
 space in $(x,a)$ equals that in any invertible affine transform of $(x,r)$.
-The degree-k dimension is $\binom{k+4}{4}$; reject $p\ge n$ or deficient rank.
+The degree-k dimension is $\binom{k+4}{4}$; reject $p\geq n$ or deficient rank.
 
 For the full-design weights and QR bootstrap use §7.24a, with B=999 and order
 $\lceil .95B\rceil=950$. At a fixed evaluation context let fitted residual
 $H(r)$ and squared half-width $V(r)=q^2\|R_W^{-T}\phi(x,r)\|^2$.
-Write $E=g-H$, $P=V-E^2$. Residual coverage is $P\ge0$ everywhere.
+Write $E=g-H$, $P=V-E^2$. Residual coverage is $P\geq0$ everywhere.
 Transferred coverage fails exactly where $(g>0,E>0,P<0)$ or
 $(g<0,E<0,P<0)$. Evaluate stationary points, real sign cells and polynomial
 tails; use rational isolation for ambiguous roots/signs. Never substitute the
 sufficient coefficient-containment event for these function-level events.
 
-The lower endpoint is $L=\min(\widehat f,\widehat f+H-\sqrt V)$.
+The lower endpoint is $L=\min(\widehat f,\widehat f+H-\sqrt{V})$.
 Its branch derivatives are $\widehat f'$ and
-$\widehat f'+H'-V'/(2\sqrt V)$. At ties either active branch gives a
+$\widehat f'+H'-V'/(2\sqrt{V})$. At ties either active branch gives a
 one-sided derivative. Repository first-order solves are checked globally:
 $L>\ell$ iff all three polynomials $\widehat f-\ell$,
 $\widehat f+H-\ell$, and $(\widehat f+H-\ell)^2-V$ are positive.
-Since $L\le\widehat f=b^2/3.2-.8(r-b/1.6)^2$, an achieved value L0
+Since $L\leq\widehat f=b^2/3.2-.8(r-b/1.6)^2$, an achieved value L0
 gives the finite reference interval documented in the protocol; the optimizer
 itself remains unrestricted. On transferred coverage, regret at an endpoint
 with global gap at most epsilon is bounded by $U(\mu)-L(\mu)+\epsilon$.
@@ -2624,14 +2624,14 @@ See `docs/synthetic_manuscript.md` for fixed-design pairing and support metrics.
 ### 7.24a Full-design weighting for the manuscript frozen-MLP comparison
 
 For the full logged calibration feature design $P=QR$, set
-$h_i=\lVert Q_{i,:}\rVert_2^2$, $\tau=\kappa p/n$, and
+$h_i=\Vert Q_{i,:}\Vert_2^2$, $\tau=\kappa p/n$, and
 $w_i=\min(1,\tau/h_i)$. These weights depend only on the full design and remain
 fixed across all bootstrap refits. They do not use a trusted subset.
 Let $c_n=\lambda_{\min}(Q^\top WQ)$. The weighted design's leverage satisfies
-$h_i^W\le w_i h_i/c_n\le\tau/c_n$; record $c_n$ and actual maximum leverage.
+$h_i^W\leq w_i h_i/c_n\leq\tau/c_n$; record $c_n$ and actual maximum leverage.
 Use the existing weighted QR coefficient-ellipsoid bootstrap of §7.20 with
 $W^{1/2}P=Q_WR_W$, fitted residuals $e=y-P\widehat\beta_W$, and
-$T_b=\lVert Q_W^\top W^{1/2}(e\odot\xi_b)\rVert_2$.
+$T_b=\Vert Q_W^\top W^{1/2}(e\odot\xi_b)\Vert_2$.
 The 95% critical value is order statistic $\lceil .95B\rceil$, $B=1999$.
 OLS and WLS share the historical draw seeds and the new calibration row order.
 
@@ -2642,8 +2642,8 @@ training/calibration separation is not audited, at the user's explicit request.
 This coefficient-ball construction bounds standardized errors uniformly in
 feature vectors, but is not an exact bootstrap supremum over the action domain;
 its bootstrap coverage and feature approximation error remain unverified.
-For every query, $L=\widehat f-[c\lVert R_W^{-\top}\phi\rVert-g]_+$ and
-$U=\widehat f+[c\lVert R_W^{-\top}\phi\rVert+g]_+$. Transfer before averaging.
+For every query, $L=\widehat f-[c\Vert R_W^{-\top}\phi\Vert-g]_+$ and
+$U=\widehat f+[c\Vert R_W^{-\top}\phi\Vert+g]_+$. Transfer before averaging.
 
 `scratch/generali_manuscript_mlp.py` extends the existing residual entry point
 with separate prepare, pilot, optimize, evaluate and replay-report stages.

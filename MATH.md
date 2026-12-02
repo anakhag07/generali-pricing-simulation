@@ -541,6 +541,32 @@ are not clipped or truncated and use the original trees at every queried action.
 The numerical objective and constraint values remain unsmoothed; a smoothed
 gradient surrogate is not a global or stationary-point certificate for trees.
 
+The explicitly authorized `training_covariates` revision instead optimizes over
+labeled training covariates, excluding policy IDs present in the reserved
+held-out split. It loads no observed outcomes or OOF columns. The supplied
+predictors remain fixed; policy whitening and the historical predicted-acceptance
+floor are computed on the training cohort. The original held-out contracts are
+unchanged. Two sigmas, .05 and .005, share the same 300-step budget and m=50.
+
+For fixed covariates, tree acceptance is constant between consecutive native
+action split thresholds. Let the distinct float32 thresholds be $t_1<\cdots<t_K$
+and let $a_{32}$ be the same float32 action passed to XGBoost. Cache the original
+model probability $Q_{ki}$ for each interval and context. Then evaluate
+
+$$
+k(a)=\sum_{j=1}^K \mathbf{1}[a_{32}\geq t_j],\qquad
+\widehat q_i(a)=Q_{k(a),i},\qquad
+\widehat f_i(a)=Q_{k(a),i}((1+a)P_i-\widehat L_i).
+$$
+
+The native tree comparator is strict on the left, so equality enters the right
+interval. Include both outer intervals; do not clip perturbations to policy
+bounds. Cache probabilities by calling the supplied model, preserving its
+floating-point tree aggregation and link function. Profit arithmetic uses the
+original float64 action as before. This is exact model memoization, not a fitted
+surrogate or an optimization grid. Validate values at and adjacent to thresholds
+and equality of repository Stein gradients/optimizer trajectories.
+
 At the common reference $u_0=\mathrm{median}_i U_i$, descriptive sensitivity is
 $d_i=[\widehat q_i(u_0+h)-\widehat q_i(u_0-h)]/(2h)$ with $h=0.01$.
 Sort $|d_i|$ stably by source-row order and split into equal-count tertiles;

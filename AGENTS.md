@@ -14,8 +14,9 @@ Agent/development tools are separate from application runtime dependencies.
 
 New manuscript Generali experiments use the supplied `calibration-xgb` pair
 and `src/data/dataset-calibration-split.csv`, an unchanged-byte alias of
-`df_raw_single_year_with_predictions_tp_split.csv`. Select only `split=held_out`;
-never use `train` or unlabeled rows for these studies. Preserve historical
+`df_raw_single_year_with_predictions_tp_split.csv`. The original revision selects
+only `split=held_out`; its completed cohorts remain unchanged. The user's later
+training-covariate experiment is an explicit exception described below. Preserve historical
 datasets, model registries, and completed contracts. The manuscript result root
 is shared `results/manuscript-generali-results/`; naive policy figures live in
 `naive-optimization/`. The existing residual entry point now accepts
@@ -78,6 +79,22 @@ saved low/medium/high sensitivity groups (1,667/1,666/1,666 contexts), held fixe
 across all perturbation scales. Outputs live in the pilot's `elasticity-distributions/`
 folder: two landscape PDFs with groups as rows and scales as columns, plus group
 statistics and histogram coordinates. No derivatives, models or policies are refitted.
+
+The user explicitly authorized training-distribution covariates for a separate
+optimization study, reserving calibration rows for later band calibration.
+Use `scratch/generali_naive_training_covariates.json` with the existing naive
+entry point and prepare/optimize/report stages. Results live in
+`naive-optimization/training-covariates/`. Select 530,092 labeled train rows,
+excluding the one training record sharing a held-out policy ID. Read no outcome
+or OOF columns; only training covariates and logged training prices enter the
+analysis. Held-out IDs are read solely for separation. Supplied models stay
+fixed; whitening and the historical predicted-acceptance floor use this training
+cohort. Both sigmas .05/.005 use m=50, 300 steps, and the original named seeds.
+The action-interval cache evaluates every original tree split interval exactly,
+casts query actions to the same float32 representation, and retains unclipped
+Gaussian probes. It changes evaluation cost, not the model or repository optimizer.
+Validate native/cache equality, including split boundaries and Stein trajectories.
+Do not interpret cohort changes as a controlled sample-size-only experiment.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

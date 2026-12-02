@@ -63,6 +63,170 @@ def _sensitivity_groups(derivative):
     return groups, np.array(representatives)
 
 
+def _select_training_covariates(raw, feature_columns, expected_rows):
+    if any(name in raw for name in ("is_churn", "Y_G_Loss", "oof_residual", "oof_acceptance_proba")):
+        raise ValueError("Training-covariate input must not load observed targets or OOF outcomes.")
+    if raw.duplicated(["id", "start_date"]).any():
+        raise ValueError("Policy/start-date keys must be unique.")
+    reserved = raw.loc[raw.split.eq("held_out"), ["id", "start_date"]].copy()
+    train = raw.split.eq("train")
+    overlap = train & raw.id.isin(reserved.id)
+    mask = train & ~overlap & raw[[*feature_columns, "U"]].notna().all(axis=1)
+    frame = raw.loc[mask].copy()
+    if len(frame) != expected_rows or not frame.split.eq("train").all():
+        raise ValueError("Unexpected training-covariate cohort.")
+    return frame, reserved, raw.loc[overlap, ["id", "start_date"]].copy()
+
+
+def _action_thresholds(model):
+    # Read the native float32 split values, not a plotting or approximation grid.
+    native = json.loads(model.get_booster().save_raw(raw_format="json"))
+    learner = native["learner"]
+    if learner["objective"]["name"] != "binary:logistic" or learner["gradient_booster"]["name"] != "gbtree":
+        raise ValueError("Exact action cache requires the supplied binary logistic gbtree model.")
+    column = learner["feature_names"].index("U")
+    thresholds = []
+    for tree in learner["gradient_booster"]["model"]["trees"]:
+        thresholds.extend(value for value,index,left in zip(tree["split_conditions"],tree["split_indices"],tree["left_children"])
+                          if index == column and left != -1)
+    return np.unique(np.asarray(thresholds, dtype=np.float32))
+
+
+class _CachedTreeResponses:
+    """Exact XGB acceptance by native action-split interval; profit stays linear in price."""
+
+    def __init__(self, thresholds, probabilities, premium, loss):
+        self.thresholds, self.probabilities = thresholds, probabilities
+        self.premium, self.loss = np.asarray(premium), np.asarray(loss)
+        self.rows = np.arange(len(premium))
+        self.calls = 0
+        if probabilities.shape != (len(thresholds)+1, len(premium)):
+            raise ValueError("Action cache dimensions do not match the fixed cohort.")
+
+    def evaluate(self, actions):
+        a = np.broadcast_to(np.asarray(actions, dtype=float), self.premium.shape)
+        if not np.isfinite(a).all():
+            raise ValueError("Nonfinite action query.")
+        # XGB consumes float32 inputs and branches left only for u < threshold.
+        intervals = np.searchsorted(self.thresholds, a.astype(np.float32), side="right")
+        q = np.asarray(self.probabilities[intervals, self.rows], dtype=float)
+        self.calls += 1
+        return {"acceptance":q, "nominal":q*((1+a)*self.premium-self.loss)}
+
+
+def _build_action_cache(response, destination):
+    thresholds = _action_thresholds(response.artifact.model)
+    queries = np.r_[np.nextafter(thresholds[0], np.float32(-np.inf)), thresholds] if len(thresholds) else np.array([0.],dtype=np.float32)
+    table = np.lib.format.open_memmap(destination, mode="w+", dtype=np.float32,
+                                    shape=(len(queries),len(response.premium)))
+    for index, action in enumerate(queries):
+        table[index] = response.evaluate(float(action))["acceptance"]
+        if index % 25 == 0:
+            table.flush()
+            print(f"Cached exact tree interval {index+1}/{len(queries)}", flush=True)
+    table.flush()
+    return thresholds, table
+
+
+def _prepare_training(config, config_path, output):
+    if output.exists() and any(p.name != "launch" for p in output.iterdir()):
+        raise FileExistsError(f"Refuse to replace existing experiment: {output}")
+    output.mkdir(parents=True, exist_ok=True)
+    models, paths = _models(config)
+    for artifact in models.values():
+        artifact.model.set_params(n_jobs=config["slurm"]["cpus_per_task"])
+    acceptance = models["acceptance"]
+    features = list(dict.fromkeys([*acceptance.x_feature_cols,*models["loss"].x_feature_cols]))
+    columns = ["id", "start_date", "split", "U", *features]
+    dataset = ROOT/config["dataset"]
+    raw = pd.read_csv(dataset, sep=";", usecols=columns, low_memory=False, float_precision="round_trip")
+    split_counts = raw.split.fillna("unlabeled").value_counts().to_dict()
+    frame, reserved, excluded = _select_training_covariates(raw, features, config["expected_rows"])
+    del raw
+    frame.to_csv(output/"training_covariates.csv",index_label="source_row_index")
+    reserved.to_csv(output/"reserved_calibration_ids.csv",index_label="source_row_index")
+    excluded.to_csv(output/"excluded_training_ids.csv",index_label="source_row_index")
+    model_frame = acceptance.model_frame(frame)
+    premium = frame.X_policy_premium.to_numpy(float)
+    loss = models["loss"].model.predict(models["loss"].model_frame(frame)).astype(float)
+    native = _PreparedResponses(acceptance, model_frame, premium, loss)
+    thresholds, table = _build_action_cache(native, output/"acceptance_intervals.npy")
+    response = _CachedTreeResponses(thresholds,table,premium,loss)
+    historical_actions = frame.U.to_numpy(float)
+    checks = []
+    validation_rng = np.random.default_rng(20261202)
+    for name, actions in (("historical",historical_actions),("initial",config["initial_action"]),
+            ("random_inside_and_outside",validation_rng.uniform(-.3,.5,len(frame))),
+            ("at_native_splits",np.resize(thresholds,len(frame))),
+            ("below_native_splits",np.resize(np.nextafter(thresholds,np.float32(-np.inf)),len(frame))),
+            ("above_native_splits",np.resize(np.nextafter(thresholds,np.float32(np.inf)),len(frame)))):
+        a, b = native.evaluate(actions), response.evaluate(actions)
+        for key in a:
+            np.testing.assert_array_equal(a[key], b[key])
+        checks.append(name)
+    historical = response.evaluate(historical_actions)
+    processor = PolicyFeaturePreprocessor(standardize=True, sphere=True, pca_dim=None)
+    transformed = acceptance.preprocessor.transform(frame[list(acceptance.x_feature_cols)]).to_numpy(float)
+    X = processor.fit_transform(transformed)
+    reference = float(np.median(historical_actions))
+    h = config["elasticity"]["difference_step"]
+    derivative = (response.evaluate(reference+h)["acceptance"]-response.evaluate(reference-h)["acceptance"])/(2*h)
+    groups, representatives = _sensitivity_groups(derivative)
+    masks = [np.ones(len(frame),dtype=bool),*[groups==i for i in range(3)]]
+    grid = np.linspace(*config["action_bounds"],config["action_grid_count"])
+    mean_profit, mean_acceptance = [], []
+    for action in grid:
+        parts = response.evaluate(action)
+        mean_profit.append([parts["nominal"][mask].mean() for mask in masks])
+        mean_acceptance.append([parts["acceptance"][mask].mean() for mask in masks])
+    state = processor.to_state()
+    save_arrays_atomic(output/"prepared.npz",row_indices=frame.index.to_numpy(),X=X,
+        model_inputs=model_frame.to_numpy(float),premium=premium,loss=loss,
+        historical_actions=historical_actions,historical_profit=historical["nominal"],
+        historical_acceptance=historical["acceptance"],grid=grid,
+        mean_profit_curves=np.array(mean_profit),mean_acceptance_curves=np.array(mean_acceptance),
+        derivative=derivative,groups=groups,representatives=representatives,action_thresholds=thresholds,
+        **{f"policy_{key}":value for key,value in state["arrays"].items()})
+    seeds = {name:derive_seed(config["seed_root"],f"manuscript-naive:{name}")
+             for name in ("objective_gradient","constraint_gradient")}
+    started = time.perf_counter()
+    objective = _NaiveObjective(response,X,config,float(historical["acceptance"].mean()),np.random.default_rng(seeds["constraint_gradient"]))
+    theta0 = constant_softmax_theta(objective.policy,X.shape[1],config["initial_action"])
+    opt = config["optimizer"]
+    benchmark = Optimization(objective,X,SteinDifferenceGradient(),t_steps=1,
+        n_grad_samples=opt["n_grad_samples"],sigma=opt["sigma"],perturbation_space="u",
+        gradient_rng=np.random.default_rng(seeds["objective_gradient"]))
+    gradient = benchmark.gradient.theta_grad(benchmark,theta0,benchmark._full_indices)
+    benchmark_seconds = time.perf_counter()-started
+    contract = {"config":config,"config_input":file_record(config_path),"dataset":file_record(dataset),
+        "models":{k:file_record(p) for k,p in paths.items()},"rows":file_record(output/"training_covariates.csv"),
+        "prepared":file_record(output/"prepared.npz"),"acceptance_cache":file_record(output/"acceptance_intervals.npy"),
+        "selected_rows":len(frame),"training_rows_selected":len(frame),"heldout_rows_selected":0,"unlabeled_rows_selected":0,
+        "reserved_calibration_ids":file_record(output/"reserved_calibration_ids.csv"),"reserved_calibration_rows":len(reserved),
+        "excluded_training_rows":len(excluded),"split_counts":split_counts,"loaded_columns":columns,"observed_targets_loaded":[],
+        "acceptance_floor":float(historical["acceptance"].mean()),
+        "initial_acceptance":float(response.evaluate(config["initial_action"])["acceptance"].mean()),
+        "policy_preprocessor":state["metadata"],"policy_feature_columns":list(acceptance.preprocessor.output_feature_names_),
+        "model_columns":list(model_frame.columns),"sensitivity_reference_action":reference,
+        "logged_actions_outside_bounds":int(np.sum((historical_actions<grid[0])|(historical_actions>grid[-1]))),
+        "cache_validation":{"native_action_splits":len(thresholds),"intervals":len(thresholds)+1,
+            "full_cohort_exact_equality_checks":checks,"benchmark_objective_gradient_seconds":benchmark_seconds,
+            "benchmark_gradient_norm":float(np.linalg.norm(gradient)),"benchmark_rng":"Separate instances; optimizer streams start fresh"},
+        "seeds":seeds,"sources":_snapshot(output),"source_root":str(ROOT),
+        "source_revision":subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+        "environment":{p:importlib.metadata.version(p) for p in ("numpy","scipy","pandas","matplotlib","xgboost","scikit-learn")},
+        "interpretation":"Training covariates and logged prices only. Supplied models fixed; no targets or calibration features used. Policy feature whitening fitted on training cohort. Logged prices define cohort-specific predicted acceptance floor. Same-cohort model evaluation; cohort size is not isolated from cohort composition, floor, or numerical conditioning."}
+    write_json_atomic(output/"resolved_config.json",config)
+    write_json_atomic(output/"contract.json",contract)
+    for name,sigma in zip(_pilot_variants(config),config["sigmas"]):
+        folder=output/name;folder.mkdir()
+        variant=json.loads(json.dumps(config));variant["optimizer"]["sigma"]=sigma
+        write_json_atomic(folder/"resolved_config.json",variant)
+        write_json_atomic(folder/"contract.json",{**contract,"config":variant,"parent_contract":file_record(output/"contract.json")})
+    print(json.dumps({"rows":len(frame),"acceptance_floor":contract["acceptance_floor"],
+        "cache_validation":contract["cache_validation"]}),flush=True)
+
+
 class _NaiveObjective:
     """Negative mean predicted profit, with native action-space Stein Jacobians."""
 
@@ -81,7 +245,7 @@ class _NaiveObjective:
 
     def _query(self, X, actions):
         if X is not self.X and not np.array_equal(X, self.X):
-            raise ValueError("Require the full ordered held-out cohort.")
+            raise ValueError("Require the full ordered optimization cohort.")
         # Exact trees, including Gaussian probes outside the policy interval.
         return self.response.evaluate(actions)
 
@@ -99,7 +263,7 @@ class _NaiveObjective:
             self._parts = {**self._query(X, actions), "actions": actions}
             self._theta = np.array(theta, copy=True)
         elif X is not self.X and not np.array_equal(X, self.X):
-            raise ValueError("Require the full ordered held-out cohort.")
+            raise ValueError("Require the full ordered optimization cohort.")
         return self._parts
 
     def value(self, theta, X):
@@ -110,7 +274,7 @@ class _NaiveObjective:
 
     def mean_acceptance_grad(self, theta, X):
         if X is not self.X and not np.array_equal(X, self.X):
-            raise ValueError("Require the full ordered held-out cohort.")
+            raise ValueError("Require the full ordered optimization cohort.")
         estimator = self.constraint_estimator
         return estimator.gradient.theta_grad(estimator, np.asarray(theta), estimator._full_indices)
 
@@ -240,8 +404,12 @@ def _optimize(config, output):
         raise FileExistsError("A run already exists; archive interrupted work before restarting.")
     destination.mkdir()
     models, _ = _models(config, contract["models"])
-    response = _PreparedResponses(models["acceptance"], pd.DataFrame(state["model_inputs"],
-        columns=contract["model_columns"]), state["premium"], state["loss"])
+    if "acceptance_cache" in contract:
+        response = _CachedTreeResponses(state["action_thresholds"],
+            np.load(_checked(contract["acceptance_cache"]),mmap_mode="r"),state["premium"],state["loss"])
+    else:
+        response = _PreparedResponses(models["acceptance"], pd.DataFrame(state["model_inputs"],
+            columns=contract["model_columns"]), state["premium"], state["loss"])
     rngs = {k:np.random.default_rng(v) for k,v in contract["seeds"].items()}
     objective = _NaiveObjective(response, state["X"], config, contract["acceptance_floor"], rngs["constraint_gradient"])
     theta0 = constant_softmax_theta(objective.policy, state["X"].shape[1], config["initial_action"])
@@ -279,6 +447,7 @@ def _optimize(config, output):
         "exact_constraint_violation": 0. if floor is None else max(0., floor-independent.mean()),
         "mean_action": float(parts["actions"].mean()), "seconds": time.perf_counter()-progress.started,
         "model_query_calls": response.calls, "artifact": file_record(destination/"policy.npz"),
+        "response_evaluator":"exact native tree-interval cache" if "acceptance_cache" in contract else "native XGB predict_proba",
         "trace": file_record(destination/"trace.jsonl"),
         "rng_after": {k:r.bit_generator.state for k,r in rngs.items()}}
     write_json_atomic(destination/"summary.json", result)
@@ -360,10 +529,13 @@ def _report_pilot(config, output):
     contract = _read(output/"contract.json")
     if contract["config"] != config:
         raise ValueError("Pilot manifest differs from its immutable contract.")
-    _checked(contract["parent_contract"])
-    baseline = Path(config["baseline"])
-    _checked(contract["baseline_summary"])
-    cases = [("Baseline", baseline), *[(name, output/name) for name in _pilot_variants(config)]]
+    training = config.get("cohort") == "training_covariates"
+    cases = [(name, output/name) for name in _pilot_variants(config)]
+    if not training:
+        _checked(contract["parent_contract"])
+        baseline = Path(config["baseline"])
+        _checked(contract["baseline_summary"])
+        cases.insert(0,("Baseline",baseline))
     rows, inputs = [], [file_record(output/"contract.json")]
     with plt.rc_context(STYLE):
         fig, axes = plt.subplots(2, 2, figsize=(13, 8), constrained_layout=True)
@@ -379,7 +551,7 @@ def _report_pilot(config, output):
             trace = pd.DataFrame([json.loads(line) for line in trace_path.read_text().splitlines()])
             sigma = run_contract["config"]["optimizer"]["sigma"]
             solver = summary["solver"]
-            label = f"σ = {sigma:g}" + (" (baseline)" if index == 0 else "")
+            label = f"σ = {sigma:g}" + (" (baseline)" if index == 0 and not training else "")
             color = f"C{index}"
             floor = run_contract["acceptance_floor"]
             axes[0,0].plot(trace.step, -trace.objective, label=label, color=color)
@@ -388,7 +560,7 @@ def _report_pilot(config, output):
                 **{key:summary[key] for key in ("mean_profit", "mean_acceptance", "feasible", "exact_constraint_violation", "seconds")},
                 **solver, "acceptance_slack":summary["mean_acceptance"]-floor}
             inputs.extend([file_record(folder/"contract.json"), file_record(summary_path), summary["artifact"], summary["trace"]])
-            if index:
+            if index or training:
                 diagnostic = folder/"optimization/solver_trace.jsonl"
                 final = _read(folder/"optimization/solver_final.json")
                 diagnostics = pd.read_json(diagnostic, lines=True)
@@ -419,7 +591,7 @@ def _report_pilot(config, output):
     table = output/"comparison.csv"
     pd.DataFrame(rows).to_csv(table, index=False)
     write_json_atomic(output/"summary.json", {"runs": rows,
-        "interpretation": "Single seed pilot, same held-out cohort used to fit and evaluate. xtol is trust-region contraction, not gradient convergence. Baseline has only final optimality and no radius history. No global optimality claim."})
+        "interpretation": "Single seed comparison, same optimization cohort used to fit and evaluate. xtol is trust-region contraction, not gradient convergence. Historical held-out baseline, when included, has only final optimality and no radius history. No global optimality claim."})
     write_json_atomic(output/"report_provenance.json", {"inputs": inputs,
         "report_source":file_record(Path(__file__)),
         "outputs":[file_record(p) for p in (figure, table, output/"summary.json")]})
@@ -433,8 +605,9 @@ def _report_pilot_distributions(config, output, *, by_elasticity=False):
     pilot = _read(output/"contract.json")
     if pilot["config"] != config:
         raise ValueError("Pilot configuration differs from its saved contract.")
-    baseline = Path(config["baseline"])
-    parent = _read(_checked(pilot["parent_contract"]))
+    training = config.get("cohort") == "training_covariates"
+    baseline = output if training else Path(config["baseline"])
+    parent = pilot if training else _read(_checked(pilot["parent_contract"]))
     _, state = _load_state(baseline, parent["config"])
     destination = output/("elasticity-distributions" if by_elasticity else "policy-distributions")
     if destination.exists() and any(destination.iterdir()):
@@ -445,7 +618,8 @@ def _report_pilot_distributions(config, output, *, by_elasticity=False):
     masks = ([(name, state["groups"] == i) for i,name in enumerate(("Low", "Medium", "High"))]
              if by_elasticity else [(None, np.ones(len(state["row_indices"]), dtype=bool))])
     cases, inputs, statistics, histograms = [], [file_record(output/"contract.json"), parent["prepared"]], [], []
-    for folder in [baseline, *[output/name for name in _pilot_variants(config)]]:
+    folders = [output/name for name in _pilot_variants(config)]
+    for folder in folders if training else [baseline,*folders]:
         summary_path = folder/"optimization/summary.json"
         summary = _read(summary_path)
         contract = _read(_checked(summary["contract"]))
@@ -473,7 +647,7 @@ def _report_pilot_distributions(config, output, *, by_elasticity=False):
     figures = []
     with plt.rc_context(STYLE):
         for overlay in (False, True):
-            fig, axes = plt.subplots(len(masks), len(cases), figsize=(18,11.5 if by_elasticity else 4.5),
+            fig, axes = plt.subplots(len(masks), len(cases), figsize=(14 if training else 18,11.5 if by_elasticity else 4.5),
                                      sharex=True, sharey=True, squeeze=False, constrained_layout=True)
             for row, (group, mask) in zip(axes, masks):
                 for ax, (_, label, actions) in zip(row, cases):
@@ -511,9 +685,44 @@ def _report_pilot_distributions(config, output, *, by_elasticity=False):
             "reference_action":parent["sensitivity_reference_action"],
             "difference_step":parent["config"]["elasticity"]["difference_step"],
             "group_counts":{group:int(mask.sum()) for group,mask in masks}} if by_elasticity else None),
-        "interpretation":"Exact saved repository policies; no fitting or optimization. Same 4,999 held-out contexts, one-percentage-point bins, shared axes. Historical tails retained in density denominator. Histogram total variation depends on binning; Wasserstein distance compares marginal distributions; paired differences compare the same customers."})
+        "interpretation":f"Exact saved repository policies; no fitting or optimization. Same {len(state['row_indices'])} selected contexts, one-percentage-point bins, shared axes. Historical tails retained in density denominator. Histogram total variation depends on binning; Wasserstein distance compares marginal distributions; paired differences compare the same customers."})
     print(pd.DataFrame(statistics).to_string(index=False), flush=True)
     print(pd.DataFrame(comparisons).to_string(index=False), flush=True)
+
+
+def _report_training(config, output):
+    _report_pilot(config,output)
+    _report_pilot_distributions(config,output)
+    _report_pilot_distributions(config,output,by_elasticity=True)
+    contract,state=_load_state(output,config)
+    cases=[]
+    for name in _pilot_variants(config):
+        summary=_read(output/name/"optimization/summary.json")
+        with np.load(_checked(summary["artifact"])) as saved:
+            cases.append((_read(output/name/"resolved_config.json")["optimizer"]["sigma"],dict(saved)))
+    figures=output/"figures";figures.mkdir(exist_ok=True)
+    with plt.rc_context(STYLE):
+        for grouped in (False,True):
+            masks=([(name,state["groups"]==i,i+1) for i,name in enumerate(("Low","Medium","High"))]
+                   if grouped else [("All",np.ones(len(state["X"]),dtype=bool),0)])
+            fig,axes=plt.subplots(len(masks),len(cases),figsize=(14,11 if grouped else 4.5),
+                                  squeeze=False,sharex=True,constrained_layout=True)
+            for row,(group,mask,column) in zip(axes,masks):
+                for ax,(sigma,saved) in zip(row,cases):
+                    ax.plot(state["grid"],state["mean_profit_curves"][:,column],label="Common-price prediction")
+                    ax.axhline(saved["nominal"][mask].mean(),color=OPTIMIZED_COLOR,linestyle="--",label="Optimized policy mean")
+                    ax.axhline(state["historical_profit"][mask].mean(),color=HISTORICAL_COLOR,linestyle=":",label="Historical policy mean")
+                    _axis(ax,"Mean predicted profit (€)",f"{group+' elasticity · ' if grouped else ''}σ = {sigma:g}")
+                    ax.legend()
+            path=figures/("elasticity_mean_profit_vs_historical.pdf" if grouped else "context_average_vs_historical.pdf")
+            fig.savefig(path,format="pdf");plt.close(fig)
+    source=output/"reporting_source";source.mkdir(exist_ok=True)
+    shutil.copy2(Path(__file__),source/Path(__file__).name)
+    write_json_atomic(output/"training_report_provenance.json",{
+        "contract":file_record(output/"contract.json"),"prepared":contract["prepared"],
+        "report_source":file_record(source/Path(__file__).name),
+        "outputs":[file_record(p) for p in sorted(figures.glob("*.pdf"))],
+        "interpretation":"Model-based training-cohort comparisons. No observed outcomes or calibration rows evaluated. Common-price curves render predictions, never select optima."})
 
 
 def _density(values, edges):
@@ -665,6 +874,25 @@ def run_naive_study(args, argv):
     """Prepare, optimize, or replay the manuscript revision through the shared launcher."""
     config_path, output = args.naive_optimization.resolve(), args.output_dir.resolve()
     config = _read(config_path)
+    if config.get("cohort") == "training_covariates":
+        if args.naive_stage == "report":
+            _report_training(config,output)
+            return
+        if args.naive_stage not in ("prepare","optimize"):
+            raise ValueError("Training-covariate setup uses prepare, optimize, or report stages.")
+        resources=config["slurm"]
+        profile=replace(CPU_PROFILE,cpus_per_task=resources["cpus_per_task"],memory=resources["mem"],
+                        time=resources["time_limit"],job_name="manuscript-traincov")
+        prepare=args.naive_stage == "prepare"
+        names=_pilot_variants(config)
+        plan=LaunchPlan(name="manuscript-traincov",task_count=1 if prepare else len(names),requires_jax=False,
+            run_task=(lambda index,context:_prepare_training(config,config_path,output)) if prepare else
+                (lambda index,context:_optimize(_read(output/names[index]/"resolved_config.json"),output/names[index])),
+            collect=None if prepare else (lambda context:_report_training(config,output)),
+            runs_root=str(output/"launch"),
+            default_launch="local",default_array=not prepare,slurm_profile=profile)
+        run_launch_plan(plan,args=args,argv=[str(ROOT/"scratch/plot_generali_profit_residuals.py"),*argv],cwd=ROOT)
+        return
     if args.naive_stage in ("prepare-pilot", "pilot", "report-pilot", "policy-distributions", "elasticity-distributions"):
         if args.naive_stage == "prepare-pilot":
             _prepare_pilot(config, config_path, output)

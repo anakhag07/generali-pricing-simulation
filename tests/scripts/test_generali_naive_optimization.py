@@ -7,7 +7,9 @@ import pytest
 from data.dataset_metadata import REQUIRED_DATASET_COLUMNS
 from objective.policy import SoftmaxPolicy
 from optimization import Optimization, SteinDifferenceGradient
-from scratch.generali_naive_optimization import _NaiveObjective, _density, _select_cohort, _observe_minimizer
+from scratch.generali_naive_optimization import (_NaiveObjective, _density, _select_cohort,
+    _observe_minimizer, _select_training_covariates, _build_action_cache, _CachedTreeResponses)
+from scratch.generali_heldout_ols import _PreparedResponses
 
 
 @pytest.mark.parametrize("exclude, expected", [(True, [1, 2]), (False, [1, 2, 3])])
@@ -97,3 +99,49 @@ def test_solver_observer_preserves_exact_trajectory_queries_and_rng(tmp_path):
     diagnostics = pd.read_json(tmp_path/"solver_trace.jsonl", lines=True)
     assert len(diagnostics) == 12
     assert (diagnostics.tr_radius > 0).all()
+
+
+def test_training_selection_reserves_calibration_ids_and_rejects_outcomes():
+    raw=pd.DataFrame({'id':[1,2,3,1,4,5],'start_date':range(6),
+        'split':['train','train','held_out','held_out',None,'train'],
+        'x':[1.,2.,3.,4.,5.,np.nan],'U':[.1]*6})
+    selected,reserved,excluded=_select_training_covariates(raw,['x'],1)
+    assert selected.index.tolist()==[1]
+    assert reserved.index.tolist()==[2,3]
+    assert excluded.index.tolist()==[0]
+    with pytest.raises(ValueError,match='observed targets'):
+        _select_training_covariates(raw.assign(is_churn=0),['x'],1)
+
+
+@pytest.mark.parametrize('sigma',[.05,.005])
+def test_native_tree_cache_preserves_boundary_values_gradients_and_solver(tmp_path,sigma):
+    from types import SimpleNamespace
+    from xgboost import XGBClassifier
+    rng=np.random.default_rng(710)
+    training=pd.DataFrame({'x':rng.normal(size=256),'U':rng.uniform(-.3,.5,256)})
+    target=(training.x+6*training.U>0).astype(int)
+    model=XGBClassifier(n_estimators=6,max_depth=3,n_jobs=1,random_state=8).fit(training,target)
+    frame=training.iloc[:24].copy();X=frame[['x']].to_numpy()
+    native=_PreparedResponses(SimpleNamespace(model=model),frame,np.full(24,250.),np.full(24,120.))
+    thresholds,table=_build_action_cache(native,tmp_path/'cache.npy')
+    cached=_CachedTreeResponses(thresholds,table,native.premium,native.loss)
+    queries=[-.7,.7,rng.uniform(-.4,.5,24)]
+    for threshold in thresholds:
+        queries.extend([float(threshold),float(np.nextafter(threshold,np.float32(-np.inf))),
+                        float(np.nextafter(threshold,np.float32(np.inf))),np.nextafter(float(threshold),-np.inf)])
+    for query in queries:
+        expected,actual=native.evaluate(query),cached.evaluate(query)
+        for key in expected:np.testing.assert_array_equal(actual[key],expected[key])
+    config={'action_bounds':[-.1,.2],'optimizer':{'n_grad_samples':7,'sigma':sigma,'perturbation_space':'u'}}
+    runs=[]
+    for response in (native,cached):
+        objective=_NaiveObjective(response,X,config,.1,np.random.default_rng(92))
+        opt=Optimization(objective,X,SteinDifferenceGradient(),algorithm='trust-constr',
+            t_steps=12,n_grad_samples=7,sigma=sigma,perturbation_space='u',
+            gradient_rng=np.random.default_rng(91),grad_norm_tol=1e-6,initial_constr_penalty=1.)
+        theta0=np.zeros(2)
+        gradient=opt.gradient.theta_grad(opt,theta0,opt._full_indices)
+        theta,trace=opt.solve(theta0)
+        runs.append((gradient,theta,np.array(trace.theta_values),opt.gradient_rng.bit_generator.state))
+    for i in range(3):np.testing.assert_array_equal(runs[0][i],runs[1][i])
+    assert runs[0][3]==runs[1][3]

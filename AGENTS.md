@@ -105,6 +105,10 @@ environment because newer constructor attributes are absent. Set native booster
 `nthread` and the wrapper's `n_jobs` directly; 1,000-row predictions were exactly
 unchanged. The preparation failure occurred before data loading and is archived
 in `scratch/retired_experiments/manuscript_training_preparation_threads_20261202.json`.
+`scratch/verify_generali_training_results.py RESULTS` checks the completed study's
+hashes, cohort separation, means, histogram coordinates and vector PDFs. Its
+cross-cohort CSV replays earlier saved held-out policies; it never evaluates a
+new policy on reserved calibration covariates.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

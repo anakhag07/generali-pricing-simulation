@@ -126,6 +126,16 @@ relocation hashes are indexed in
 `scratch/retired_experiments/manuscript_training_sigma005_only_20261202.json`.
 Use the single-policy reporter's validation for this scoped report; the earlier
 two-policy verifier intentionally requires two completed runs.
+`scratch/plot_generali_naive_chapter.py VARIANT THESIS` replays the saved
+held-out sigma=.01 policy into three chapter figures: combined mean-profit and
+pricing distributions, representative acceptance/profit curves, and elasticity
+group distributions. Outputs and provenance live in the variant's
+`chapter-figures/`; exact PDF copies live in the thesis's
+`figures/12-01-generali-experiments/`. No fitting or model queries occur. Label
+this 4,999-row illustration separately from the planned 20,000 training-covariate
+OLS/WLS comparison. The user selected the saved November 2 MLP for that later
+comparison and narrowed WLS to kappa=1.5, requesting reuse without additional
+representation-separation checks; do not claim those checks were performed.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments

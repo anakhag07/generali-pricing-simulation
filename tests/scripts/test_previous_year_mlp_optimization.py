@@ -3,13 +3,15 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+import pandas as pd
+from types import SimpleNamespace
 from scipy.interpolate import PchipInterpolator
 
 from experiments.envelopes.feature_wild import WildFeatureDesign, feature_band_components
 from optimization import Optimization, SteinDifferenceGradient
 from scratch.generali_manuscript_mlp import _LowerObjective
 from scratch.generali_previous_year_mlp import frozen_features
-from scratch.generali_previous_year_mlp_optimization import FrozenBand, SuppliedResponses, curve_churn, fit_band, tasks, task_name
+from scratch.generali_previous_year_mlp_optimization import FrozenBand, SuppliedResponses, compatible_wrapper_probabilities, curve_churn, fit_band, tasks, task_name
 
 
 def fixture(widths):
@@ -92,3 +94,13 @@ def test_exactly_50_paired_primary_tasks():
     assert len(items) == len(set(map(task_name, items))) == 50
     assert sum(t["method"] == "naive" for t in items) == 2
     assert [(t["phi"], t["method"]) for t in items[:25]] == [(t["phi"], t["method"]) for t in items[25:]]
+
+
+def test_numpy2_scalar_compatibility_keeps_wrapper_dispatch_and_order():
+    wrapper = SimpleNamespace(_curves={"cached": lambda u: np.full_like(u, .2)}, _u_col="U",
+        _raw_predict_proba=lambda frame: np.tile([.6, .4], (len(frame), 1)))
+    frame = pd.DataFrame({"id": ["cached", "raw"], "U": [.1, .2]}, index=[9, 7])
+    np.testing.assert_allclose(compatible_wrapper_probabilities(wrapper, frame), [[.8, .2], [.6, .4]])
+    np.testing.assert_array_equal(compatible_wrapper_probabilities(wrapper, frame.drop(columns="id")), [[.6, .4], [.6, .4]])
+    wrapper._curves = {}
+    np.testing.assert_array_equal(compatible_wrapper_probabilities(wrapper, frame), [[.6, .4], [.6, .4]])

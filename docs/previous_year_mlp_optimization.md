@@ -11,7 +11,8 @@ and `acceptance-smoothed-monotone-spline.pkl`, used as delivered. The user
 authorized this artifact comparison despite the different embedded trees.
 The wrapper's original 200 cached curves are retained: only 6 optimization
 rows and 2 calibration rows match them. Other rows retain its raw fallback.
-The study restores serialized SciPy polynomial coefficients in memory and
+The study restores serialized SciPy polynomial coefficients in memory, replaces
+the old one-element-array scalar conversion with `.item()` for NumPy 2, and
 verifies their values and tail rules independently. It never edits the supplied
 pickle, fits additional curves, or registers this wrapper in the runtime registry.
 Consequently, the contrast does not isolate the causal effect of smoothing.

@@ -14,7 +14,7 @@ import shutil
 import subprocess
 import sys
 import time
-from types import SimpleNamespace
+from types import MethodType, SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -88,7 +88,33 @@ def repair_wrapper(path, processing_root):
         np.testing.assert_allclose(curve(query), curve_churn(saved, query), rtol=1e-13, atol=1e-14)
         np.testing.assert_array_equal(curve.interp.c, c)
         curves[str(pid)] = saved
+    # NumPy 2 also rejects the original float(one_element_array) conversion.
+    # Preserve the original dispatch and probability ordering, extracting the
+    # single curve result explicitly instead of modifying any curve values.
+    wrapper.predict_proba = MethodType(compatible_wrapper_probabilities, wrapper)
     return wrapper, curves
+
+
+def compatible_wrapper_probabilities(wrapper, frame):
+    """Original wrapper dispatch with explicit scalar extraction for NumPy 2."""
+    if not isinstance(frame, pd.DataFrame):
+        raise TypeError("SmoothedXGBoostWrapper requires a DataFrame input.")
+    if not wrapper._curves:
+        return wrapper._raw_predict_proba(frame)
+    frame = frame.reset_index(drop=True)
+    has_id = "id" in frame.columns
+    accept, raw_indices = np.empty(len(frame)), []
+    for i, row in frame.iterrows():
+        pid = str(row["id"]) if has_id else None
+        if pid and pid in wrapper._curves:
+            u = float(row[wrapper._u_col])
+            churn = np.clip(wrapper._curves[pid](np.array([u])), 0., 1.).item()
+            accept[i] = 1.-churn
+        else:
+            raw_indices.append(i)
+    if raw_indices:
+        accept[raw_indices] = wrapper._raw_predict_proba(frame.iloc[raw_indices])[:, 0]
+    return np.column_stack((accept, 1.-accept))
 
 
 class SuppliedResponses(naive._CachedTreeResponses):
@@ -332,7 +358,7 @@ def prepare(config, config_path, output):
         "environment": {p: importlib.metadata.version(p) for p in ("numpy", "scipy", "pandas", "xgboost", "jax", "jaxlib")},
         "preparation_seconds": time.perf_counter()-started, "training_targets_loaded": [],
         "separation": "Previous-year phi IDs, calibration IDs and optimization IDs are disjoint; fixed phi transform; no retraining.",
-        "wrapper_repair": "Exact original polynomial coefficients and tails restored in memory; all 200 curves independently replayed. No smoothing refit; original fallback preserved.",
+        "wrapper_repair": "Exact original polynomial coefficients and tails restored in memory; NumPy scalar extraction via item(); all 200 curves independently replayed. No smoothing refit; original fallback preserved.",
         "interpretation": "Two supplied artifacts as-is. Coefficient-ellipsoid wild bootstrap; full-design WLS fixed across draws; customer-level asymmetric transfer. Real-data simultaneous coverage and counterfactual regret unknown."}
     write_json_atomic(output/"resolved_config.json", config)
     write_json_atomic(output/"contract.json", contract)

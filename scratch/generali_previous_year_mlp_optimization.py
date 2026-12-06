@@ -217,7 +217,15 @@ def prepare(config, config_path, output):
         folder = output/"responses"/variant
         folder.mkdir(parents=True)
         model_frame = _model_frame(artifact, rows)
+        # sklearn prediction respects the saved early-stopping iteration. The
+        # wrapper's 200-tree booster predicts with its first 198 trees.
+        iteration_range = artifact.model._get_iteration_range((0, 0))
         native = _PreparedResponses(artifact, model_frame, state["premium"], state["loss"])
+        import xgboost as xgb
+        direct_native = artifact.model.get_booster().predict(xgb.DMatrix(
+            model_frame.to_numpy(np.float32), feature_names=list(model_frame.columns)),
+            iteration_range=iteration_range)
+        np.testing.assert_array_equal(direct_native, native.evaluate(rows.U.to_numpy(float))["acceptance"])
         if variant == "raw_xgb":
             thresholds = state["action_thresholds"]
             shutil.copy2(_checked(parent["acceptance_cache"]), folder/"intervals.npy")
@@ -252,6 +260,7 @@ def prepare(config, config_path, output):
         artifact.model.get_booster().save_model(folder/"native.json")
         cache_info[variant] = {"state": file_record(folder/"state.npz"), "table": file_record(folder/"intervals.npy"),
             "native": file_record(folder/"native.json"), "model_columns": list(model_frame.columns),
+            "iteration_range": list(iteration_range),
             "cached_optimization_rows": len(response.curves), "cached_calibration_rows": int(held.id.astype(str).isin(selected_curves).sum()),
             "native_and_wrapper_parity": "passed", "initial_acceptance": float(response.evaluate(.08)["acceptance"].mean())}
         responses[variant] = response
@@ -394,7 +403,8 @@ def optimize(output, task, *, pilot=False):
     model = xgb.Booster(); model.load_model(_checked(record["native"])); model.set_param({"nthread": 4})
     native_inputs = response_state["model_inputs"].copy()
     native_inputs[:, record["model_columns"].index("U")] = parts["actions"]
-    native = model.predict(xgb.DMatrix(native_inputs.astype(np.float32), feature_names=record["model_columns"])).astype(float)
+    native = model.predict(xgb.DMatrix(native_inputs.astype(np.float32), feature_names=record["model_columns"]),
+                           iteration_range=tuple(record["iteration_range"])).astype(float)
     for i, curve in objective.response.curves:
         native[i] = 1.-curve_churn(curve, parts["actions"][i])
     np.testing.assert_array_equal(native, parts["acceptance"])

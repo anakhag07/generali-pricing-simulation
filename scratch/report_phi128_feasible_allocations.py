@@ -94,7 +94,7 @@ def report(source, output):
     labels={"naive":"Naive","lower-ols":"Lower bound, OLS","lower-wls-kappa-1.5":"Lower bound, WLS"}
     plt.rcParams.update({"figure.titlesize":16,"axes.titlesize":14,"axes.labelsize":12,
         "xtick.labelsize":10,"ytick.labelsize":10,"legend.fontsize":10})
-    fig,axes=plt.subplots(2,2,figsize=(12,8),constrained_layout=True)
+    fig,axes=plt.subplots(2,2,figsize=(12,8))
     for row in rows:
         name=row["method"];a=selected[name]["actions"];label=labels[name]
         hist,edges=np.histogram(100*a,bins=np.linspace(-10,20,31))
@@ -112,6 +112,7 @@ def report(source, output):
     axes[1,1].set(xlabel="Repository optimizer iteration",ylabel="Lagrangian gradient infinity norm")
     axes[1,1].axhline(c["config"]["optimizer"]["grad_norm_tol"],linestyle=":",label="Requested tolerance")
     axes[0,0].legend();axes[0,1].legend();axes[1,1].legend()
+    fig.tight_layout()
     fig.savefig(output/"pricing_comparison.pdf",format="pdf");plt.close(fig)
     (output/"RESULTS.txt").write_text(
         "Current comparison: best feasible saved repository iterate in each of three direct-action solves.\n"

@@ -2716,3 +2716,36 @@ sigmoid-linear policy, historical predicted acceptance floor, and independent
 objective/constraint action-Stein streams at sigma .01 with m=50. Exact tanh
 formulas and native XGB split-interval responses apply off grid, including
 Gaussian probes outside the policy bounds. Display grids never select actions.
+
+### 7.24c Previous-year frozen features and supplied acceptance comparison
+
+For each of the twelve previous-year maps $\phi_j(x,u)$, retain all network,
+input and output scaling parameters. One-hot categorical dictionaries are
+fixed from representation training; U is the eleventh numeric input, before
+the categorical columns. For acceptance artifact $a$, recompute calibration
+targets $r_i^a=y_i-\widehat f_a(x_i,u_i)$ on the same 4,999 held-out rows.
+Apply §7.24a's OLS and full-design WLS with $\kappa=1.5$, fixed design weights,
+the same 1,999 Rademacher draws and 95% coefficient-ball order statistic.
+For each customer, transfer $g_j^a=\phi_j^\top\widehat\beta_j^a$ and width
+$c_j^a\Vert R_j^{-\top}\phi_j\Vert_2$ into asymmetric lower/upper radii
+before averaging. This does not establish real-data simultaneous coverage.
+
+Compare the two supplied acceptance artifacts as-is. The wrapper's saved
+piecewise-polynomial coefficients, clipping and constant-left/linear-right
+tails apply only to cached IDs (6 of the 20,000 optimization covariates and
+2 calibration rows); other IDs use its original embedded XGBoost fallback.
+Restore polynomial compatibility without refitting. All native tree splits
+use float32 comparisons. The comparison includes different underlying trees
+and therefore does not isolate smoothing. The fixed loss model is common.
+
+Run 48 calibrated lower-profit solves and 2 nominal-profit baselines using the
+repository optimizer and unchanged §7.24a policy settings: bounds [-.1,.2],
+initial action .08, common acceptance floor 0.8840006029367447, m=50,
+sigma=.01, trust-constr with at most 300 iterations and gtol=1e-6. Objective
+and constraint streams restart identically for all tasks. GPU inference caches
+only action-independent first-layer contributions and uses float64 tanh at
+every off-grid action, including unclipped Gaussian probes. Validate against
+independent NumPy and triangular-solve replay. No evaluation grid selects an
+action, no global reference is asserted, and true counterfactual regret is
+unknown. Report feasibility and solver stationarity separately. Cross-scoring
+the saved policies under both artifacts introduces no further optimization.

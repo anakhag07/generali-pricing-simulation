@@ -1,5 +1,22 @@
 # Agent Instructions
 
+## Previous-year MLP downstream optimization (2026-12-06)
+
+The user authorized the two supplied acceptance artifacts as-is, including the
+wrapper's different embedded trees and original sparse cache/fallback behavior.
+Use the existing `--manuscript-mlp` entry point with revision
+`previous-year-mlp-acceptance`. The new study uses all 12 frozen previous-year
+maps, fresh OLS/full-design WLS heads on 4,999 held-out calibration rows, and the
+exact earlier 20,000 optimization covariates. Do not retrain phi or rebuild
+smoothing curves. Only a study-local in-memory SciPy coefficient compatibility
+repair is authorized; keep the wrapper out of the runtime registry.
+The 48 calibrated solves plus two naive baselines use identical numerical floor,
+bounds, optimizer settings and paired random streams. GPU evaluation of arbitrary
+MLP depths must account for U at encoded column 10, before categorical one-hot
+columns. Source snapshots freeze after prepare; preserve this checkout while
+jobs are queued or running. See `docs/previous_year_mlp_optimization.md`,
+MATH §7.24c and the shared `previous-year-mlp-acceptance` deliverables directory.
+
 ## Previous-year MLP representation study
 
 The user explicitly confirmed `Y_G_Loss` is observed loss. The new

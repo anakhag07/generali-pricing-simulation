@@ -60,6 +60,12 @@ instead of creating temporary package directories; see `AGENTS.md`.
 
 ### Residual-heteroskedastic studies
 
+The previous-year MLP downstream comparison reuses the manuscript MLP entry point
+to compare twelve frozen maps with OLS/WLS and the two supplied acceptance artifacts
+on the same 20,000 covariates. It includes two naive baselines, a GPU parity/timing
+gate, and saved-policy cross-evaluation. See the
+[protocol and launch stages](docs/previous_year_mlp_optimization.md).
+
 The first December 2 synthetic manuscript round runs the correctly specified
 three-context total-degree model with matched OLS/full-design WLS, variance-matched
 noise, independent fixed evaluation contexts, continuous polynomial coverage,

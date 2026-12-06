@@ -1,0 +1,23 @@
+{
+  "cpu_demo": [
+    {
+      "bytes": 239,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/cpu-demo/planted_logistic_base__20261206_030152/plots/optimization/steps.csv",
+      "sha256": "cbc4edfa8c19521ad5bb2991f75dede5f23b210398f0e73bca54f13776b5b7c5"
+    },
+    {
+      "bytes": 4387,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/cpu-demo/planted_logistic_base__20261206_030152/summary.json",
+      "sha256": "8a114ad2e86774f854c818b0be7f3153c90cb9c3041f53a88b0e0ab0f0901f36"
+    }
+  ],
+  "focused_tests": "73 passed; test XML records results",
+  "output_root": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation",
+  "role": "Pre-submission validation of previous-year frozen-phi downstream comparison",
+  "supplied_curve_check": "All 200 serialized coefficient curves checked against restored PPoly at knots, dense interiors and both tails; supplied pickle unchanged.",
+  "tests": {
+    "bytes": 10896,
+    "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/tests.xml",
+    "sha256": "3f1fe8073a14ef8d7d017550ec34f74b0395ab313640701a3bf83a4640d48310"
+  }
+}

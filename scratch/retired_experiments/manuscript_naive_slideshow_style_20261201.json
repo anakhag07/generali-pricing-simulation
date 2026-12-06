@@ -1,0 +1,206 @@
+{
+  "files": [
+    {
+      "archive": {
+        "bytes": 20073,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/figures/context_average_optimized.pdf",
+        "sha256": "821b670da8273f2585dc10d9ff7cd5155622b28b0fa85ae7ed550efeb64aa25c"
+      },
+      "source": {
+        "bytes": 20073,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/context_average_optimized.pdf",
+        "sha256": "821b670da8273f2585dc10d9ff7cd5155622b28b0fa85ae7ed550efeb64aa25c"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 21119,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/figures/context_average_vs_historical.pdf",
+        "sha256": "273b5ca98dfbe065d6ca3b96d7b60065663ed639c99c5e70538f63a06546726c"
+      },
+      "source": {
+        "bytes": 21119,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/context_average_vs_historical.pdf",
+        "sha256": "273b5ca98dfbe065d6ca3b96d7b60065663ed639c99c5e70538f63a06546726c"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 26408,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/figures/elasticity_groups_optimized.pdf",
+        "sha256": "80a633b9e4b2d278f0252509a4838733556c849ec384141abf5c10a46417f303"
+      },
+      "source": {
+        "bytes": 26408,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/elasticity_groups_optimized.pdf",
+        "sha256": "80a633b9e4b2d278f0252509a4838733556c849ec384141abf5c10a46417f303"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 28459,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/figures/elasticity_groups_vs_historical.pdf",
+        "sha256": "38909be4b7337cfbc447587bf2681eab731171240f3d9d9c9ea73ad4f0c3d5ec"
+      },
+      "source": {
+        "bytes": 28459,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/elasticity_groups_vs_historical.pdf",
+        "sha256": "38909be4b7337cfbc447587bf2681eab731171240f3d9d9c9ea73ad4f0c3d5ec"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 19612,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/figures/historical_policy_sanity_check.pdf",
+        "sha256": "99447a9f644a9460a0fee083bc941bf9d5317f3ceeca8b971b8e607c8055aab2"
+      },
+      "source": {
+        "bytes": 19612,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/historical_policy_sanity_check.pdf",
+        "sha256": "99447a9f644a9460a0fee083bc941bf9d5317f3ceeca8b971b8e607c8055aab2"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 21727,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/figures/representative_customers_optimized.pdf",
+        "sha256": "8e920a6c0fa03acf3de660ec06ba7e737c2ce6f71292ade931c57d9aeb688ddd"
+      },
+      "source": {
+        "bytes": 21727,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/representative_customers_optimized.pdf",
+        "sha256": "8e920a6c0fa03acf3de660ec06ba7e737c2ce6f71292ade931c57d9aeb688ddd"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 23088,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/figures/representative_customers_vs_historical.pdf",
+        "sha256": "bb6ef701348423ef68e90ffa84ab805bb56012f734cb57c3fd29a4ddee1ad346"
+      },
+      "source": {
+        "bytes": 23088,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/representative_customers_vs_historical.pdf",
+        "sha256": "bb6ef701348423ef68e90ffa84ab805bb56012f734cb57c3fd29a4ddee1ad346"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 4861,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/report_provenance.json",
+        "sha256": "4f59573055e0aa8cd27ef9d6e22eef04ed7d1a21c4c034e5063669df092f2379"
+      },
+      "source": {
+        "bytes": 4861,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/report_provenance.json",
+        "sha256": "4f59573055e0aa8cd27ef9d6e22eef04ed7d1a21c4c034e5063669df092f2379"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 6334,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/verification.json",
+        "sha256": "42a373229949aa11a5c1d8427b52dcb7534cc8597e9c3db3e2fff74a15b24614"
+      },
+      "source": {
+        "bytes": 6334,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/verification.json",
+        "sha256": "42a373229949aa11a5c1d8427b52dcb7534cc8597e9c3db3e2fff74a15b24614"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 26467,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/before-conference-slideshow-style/reporting_source/generali_naive_optimization.py",
+        "sha256": "a232e62730030fdb8789f1e6cb17251c98116efb5848ed4ac29294dc80ef2837"
+      },
+      "source": {
+        "bytes": 26467,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/reporting_source/generali_naive_optimization.py",
+        "sha256": "a232e62730030fdb8789f1e6cb17251c98116efb5848ed4ac29294dc80ef2837"
+      }
+    }
+  ],
+  "reason": "User requests original conference slideshow colors and rectangular layout: gray historical, maroon optimized. Rendering only.",
+  "reference": {
+    "bytes": 3870447,
+    "path": "/home/anakhag/projects/generali-pricing/MEng-Thesis/sources/Generali_MIT_Conference_Slides (9) (1).pdf",
+    "sha256": "5c5413f5f700110d0161d39d8cd6a79c821106fb92f58fe3e53476c978be705a"
+  },
+  "reference_pdf_pages_one_based": [
+    27,
+    28
+  ],
+  "unchanged_numerical_files": [
+    {
+      "bytes": 71763,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/contract.json",
+      "sha256": "eb1557ca57e02dbba38e87c2c261a3257e76429a61c08dad046bfba5020f7f9a"
+    },
+    {
+      "bytes": 18480316,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/prepared.npz",
+      "sha256": "2e34acddb79da7b122e294ea4d89ee13d203ce4f55ee61fec4692fc04f209600"
+    },
+    {
+      "bytes": 1045,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/resolved_config.json",
+      "sha256": "aa30b761915865bcc3287968545ac913828fb986d60f3850fa87e83759a059a7"
+    },
+    {
+      "bytes": 120566,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/optimization/policy.npz",
+      "sha256": "331b0d2c99b38f0db87844e9b633cb487c899b257d82b7a85113e944caca9e84"
+    },
+    {
+      "bytes": 2469,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/optimization/summary.json",
+      "sha256": "0653273842c70aa989c1be7d9db49e9d6a41a703094f2a28ef4955c1fda61bcd"
+    },
+    {
+      "bytes": 277980,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/optimization/trace.jsonl",
+      "sha256": "316a38bfece1f2483e0d9f409339c20a20c7bbc8c89d6e6ba6613edf3ac29421"
+    },
+    {
+      "bytes": 5969,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/summary.json",
+      "sha256": "df34219939aa8f700c871f869ffae4eddb3ad685300ad5212463951f0e887eb0"
+    },
+    {
+      "bytes": 1004563,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/heldout_rows.csv",
+      "sha256": "664b4be93b50e53520a3bd686e53a4a0ded92c3538c9752a5db11f1908c47a9e"
+    },
+    {
+      "bytes": 57,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/cross_split_policy_ids.csv",
+      "sha256": "fa965fec735e65a1582b81325bc96b5c620f937def1e6c976766dabf8d3e09cb"
+    },
+    {
+      "bytes": 1110,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/policy_metrics.csv",
+      "sha256": "91cf298a4b2d6e6d99f90a2a1addf6473b222a22f11ce988783c5e944cfad3c3"
+    },
+    {
+      "bytes": 73398,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/context_average_curves.csv",
+      "sha256": "630f2cde73f2b3f65700be36f3e3431ee120783aff20a2d5a707ac0e4fce35a9"
+    },
+    {
+      "bytes": 16209,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/action_histograms.csv",
+      "sha256": "f29c50148ddb1dfbc8a92855588aa3dcecd25e192c40a8a5ee486b0c996245c8"
+    },
+    {
+      "bytes": 630663,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/customer_results.csv",
+      "sha256": "c8a9ee718af0ff6baf120023c44e09767a0066fffb3d9f5e0ea726e1aa029b98"
+    },
+    {
+      "bytes": 953,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/historical_sanity_check.csv",
+      "sha256": "370cd051253a335ef3ee375540a8bfd3c0e5fbb7c00cc90a7994a7dd579af520"
+    }
+  ]
+}

@@ -1,0 +1,757 @@
+{
+  "date_utc": "2026-12-02",
+  "purpose": "Retained smoke tests, synthetic demo, initial preparation and superseded display diagnostics. These validation outputs are excluded from the reported Monte Carlo results.",
+  "root": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation",
+  "files": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/contextual_reporting.py",
+      "bytes": 15628,
+      "sha256": "c3df4805f8d26ca17cb5e4c7dc2202db74a015e2e683e474a8c3a6f98550d72a"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/continuous_simultaneous_coverage_vs_kappa.pdf",
+      "bytes": 20819,
+      "sha256": "b8ade4a26f34e0858d1024d02cfb6a15bcd2cec097771751a73d39a297160956"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/leverage_and_information_retention.pdf",
+      "bytes": 18560,
+      "sha256": "717437b67f779c79c35d2c5ec98b5e5858794e221478b27d89c9cefda1bd2c1b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/leverage_and_noise_variance.pdf",
+      "bytes": 22491,
+      "sha256": "b2c1b80965797c8457832d9ff46726585671a84885acb94f90fbb31f50f561fc"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/optimized_action_offsets_repetition_zero.pdf",
+      "bytes": 20569,
+      "sha256": "8593a4c221f3e9bfa01e84bd032b484d395409ec3fb68557296e92423eddd588"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/contextual_reporting.py",
+      "bytes": 15638,
+      "sha256": "585219e2b1c02d1d8f036f288fc85ef90e5d857b0a7469d6d705c0b7ac52f66c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/continuous_simultaneous_coverage_vs_kappa.pdf",
+      "bytes": 20769,
+      "sha256": "85b90ac133629a8cb9347fa80f039f1f1586809a2fb1a57ef83006cd7d0492d1"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/leverage_and_information_retention.pdf",
+      "bytes": 18560,
+      "sha256": "725f0098b6672201645d0558458a85943393b3ee69791659ce8b7fb31473b4d7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/leverage_and_noise_variance.pdf",
+      "bytes": 22491,
+      "sha256": "21917c44b4614d783d04994056762e6f8a4b293d518868698a68d1919bd365ef"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/optimized_action_offsets_repetition_zero.pdf",
+      "bytes": 20569,
+      "sha256": "5ab1a7f05399d34e259e1bc3447cc6c52b23b910ead5b7ed85e72d5b6adc5a58"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/report_provenance.json",
+      "bytes": 3128,
+      "sha256": "7f621e8692d282026c1b3afb207395002f905cd89a6ac7eb7e2820df2a4744b3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/representative_functions_and_actions_heteroskedastic.pdf",
+      "bytes": 73063,
+      "sha256": "63d08db25fc024baff5c1531e99c49c124bfe541e3e8c1a6944ca16961c4d5b6"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/representative_functions_and_actions_homoskedastic.pdf",
+      "bytes": 71898,
+      "sha256": "ccad6a9ccf7520b8ebffadeb5a96ef84650d71c03a6bc67ef4f4fe4f0dd49db6"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/true_regret_vs_kappa.pdf",
+      "bytes": 16189,
+      "sha256": "10b5c1cd34036b45db60265dc22e8f47871c713c57bace3e066eb353eef0c762"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/width_at_true_optimum_vs_kappa.pdf",
+      "bytes": 18072,
+      "sha256": "6c5201b873cde977161190d603b4a1b8e0f811e7926a9bd9629930f22b80e93b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/report_provenance.json",
+      "bytes": 3227,
+      "sha256": "25c307e2fd3c087326f66e1ea1fd3a60cf096e11355ab4038c5cc3ae5e1fab74"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/representative_functions_and_actions_heteroskedastic.pdf",
+      "bytes": 73063,
+      "sha256": "85c768baf74b37dbe0eae2f3cf80129fe52c3d4885804d90004dd71cb9fe1a60"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/representative_functions_and_actions_homoskedastic.pdf",
+      "bytes": 71898,
+      "sha256": "d8f62920f9aa8a5099a748c394e3836904a92c45f9a6980c9f2d421cf5a1e313"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/true_regret_vs_kappa.pdf",
+      "bytes": 16189,
+      "sha256": "cfa3c535e29f4db6e783d3408ef998e592ad04965e80978a8f0b7e94815b7bfd"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/width_at_true_optimum_vs_kappa.pdf",
+      "bytes": 18072,
+      "sha256": "6bf9d86948b473fcfec23751e6e4bcc08b542d21db1e9d7cefa9d9d559fe2b2a"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/demo/synthetic_quadratic_base__20261202_145819/plots/optimization/steps.csv",
+      "bytes": 423,
+      "sha256": "215f4171bfd16cfc1952896cfcc44add58d4fb613be60df491ca15c372ad6084"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/demo/synthetic_quadratic_base__20261202_145819/summary.json",
+      "bytes": 4034,
+      "sha256": "9ec7caca5201d668f0e024b4e169334baa73df81875e4a8286e2d02d7c94c2cd"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/EXPERIMENT.md",
+      "bytes": 4164,
+      "sha256": "f674b7bc96e2a06169fbfafb6a19d80b1b7fb6b92950bc7b4fb3239ef5cfd69a"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/contract.json",
+      "bytes": 13461,
+      "sha256": "5f2262f0ab4297b130907779c01807e16945a4effb9dedd19fece779edd13f98"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/design.json",
+      "bytes": 4973,
+      "sha256": "73f199e63e68fe31ee8b3bcbacf299c1fc418c654201bf3a7a25fb68c0db2538"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/geometry.npz",
+      "bytes": 195421,
+      "sha256": "9740fd1441bec793c8ab67f462fcc79c7a25bd7320a3b17188f664d08ac3a633"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/inputs.npz",
+      "bytes": 392557,
+      "sha256": "03a5bf8d32d4137ea3a9e93cf23c25dfda0f4f4eced2c621ba5b3b5b09ce6901"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/prepare.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/reference.json",
+      "bytes": 993,
+      "sha256": "aec86ddd52d77177ffafcd0e463b218991d9abff2811681f225d1c2b67aa6b34"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/resolved_config.json",
+      "bytes": 1735,
+      "sha256": "f79e854269e43ce9ca7ac671f0feb0f95e82e0f32476d6dac8f716164204556a"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/MATH.md",
+      "bytes": 131023,
+      "sha256": "9173d4f8924140d0b30d6732a50853ffcee5f26f8289c49535bdf5f629d421f9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/envelopes/contextual_polynomial.py",
+      "bytes": 13592,
+      "sha256": "2157f0ea77ff61a64c5769dd4963b224235b0f3d722fa4920b827e22f2088db9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/envelopes/contextual_study.py",
+      "bytes": 19143,
+      "sha256": "fa770eb315f9b7962b69439ab7d18f4bd8284877dc1d86150be2ae46ca866ae5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/envelopes/feature_wild.py",
+      "bytes": 4710,
+      "sha256": "81c903f5804817c4f8c0b9602aed49d79320d1e00e2e1bcdf0951c7479c96ce8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/envelopes/quadratic.py",
+      "bytes": 9559,
+      "sha256": "9857d9f33e2e65546dd5631ed9f99da10560b8a1790fdf24ec9a3c8352abe974"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/offline_bootstrap_math.py",
+      "bytes": 9261,
+      "sha256": "bed975dca6cf83b7d6031d8b0feec98408eb30beb62d20ce2627e6d9fc959115"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/policy_utils.py",
+      "bytes": 2634,
+      "sha256": "654566b7f6070e777a4781af0300f04f477ce06ee62daf5db04aea92bcc489f0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/provenance.py",
+      "bytes": 5612,
+      "sha256": "19fd43be9abf783b91a65ad8b9a56935956602fbf2036f0d94f7578cda6663df"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/results.py",
+      "bytes": 3428,
+      "sha256": "acf5c8046df6a9dfcac7d32eb0d6b2d606a065d6699769c968d9a383556ef14e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/experiments/seeds/streams.py",
+      "bytes": 6167,
+      "sha256": "04ca16b7fdc11a19a72f0221bb227fcbfbc70e247cbc9b0c9a6fcf386967c52b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/objective/base.py",
+      "bytes": 2330,
+      "sha256": "b1b64ab71ed33fd70618bf5f40218a5d2c48f6650f0821178177ca0028d3bb32"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/objective/utils.py",
+      "bytes": 6182,
+      "sha256": "f56a762711031674ea97ce8cecba3235aeee3d243ed92029720cc3f47b3b8515"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/__init__.py",
+      "bytes": 736,
+      "sha256": "7c66568c620517d21f346eac3f767c09f6ec90835387dd12654ef5183a7f1bbe"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/base.py",
+      "bytes": 21533,
+      "sha256": "e86073c63f02f0b6c79a0938cbc6300b450474e35244aef7468a9bfe3479c6ec"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/gradients/__init__.py",
+      "bytes": 364,
+      "sha256": "f28a9b4013921c2d41f10ea08e3df419f78f59f477a376c64fe2867527f47c3e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/gradients/methods.py",
+      "bytes": 16570,
+      "sha256": "fdb0eb572f054de06ed7ee2742902b73412af0b5b09621201433cdc55370b6b5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/helpers.py",
+      "bytes": 5851,
+      "sha256": "3a4bdcd027de35543124c0f3f2f5cde65b7f53cc62b26e473db78d879bfc58d7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/optax_loop.py",
+      "bytes": 2925,
+      "sha256": "5c6cc5ce1fab38dddc5e097ffe9893d8b7494204303ca389da012545477ca215"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/solvers.py",
+      "bytes": 9450,
+      "sha256": "c75f377d747c8cd8e7053d393da9ecdc2d17961957a8639247b125c6ec574153"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sources/src/optimization/steps.py",
+      "bytes": 2538,
+      "sha256": "7e687ee5a5733842c6f28417eea892fec2a1938487e3c0819c4c4504ad3998a3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_000.json",
+      "bytes": 196,
+      "sha256": "a1b4bec9ca9d95ea67c246b75e0cc89839dcab5d893acea27cd4c824ec54d81e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_001.json",
+      "bytes": 196,
+      "sha256": "467d69c7088f10afe9fd7120332193217544cf699c05315af607dcc008b60f9c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_002.json",
+      "bytes": 196,
+      "sha256": "a0894ed1ec19e90b5cea831f761f73ec81c2a6a8369788766b831d4b4efef0cc"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_003.json",
+      "bytes": 196,
+      "sha256": "38adbe3011dc872698f947462145a10806b7f186d7213b50731503ccbee5c1cd"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_004.json",
+      "bytes": 196,
+      "sha256": "573983bf065878858db8aa31570d85b126b086f545377f036a34990bb8bc5fd9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_005.json",
+      "bytes": 196,
+      "sha256": "e2383358109442cde4428195ed631bb9ff3dfc1308ebebd23e6cc6567aba8606"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_006.json",
+      "bytes": 196,
+      "sha256": "ecbe4e5c8582d4b263889d268ffc0c41391a8f08aecbe84df8666c28b53fdcd5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_007.json",
+      "bytes": 196,
+      "sha256": "00c6126b21035da04482973d820a5f5dd5dd1b78b24ecd657375424b24176fd9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_008.json",
+      "bytes": 196,
+      "sha256": "6aca6ab0d83aca01c1c92447ce91834664097bedfc101c60d8bef744f013d8eb"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_009.json",
+      "bytes": 196,
+      "sha256": "145c7b5dbb7e83520518ce668b425327d070d61f1793212ddda6ddcfefc0440d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_010.json",
+      "bytes": 197,
+      "sha256": "c498f3121e2b836950dd051365944f883b6cc8071ebc9638bd0096d6f227e9cd"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_011.json",
+      "bytes": 197,
+      "sha256": "b884ad44400aede56016e81e18e17ca8bf19bb8a9025217e25ebc688ee0ac994"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_012.json",
+      "bytes": 197,
+      "sha256": "c482f6f67f48b2ce1ae316afff43729f80bc3b1d5672e2a47a3a2033b2c49776"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_013.json",
+      "bytes": 197,
+      "sha256": "aef9f5753c5fb45c18ebcbb7e498ebcb1280439dbd8ceccfccbbb1dcf7a3ad58"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_014.json",
+      "bytes": 197,
+      "sha256": "0559d137d39fa08678d2bc6ca08a7b57c05d11a0c747fab77375411ea9fdb33f"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_015.json",
+      "bytes": 197,
+      "sha256": "4c33f9dce4c1eddf6f66d96f342aa613dcf8ba39ccbdf6400eb4404bbcc0cce5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_016.json",
+      "bytes": 197,
+      "sha256": "1357038760ab2a83b065831364edc4f218237a39f47ad96a7bb0d0f554e5eee5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_017.json",
+      "bytes": 197,
+      "sha256": "4817cc105c60b0af3a4f876c07605cf5c0df3c572cfa23cfa4a6d2067702d035"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_018.json",
+      "bytes": 197,
+      "sha256": "23232cf97a5a42b60c19c14623b4f1e193ad2a22c81eebe8f1083b2be6cbbc6d"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_019.json",
+      "bytes": 197,
+      "sha256": "224a6e4ebdbd6367ec279c1c5925183233265ca88fb5aab6ad9b93308e86e41c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_020.json",
+      "bytes": 197,
+      "sha256": "5f79f124e7245235195cad0a9209af56ff4fbf09e95c850e50483b1b8a3ba6ba"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_021.json",
+      "bytes": 197,
+      "sha256": "a1b982c9b48a91a751887dbea05d89e0964c8ddeac552d479a083e018fd5c997"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_022.json",
+      "bytes": 197,
+      "sha256": "571ea5732ce3cd582b805fd19d5b210ae7d2b8f54850e79ed295015e4843874c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/login-node-preparation/sweeps/weighting-first-round/tasks/task_039.json",
+      "bytes": 197,
+      "sha256": "5820bf10568ac08e29acbbe67d2c6a1b6b2f7b6f57eb4183ab156403801ba6c3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/EXPERIMENT.md",
+      "bytes": 4164,
+      "sha256": "f674b7bc96e2a06169fbfafb6a19d80b1b7fb6b92950bc7b4fb3239ef5cfd69a"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/contract.json",
+      "bytes": 13535,
+      "sha256": "cb64240670ce667971a91c282bdc139f066f489b1ef677d5d25d19679920defc"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/design.json",
+      "bytes": 4973,
+      "sha256": "73f199e63e68fe31ee8b3bcbacf299c1fc418c654201bf3a7a25fb68c0db2538"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/figures/continuous_simultaneous_coverage_vs_kappa.pdf",
+      "bytes": 21113,
+      "sha256": "87f380358d7c2ecf6aaed192e1877a451b7e66c492ef6b85fda32c2b6c24836e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/figures/leverage_and_information_retention.pdf",
+      "bytes": 18928,
+      "sha256": "b442cc3d29dc33df9ad85fc43eb81674dde10b72d98190decf9de22146de99f3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/figures/leverage_and_noise_variance.pdf",
+      "bytes": 22491,
+      "sha256": "f4b1b39f8a6c614891d8837fe933bdb0576bffa0a988972c6489debbfb7b26d3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/figures/representative_functions_and_actions_heteroskedastic.pdf",
+      "bytes": 74578,
+      "sha256": "a4c2d67e16f85572a501c471ba2e217dc4a0cf9d999f528ea7c232bef87d5bc8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/figures/representative_functions_and_actions_homoskedastic.pdf",
+      "bytes": 72333,
+      "sha256": "44b6858cd7d03e290d4d5a3f7bae9bc4557dc5d3487f06939a43e38eec319234"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/figures/true_regret_vs_kappa.pdf",
+      "bytes": 16616,
+      "sha256": "e6a5f624a1b63d442815fb72d796fb84fdd010c89a4863aa5b6dcfcb22f7eca7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/figures/width_at_true_optimum_vs_kappa.pdf",
+      "bytes": 18348,
+      "sha256": "0c251e338c7fe42812b5df4acfb4a0112e60556bcd2fb8d3d279d95b13b656c7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/geometry.npz",
+      "bytes": 126305,
+      "sha256": "10697e1ffd765b36671bd4f909c030203ece1d352402f27e879375e5547cc779"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/inputs.npz",
+      "bytes": 314931,
+      "sha256": "27f392f1989dd8a850b870d2edea99bb0d57e500821110c51caed07063f95589"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/paired_comparisons.csv",
+      "bytes": 14347,
+      "sha256": "2c71c3680bd8553d3e65ab4b3d3aa959f6ae92767ec7bd901793bfd7446b0cc1"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/per_repetition_metrics.csv",
+      "bytes": 8304,
+      "sha256": "a98b26605ff985bc2260d02c2d7a21b42c9018b6dc672fe067ec2772e4e9aff1"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/prepare.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/reference.json",
+      "bytes": 990,
+      "sha256": "918f6abfe7f2f69a82ba272d1be830cfcf7ac3af78b5f9dc716b562a4bf773bb"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/repetitions/rep-000.json",
+      "bytes": 52417,
+      "sha256": "2f61f1220adf9efb9b966350873a73209f0ce78e16b5f040115270b0ecd5277c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/repetitions/rep-000.npz",
+      "bytes": 141161,
+      "sha256": "46fc021644a8c9a46a64591716f2fc4fd33d26b8829bbc6037cbfafd4e919649"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/repetitions/rep-001.json",
+      "bytes": 51620,
+      "sha256": "42cd5cbec52f2c1df3336d54088d1c2ce477ddcef5c7875ad020234de59159af"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/repetitions/rep-001.npz",
+      "bytes": 141136,
+      "sha256": "c700513a6bcef64b8980af18af641fb60771dcb4a4208946924025bcff639e51"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/report_provenance.json",
+      "bytes": 2777,
+      "sha256": "098f37d2fe690afa662c5238b6e12539f9e41a4550a03492cb95b38c6d582554"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/resolved_config.json",
+      "bytes": 1325,
+      "sha256": "301ba546bde90204bb8db663258f10923323e61b938580091dae7e8f5f2dfa7c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/MATH.md",
+      "bytes": 131023,
+      "sha256": "9173d4f8924140d0b30d6732a50853ffcee5f26f8289c49535bdf5f629d421f9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/envelopes/contextual_polynomial.py",
+      "bytes": 13471,
+      "sha256": "85d829982d29cf9a8a96ae15a87678fce635beb4ddb58d0d61f9953784c55dd0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/envelopes/contextual_study.py",
+      "bytes": 18149,
+      "sha256": "b24fe1659cd761d439732ecfe9863e6ca71c3189494728fe6bd638e282dacb61"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/envelopes/feature_wild.py",
+      "bytes": 4710,
+      "sha256": "81c903f5804817c4f8c0b9602aed49d79320d1e00e2e1bcdf0951c7479c96ce8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/envelopes/quadratic.py",
+      "bytes": 9559,
+      "sha256": "9857d9f33e2e65546dd5631ed9f99da10560b8a1790fdf24ec9a3c8352abe974"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/offline_bootstrap_math.py",
+      "bytes": 9261,
+      "sha256": "bed975dca6cf83b7d6031d8b0feec98408eb30beb62d20ce2627e6d9fc959115"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/policy_utils.py",
+      "bytes": 2634,
+      "sha256": "654566b7f6070e777a4781af0300f04f477ce06ee62daf5db04aea92bcc489f0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/provenance.py",
+      "bytes": 5612,
+      "sha256": "19fd43be9abf783b91a65ad8b9a56935956602fbf2036f0d94f7578cda6663df"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/results.py",
+      "bytes": 3428,
+      "sha256": "acf5c8046df6a9dfcac7d32eb0d6b2d606a065d6699769c968d9a383556ef14e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/experiments/seeds/streams.py",
+      "bytes": 6167,
+      "sha256": "04ca16b7fdc11a19a72f0221bb227fcbfbc70e247cbc9b0c9a6fcf386967c52b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/objective/base.py",
+      "bytes": 2330,
+      "sha256": "b1b64ab71ed33fd70618bf5f40218a5d2c48f6650f0821178177ca0028d3bb32"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/objective/utils.py",
+      "bytes": 6182,
+      "sha256": "f56a762711031674ea97ce8cecba3235aeee3d243ed92029720cc3f47b3b8515"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/__init__.py",
+      "bytes": 736,
+      "sha256": "7c66568c620517d21f346eac3f767c09f6ec90835387dd12654ef5183a7f1bbe"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/base.py",
+      "bytes": 21533,
+      "sha256": "e86073c63f02f0b6c79a0938cbc6300b450474e35244aef7468a9bfe3479c6ec"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/gradients/__init__.py",
+      "bytes": 364,
+      "sha256": "f28a9b4013921c2d41f10ea08e3df419f78f59f477a376c64fe2867527f47c3e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/gradients/methods.py",
+      "bytes": 16570,
+      "sha256": "fdb0eb572f054de06ed7ee2742902b73412af0b5b09621201433cdc55370b6b5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/helpers.py",
+      "bytes": 5851,
+      "sha256": "3a4bdcd027de35543124c0f3f2f5cde65b7f53cc62b26e473db78d879bfc58d7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/optax_loop.py",
+      "bytes": 2925,
+      "sha256": "5c6cc5ce1fab38dddc5e097ffe9893d8b7494204303ca389da012545477ca215"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/solvers.py",
+      "bytes": 9450,
+      "sha256": "c75f377d747c8cd8e7053d393da9ecdc2d17961957a8639247b125c6ec574153"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/sources/src/optimization/steps.py",
+      "bytes": 2538,
+      "sha256": "7e687ee5a5733842c6f28417eea892fec2a1938487e3c0819c4c4504ad3998a3"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/summary.csv",
+      "bytes": 14034,
+      "sha256": "332a636dc93aeebeaa7c7414906c41cb4dd08ab270180f7a99550b9026a72571"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke/summary.json",
+      "bytes": 57789,
+      "sha256": "114fc86624eac0037dd3f45b6edfb0844f2f0f51c72e3331153df8d1459acac0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/pipeline-smoke-manifest.json",
+      "bytes": 1325,
+      "sha256": "9c70a641e4387a4ec02fcb8a086baeffd9963d907f2ae0be2a0e13722eef850e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/EXPERIMENT.md",
+      "bytes": 4164,
+      "sha256": "f674b7bc96e2a06169fbfafb6a19d80b1b7fb6b92950bc7b4fb3239ef5cfd69a"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/contract.json",
+      "bytes": 13939,
+      "sha256": "4e87ec0a78618d1e2f81caa255dbd16ba62318ce7473503c2176932025352a06"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/design.json",
+      "bytes": 4973,
+      "sha256": "73f199e63e68fe31ee8b3bcbacf299c1fc418c654201bf3a7a25fb68c0db2538"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/geometry.npz",
+      "bytes": 195421,
+      "sha256": "9740fd1441bec793c8ab67f462fcc79c7a25bd7320a3b17188f664d08ac3a633"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/inputs.npz",
+      "bytes": 392557,
+      "sha256": "03a5bf8d32d4137ea3a9e93cf23c25dfda0f4f4eced2c621ba5b3b5b09ce6901"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/prepare.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/reference.json",
+      "bytes": 993,
+      "sha256": "aec86ddd52d77177ffafcd0e463b218991d9abff2811681f225d1c2b67aa6b34"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/repetitions/rep-000.json",
+      "bytes": 54787,
+      "sha256": "c4f6d015204abc5911ca7e0b6e2bbf70bd860d12a714ae12019632672296571e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/repetitions/rep-000.npz",
+      "bytes": 706949,
+      "sha256": "05957f55a6050e0c131a4a193fd915e9c41e97e0e050757614316b4920e6ce51"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/resolved_config.json",
+      "bytes": 1345,
+      "sha256": "f89431044478a7dae30bebde66f6247c327e68993ef8e629240e08d7c35ae4f7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/MATH.md",
+      "bytes": 131023,
+      "sha256": "9173d4f8924140d0b30d6732a50853ffcee5f26f8289c49535bdf5f629d421f9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/envelopes/contextual_polynomial.py",
+      "bytes": 13471,
+      "sha256": "85d829982d29cf9a8a96ae15a87678fce635beb4ddb58d0d61f9953784c55dd0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/envelopes/contextual_study.py",
+      "bytes": 18149,
+      "sha256": "b24fe1659cd761d439732ecfe9863e6ca71c3189494728fe6bd638e282dacb61"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/envelopes/feature_wild.py",
+      "bytes": 4710,
+      "sha256": "81c903f5804817c4f8c0b9602aed49d79320d1e00e2e1bcdf0951c7479c96ce8"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/envelopes/quadratic.py",
+      "bytes": 9559,
+      "sha256": "9857d9f33e2e65546dd5631ed9f99da10560b8a1790fdf24ec9a3c8352abe974"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/offline_bootstrap_math.py",
+      "bytes": 9261,
+      "sha256": "bed975dca6cf83b7d6031d8b0feec98408eb30beb62d20ce2627e6d9fc959115"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/policy_utils.py",
+      "bytes": 2634,
+      "sha256": "654566b7f6070e777a4781af0300f04f477ce06ee62daf5db04aea92bcc489f0"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/provenance.py",
+      "bytes": 5612,
+      "sha256": "19fd43be9abf783b91a65ad8b9a56935956602fbf2036f0d94f7578cda6663df"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/results.py",
+      "bytes": 3428,
+      "sha256": "acf5c8046df6a9dfcac7d32eb0d6b2d606a065d6699769c968d9a383556ef14e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/experiments/seeds/streams.py",
+      "bytes": 6167,
+      "sha256": "04ca16b7fdc11a19a72f0221bb227fcbfbc70e247cbc9b0c9a6fcf386967c52b"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/objective/base.py",
+      "bytes": 2330,
+      "sha256": "b1b64ab71ed33fd70618bf5f40218a5d2c48f6650f0821178177ca0028d3bb32"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/objective/utils.py",
+      "bytes": 6182,
+      "sha256": "f56a762711031674ea97ce8cecba3235aeee3d243ed92029720cc3f47b3b8515"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/__init__.py",
+      "bytes": 736,
+      "sha256": "7c66568c620517d21f346eac3f767c09f6ec90835387dd12654ef5183a7f1bbe"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/base.py",
+      "bytes": 21533,
+      "sha256": "e86073c63f02f0b6c79a0938cbc6300b450474e35244aef7468a9bfe3479c6ec"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/gradients/__init__.py",
+      "bytes": 364,
+      "sha256": "f28a9b4013921c2d41f10ea08e3df419f78f59f477a376c64fe2867527f47c3e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/gradients/methods.py",
+      "bytes": 16570,
+      "sha256": "fdb0eb572f054de06ed7ee2742902b73412af0b5b09621201433cdc55370b6b5"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/helpers.py",
+      "bytes": 5851,
+      "sha256": "3a4bdcd027de35543124c0f3f2f5cde65b7f53cc62b26e473db78d879bfc58d7"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/optax_loop.py",
+      "bytes": 2925,
+      "sha256": "5c6cc5ce1fab38dddc5e097ffe9893d8b7494204303ca389da012545477ca215"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/solvers.py",
+      "bytes": 9450,
+      "sha256": "c75f377d747c8cd8e7053d393da9ecdc2d17961957a8639247b125c6ec574153"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/synthetic-manuscript-weighting/sources/src/optimization/steps.py",
+      "bytes": 2538,
+      "sha256": "7e687ee5a5733842c6f28417eea892fec2a1938487e3c0819c4c4504ad3998a3"
+    }
+  ],
+  "current_deliverables": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting",
+  "relocation_indices": [
+    "synthetic_manuscript_preparation_20261202.json",
+    "synthetic_manuscript_display_20261202.json"
+  ]
+}

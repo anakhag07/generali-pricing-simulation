@@ -60,6 +60,19 @@ instead of creating temporary package directories; see `AGENTS.md`.
 
 ### Residual-heteroskedastic studies
 
+The first December 2 synthetic manuscript round runs the correctly specified
+three-context total-degree model with matched OLS/full-design WLS, variance-matched
+noise, independent fixed evaluation contexts, continuous polynomial coverage,
+and repository first-order optimization. Use
+`python scripts/run_experiment_manifest.py manifests/synthetic-manuscript-weighting.json`;
+see [the fixed first-round protocol](docs/synthetic_manuscript.md). It extends
+the existing polynomial study and preserves previous experiments.
+The 200-repetition weighting round is complete in the shared
+`results/synthetic-manuscript-weighting/` folder, with `RESULTS.txt`, paired
+intervals, eight vector figures and an independent saved-output audit.
+Numerical reproduction uses pinned commit `b189dd7` and the recorded compute-node
+source paths; see the protocol's execution notes before replaying.
+
 For the fixed synthetic quartic residual versus additive action degrees 1–6,
 use `manifests/synthetic-polynomial-residual-degree4.json` through
 `scripts/run_experiment_manifest.py`. It uses asymmetric coefficient-ellipsoid
@@ -158,6 +171,21 @@ horizontal axis with separate vertical scales. The current thesis note is
 `chapters/10-21-update.tex`. Both output destinations accept the same CLI overrides.
 
 ### Generali residual diagnostics
+
+The manuscript naive-policy revision uses the two supplied `calibration-xgb`
+models and the unchanged-byte `dataset-calibration-split.csv` alias. It selects
+only labeled held-out rows. From this checkout, use the existing diagnostic
+entry point with `--naive-optimization scratch/generali_naive_optimization.json`,
+`--naive-stage prepare|optimize|report`, and
+`--output-dir ../../results/manuscript-generali-results/naive-optimization`.
+The optimize stage supports `--launch slurm`; report replays saved arrays without
+model evaluation or optimization. The seven PDF figures include context means,
+optimized/historical action distributions, sensitivity groups and representative
+customers, and a logged-policy sanity check. See MATH section 6 and the sibling
+thesis's `appendices/experimental-details.tex` for definitions. The confirmed
+configuration excludes the policy ID shared with training, retaining 4,999
+contexts, and preserves the exact historical-model acceptance floor.
+
 
 The supplied held-out OLS revision uses only 4,999 held-out rows, continuous
 bounded-action wild calibration and paired constrained Stein policies. See

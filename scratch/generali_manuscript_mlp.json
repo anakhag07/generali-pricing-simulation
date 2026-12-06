@@ -1,0 +1,20 @@
+{
+  "family": "glm-spline-profit-dispersion",
+  "revision": "manuscript-frozen-mlp-ols-wls",
+  "baseline": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization",
+  "mlp": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/residual-basis-study-trimmed/mlp/spline_xgb/band.npz",
+  "historical_fit": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/wild-linear-20261026/fit_state.npz",
+  "optimization_rows": 20000,
+  "cohort_seed": 20261202,
+  "kappa": 1.5,
+  "bootstrap": {"count": 1999, "delta": 0.05, "calibration": "coefficient_ellipsoid"},
+  "action_bounds": [-0.1, 0.2],
+  "initial_action": 0.08,
+  "seed_root": 20261201,
+  "optimizer": {
+    "algorithm": "trust-constr", "estimator": "stein_difference",
+    "perturbation_space": "u", "sigma": 0.01, "n_grad_samples": 50,
+    "max_steps": 300, "grad_norm_tol": 0.000001, "initial_constr_penalty": 1.0
+  },
+  "slurm": {"partition": "mit_normal", "time_limit": "00:40:00", "cpus_per_task": 2, "mem": "8G"}
+}

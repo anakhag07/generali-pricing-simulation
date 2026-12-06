@@ -1,5 +1,43 @@
 # Generali residual-basis comparison
 
+## Saved feature maps used by the November 2 diagnostics
+
+The exact learned spline/XGBoost residual map is in shared
+`results/glm-spline-profit-dispersion/residual-basis-study-trimmed/mlp/spline_xgb/band.npz`.
+Its SHA-256 is `07ab7c21b511f377f7bc839d309df2b852b19a3652763414a47b01a79900bae7`,
+matching `mlp-action-diagnostics/provenance.json`. This is the trimmed study
+used by the November 2 figures, rather than the earlier untrimmed MLP.
+
+The map has 17 outputs: an intercept and 16 frozen features from two 16-unit
+tanh layers. The artifact contains `w1`, `b1`, `w2`, `b2`, `input_mean`,
+`input_scale`, `feature_mean`, and `feature_scale`, as well as the fitted beta
+and band state. The separate `network.npz` retains the training checkpoint,
+including the temporary head; use `band.npz` to restore the actual frozen map.
+`_Basis.restore(state).evaluate(inputs)` in `scratch/generali_residual_basis_study.py`
+restores the feature map without fitting. Inputs have 12 columns: the 11
+**already transformed** numeric coordinates from the historical GLM acceptance
+preprocessor, followed by action. Their order is saved in
+`wild-linear-20261026/fit_state.npz` (`feature_names[1:-1]`, then action);
+`X` and `actions` there retain the original coordinates. For new rows, preserve
+the upstream artifact transform in `scratch/generali_residual_wild.py::_inputs`
+before applying the saved input and output normalization. Raw CSV columns are
+not interchangeable with those transformed coordinates.
+
+The sigmoid policy uses a separate context-only map: intercept plus 19
+standardized/whitened artifact features. Its `theta` and `preprocessor_*` arrays
+are in the same directory's `policy.npz`; preprocessing metadata is in
+`wild-policy/provenance.json`, under `references.spline_xgb.policy_preprocessor`.
+The MLP map also depends on action and is not this sigmoid-policy feature map.
+
+The old source worktree was archived during December 1 cleanup. Its exact source
+is in `scratch-results/worktree-cleanup-20261201/sources/feature-generali-residual-bases-trimmed.tar.gz`;
+the cleanup index records restoration paths. The archived source hash matches
+the original contract. The current MLP evaluator was checked against that
+archived class on 100 saved contexts, at logged prices and four fixed prices,
+with exact feature and action-derivative equality. These are historical maps
+learned on the earlier cohort, not representations fitted for the current
+calibration-only manuscript experiments.
+
 ## Action-power continuation (2026-10-28)
 
 The user requested the nested maps `(1,z,a)`, `(1,z,a,a^2)` and

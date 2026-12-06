@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "archive": {
+        "bytes": 20073,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/context_average_optimized.pdf",
+        "sha256": "1d828de7c96656c089e4d281f955327b3a41c4e5dc3aae32ba4a9c745aacc451"
+      },
+      "source": {
+        "bytes": 20073,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/context_average_optimized.pdf",
+        "sha256": "1d828de7c96656c089e4d281f955327b3a41c4e5dc3aae32ba4a9c745aacc451"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 21119,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/context_average_vs_historical.pdf",
+        "sha256": "a9c7d981aa56881fd2885242c303819409a3e8b2e2b7718229727319d6b77980"
+      },
+      "source": {
+        "bytes": 21119,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/context_average_vs_historical.pdf",
+        "sha256": "a9c7d981aa56881fd2885242c303819409a3e8b2e2b7718229727319d6b77980"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 26408,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/elasticity_groups_optimized.pdf",
+        "sha256": "a44f50174584b8b28f2ff37795fbfc03eeb645c462b1938c140e5c2d1b639d0e"
+      },
+      "source": {
+        "bytes": 26408,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/elasticity_groups_optimized.pdf",
+        "sha256": "a44f50174584b8b28f2ff37795fbfc03eeb645c462b1938c140e5c2d1b639d0e"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 28459,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/elasticity_groups_vs_historical.pdf",
+        "sha256": "10f25126ab493b2c061cddc2dfe9142b073bcbd7dc1e4f4385f8c294b43c5a07"
+      },
+      "source": {
+        "bytes": 28459,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/elasticity_groups_vs_historical.pdf",
+        "sha256": "10f25126ab493b2c061cddc2dfe9142b073bcbd7dc1e4f4385f8c294b43c5a07"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 19612,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/historical_policy_sanity_check.pdf",
+        "sha256": "cc500397e9d1299496850b9d34c2b4fa40507f3561278103fe13200e4fdf998d"
+      },
+      "source": {
+        "bytes": 19612,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/historical_policy_sanity_check.pdf",
+        "sha256": "cc500397e9d1299496850b9d34c2b4fa40507f3561278103fe13200e4fdf998d"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 21721,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/representative_customers_optimized.pdf",
+        "sha256": "9563fb377f46b9d4efb15bdb41e130f09df9ae226253dda9b7f2c51ff1d4bf40"
+      },
+      "source": {
+        "bytes": 21721,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/representative_customers_optimized.pdf",
+        "sha256": "9563fb377f46b9d4efb15bdb41e130f09df9ae226253dda9b7f2c51ff1d4bf40"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 23095,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/representative_customers_vs_historical.pdf",
+        "sha256": "c6229e4d2c36e77855ac9707d076c07415c603affadab89c155bae99ea0033ee"
+      },
+      "source": {
+        "bytes": 23095,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/representative_customers_vs_historical.pdf",
+        "sha256": "c6229e4d2c36e77855ac9707d076c07415c603affadab89c155bae99ea0033ee"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 4861,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/initial-marker-overlay/report_provenance.json",
+        "sha256": "561b3e131b06e3e2a6ee3eb7476804927dce94904aec938844ffea8eebf1b35d"
+      },
+      "source": {
+        "bytes": 4861,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/report_provenance.json",
+        "sha256": "561b3e131b06e3e2a6ee3eb7476804927dce94904aec938844ffea8eebf1b35d"
+      }
+    }
+  ],
+  "reason": "Keep nearly coincident historical/optimized customer markers visible; numerical outputs unchanged."
+}

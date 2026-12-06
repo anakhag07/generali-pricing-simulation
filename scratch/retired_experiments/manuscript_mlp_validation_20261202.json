@@ -1,0 +1,83 @@
+{
+  "reason": "Archive completed timing pilots and the synthetic development smoke; production optimization directories remain active and unchanged.",
+  "relocations": [
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/planted_logistic_base__20261201_225904",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/wild-bootstrap-mlp-validation-20261202/synthetic-smoke",
+      "files": [
+        {
+          "relative": "plots/optimization/steps.csv",
+          "sha256": "810c3e2146bd9a88b628893663c1169897a1bd7c61bd59aedd839a79756674ff",
+          "bytes": 389
+        },
+        {
+          "relative": "summary.json",
+          "sha256": "0c9d8705df17c896e4451e9b4f5d8c91cb09a567c678ed34679c8feedec60fad",
+          "bytes": 4329
+        }
+      ]
+    },
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/wild-bootstrap-mlp/ols/pilot",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/wild-bootstrap-mlp-validation-20261202/ols-timing-pilot",
+      "files": [
+        {
+          "relative": "solver_final.json",
+          "sha256": "f6c6bded62a6cd8df360a2d29d4cc1869ce63d5c7a84332a5c8c2e9685376476",
+          "bytes": 373
+        },
+        {
+          "relative": "solver_options.json",
+          "sha256": "108d12a8917a7b8fe988339cbe177625ff1c1d1ec6163cd081127546471ab339",
+          "bytes": 266
+        },
+        {
+          "relative": "solver_trace.jsonl",
+          "sha256": "c7d66503e6d95784a05651dc24317f2d3c8022fc7d51d28bd064f4224a328cfa",
+          "bytes": 1183
+        },
+        {
+          "relative": "summary.json",
+          "sha256": "404af62c16ae65d474a7191b51903d0ffc66a8bbcb6ad6b00a27005bbebd8d3d",
+          "bytes": 438
+        },
+        {
+          "relative": "trace.jsonl",
+          "sha256": "e004a437537bda5d768d45a1c52983a013f3f702a404f0e80e430325ca299b6f",
+          "bytes": 5908
+        }
+      ]
+    },
+    {
+      "original": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/wild-bootstrap-mlp/wls-kappa-1.5/pilot",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/wild-bootstrap-mlp-validation-20261202/wls-timing-pilot",
+      "files": [
+        {
+          "relative": "solver_final.json",
+          "sha256": "8a84d0469799b42a5eadbdb9e0867852101cef7b2c923f1cd19dc6ea275de986",
+          "bytes": 369
+        },
+        {
+          "relative": "solver_options.json",
+          "sha256": "108d12a8917a7b8fe988339cbe177625ff1c1d1ec6163cd081127546471ab339",
+          "bytes": 266
+        },
+        {
+          "relative": "solver_trace.jsonl",
+          "sha256": "cf039ceac49b61513997bb6f1516e38c694aa22021809b2a83f3f923b42badc7",
+          "bytes": 1185
+        },
+        {
+          "relative": "summary.json",
+          "sha256": "ef568c1f762742966098be80b9faf4610d57f05b15753fc7d1fbf86d23613c2b",
+          "bytes": 434
+        },
+        {
+          "relative": "trace.jsonl",
+          "sha256": "702cf04790ca537a1e4942891bca0394fadfd93247afbb2c8b5c4583612c2097",
+          "bytes": 5593
+        }
+      ]
+    }
+  ]
+}

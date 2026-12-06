@@ -1,5 +1,38 @@
 # Agent Instructions
 
+The December 2 synthetic counterpart is `manifests/synthetic-manuscript-weighting.json`,
+using the existing wild-envelope/polynomial manifest family with
+`protocol: thesis_contextual`. `contextual_polynomial.py` owns affine-equivalent
+total-degree features, actual continuous function-coverage checks and unrestricted
+repository first-order endpoints; `contextual_study.py` owns immutable inputs,
+paired repetitions and launch; `contextual_reporting.py` only replays saved data.
+Keep calibration and evaluation contexts independent and fixed. Do not use the
+coefficient-containment event as measured coverage. The numerical reference uses
+quadratic tail bounds and polynomial sign checks; algebraic candidates may only
+initialize additional repository solves, never become reported actions directly.
+First-round scope is degree 3, n=1000, c=0, 5% tails, 200 contexts/repetitions,
+B=999 and all requested kappa/noise comparisons. See MATH §7.24b and
+`docs/synthetic_manuscript.md`; later sweeps and semi-synthetic work are deferred.
+Only the 12-01 experiment chapter and experiment appendix are authorized thesis
+targets for this round. Preserve the original Generali outputs and source checkout.
+
+The weighting round completed all 200 repetitions under numerical commit
+`b189dd7`; shared deliverables are `results/synthetic-manuscript-weighting/`.
+`scratch/submit_synthetic_manuscript.sh` delegates to the normal manifest runner;
+prepare and run on compute nodes consistently because `/home` versus
+`/orcd/home/002` aliases are part of immutable source identity. The failed
+login-node preparation produced no repetitions and is indexed in
+`scratch/retired_experiments/synthetic_manuscript_preparation_20261202.json`.
+`scratch/verify_synthetic_manuscript.py` audits saved hashes, coverage witnesses,
+global gaps, quadrature and vector PDFs without fitting or selecting actions.
+Display-only revisions are indexed in `synthetic_manuscript_display_20261202.json`.
+`synthetic_manuscript_validation_20261202.json` inventories retained smoke,
+demo, preparation and display diagnostics with their checksums.
+Later MATH spelling fixes are documentation changes: restore the pinned numerical
+sources for numerical replay rather than rewriting the completed contract.
+The result folder retains `RESULTS.txt`, `verification.json`, `execution.json`,
+Slurm accounting and thesis-figure hashes. Reporting replay uses saved arrays.
+
 ## Shared agent environment
 
 Use `simulation_env` for all Python agent work, including tests, demos, analysis,
@@ -11,6 +44,134 @@ do not use per-task `/tmp` package directories or silently fall back to base.
 The user authorizes routine required-tool installation in this environment;
 request only platform-required sandbox escalation, not repeated user permission.
 Agent/development tools are separate from application runtime dependencies.
+
+New manuscript Generali experiments use the supplied `calibration-xgb` pair
+and `src/data/dataset-calibration-split.csv`, an unchanged-byte alias of
+`df_raw_single_year_with_predictions_tp_split.csv`. The original revision selects
+only `split=held_out`; its completed cohorts remain unchanged. The user's later
+training-covariate experiment is an explicit exception described below. Preserve historical
+datasets, model registries, and completed contracts. The manuscript result root
+is shared `results/manuscript-generali-results/`; naive policy figures live in
+`naive-optimization/`. The existing residual entry point now accepts
+`--naive-optimization scratch/generali_naive_optimization.json --naive-stage
+prepare|optimize|report`. Its companion adapter uses repository action-space
+Stein difference, exact supplied-tree queries, and a bounded sigmoid policy.
+The report only replays saved arrays. Elasticity labels mean finite-scale
+acceptance sensitivity; ordinary derivatives of trees cannot rank customers.
+Historical action tails remain in all metrics and histogram denominators.
+The user confirmed the 4,999-context strict training-ID exclusion and exact
+historical-model acceptance floor. The initial policy is the inherited 8% rule;
+objective and constraint use independently seeded action-space Stein gradients,
+sigma .05, m=50, and a 1,000-iteration trust-constr budget.
+Experimental details belong in the sibling thesis's
+`appendices/experimental-details.tex`. Keep that appendix synchronized with the
+resolved experiment contract and actual solver status.
+The completed naive run uses numerical commit `51461b5` and Slurm job 31242169.
+Its 256-iteration endpoint is independently feasible (acceptance .8841017909
+against .8837987691), with nominal profit 117.3507473 versus historical-model
+116.3741748. Termination was xtol, optimality .33793: do not claim gradient
+convergence or a global optimum. Later source changes only fix MATH rendering
+syntax, report marker layering, and insertion of exact saved price-query points
+into representative display curves; the saved numerical source snapshot remains
+immutable. Preparation/marker archives are indexed by
+`scratch/retired_experiments/manuscript_naive_*_20261201.json`.
+For manuscript presentation, follow the original conference slideshow:
+historical prices gray (`#737373`), optimized prices maroon (`#86002d`),
+filled histograms and rectangular landscape figures. This is the user-confirmed
+reference, not the later diagnostic deck's blue/green policy palette.
+The context-average figures place profit and action distribution side by side.
+Style replays must retain the original cohort, histogram denominators, policy,
+numerical contracts and source snapshots; archive prior report artifacts first.
+The smaller-sigma pilot uses `scratch/generali_naive_optimization_pilot.json`
+with the same entry point and `--naive-stage prepare-pilot|pilot|report-pilot`.
+Its results live under `naive-optimization/stein-perturbation-pilot/`.
+It references the exact baseline prepared arrays and model records, uses sigma
+.01/.005/.001, m=50 and 300 iterations, with unchanged seeds and acceptance floor.
+An observation-only minimizer wrapper records trust-constr callback diagnostics
+without extra model/gradient calls or changes to the repository solver.
+The inherited xtol and barrier_tol are 1e-8; gtol remains 1e-6.
+Report trust-region contraction separately from gradient convergence; baseline
+radius history was not recorded. Never rewrite the original numerical contract.
+The completed pilot (source b622eac; Slurm array 31249738) retained feasible
+endpoints at all three scales. Sigma .01/.001 reached 300 iterations, with
+profits 119.032245/119.001337 and optimalities .41845/.31344. Sigma .005
+terminated on xtol at 277 iterations, profit 119.146206, acceptance .883811895,
+radius 2.84e-9, optimality .15517. None met gtol; preserve these as pilot
+comparisons without replacing the baseline or claiming gradient convergence.
+Pilot trace readers must use Python JSON parsing: saved RNG states include
+128-bit integers rejected by pandas' JSON reader. The failed collector log is
+indexed in `scratch/retired_experiments/manuscript_stein_pilot_collector_20261201.json`;
+the corrected report replays completed artifacts without rerunning optimization.
+The pilot manifest also supports `--naive-stage policy-distributions`, replaying
+the baseline and all pilot actions into `stein-perturbation-pilot/policy-distributions/`.
+Both PDFs share one-percentage-point bins and axes; historical overlays retain
+all logged tails in their denominator. CSVs distinguish marginal histogram/Wasserstein
+comparisons from paired customer-price changes. This stage never optimizes.
+`--naive-stage elasticity-distributions` reuses the same reporter with the exact
+saved low/medium/high sensitivity groups (1,667/1,666/1,666 contexts), held fixed
+across all perturbation scales. Outputs live in the pilot's `elasticity-distributions/`
+folder: two landscape PDFs with groups as rows and scales as columns, plus group
+statistics and histogram coordinates. No derivatives, models or policies are refitted.
+
+The user explicitly authorized training-distribution covariates for a separate
+optimization study, reserving calibration rows for later band calibration.
+Use `scratch/generali_naive_training_covariates.json` with the existing naive
+entry point and prepare/optimize/report stages. Results live in
+`naive-optimization/training-covariates/`. Select 530,092 labeled train rows,
+excluding the one training record sharing a held-out policy ID. Read no outcome
+or OOF columns; only training covariates and logged training prices enter the
+analysis. Held-out IDs are read solely for separation. Supplied models stay
+fixed; whitening and the historical predicted-acceptance floor use this training
+cohort. Both sigmas .05/.005 use m=50, 300 steps, and the original named seeds.
+The action-interval cache evaluates every original tree split interval exactly,
+casts query actions to the same float32 representation, and retains unclipped
+Gaussian probes. It changes evaluation cost, not the model or repository optimizer.
+Validate native/cache equality, including split boundaries and Stein trajectories.
+Do not interpret cohort changes as a controlled sample-size-only experiment.
+This study explicitly selects `mit_preemptable` with a 30-minute preparation
+reservation. Its unstarted normal-queue submission was cancelled and archived
+in `scratch/retired_experiments/manuscript_training_preparation_queue_20261202.json`.
+Never overwrite a preempted numerical attempt; preserve and archive its diagnostics
+before restarting with fresh copies of the original seed streams.
+Legacy calibration-XGB pickles cannot use sklearn `set_params` in the current
+environment because newer constructor attributes are absent. Set native booster
+`nthread` and the wrapper's `n_jobs` directly; 1,000-row predictions were exactly
+unchanged. The preparation failure occurred before data loading and is archived
+in `scratch/retired_experiments/manuscript_training_preparation_threads_20261202.json`.
+`scratch/verify_generali_training_results.py RESULTS` checks the completed study's
+hashes, cohort separation, means, histogram coordinates and vector PDFs. Its
+cross-cohort CSV replays earlier saved held-out policies; it never evaluates a
+new policy on reserved calibration covariates.
+After Slurm preempted sigma=.05 at iteration 216, the user requested only the
+sigma=.005 report, then explicitly stopped its optimizer at saved iteration 283.
+`scratch/plot_generali_training_single.py RESULTS`
+replays that saved repository iterate into `sigma-0.005/summary/`, with seven
+vector PDFs and coordinate/metric tables. `--after-job JOBID` schedules this
+report through the shared Slurm helper. The immutable numerical adapter and
+contracts are unchanged. Collectors 31277258 and 31271517 were cancelled.
+`scratch/replay_generali_stopped_policy.py VARIANT` reconstructs only the last
+saved theta into `stopped-policy/`, checks full-cohort native/cache equality,
+and records user-stopped status without restarting optimization. Raw .005
+diagnostics are archived with exact checksums in
+`scratch/retired_experiments/manuscript_training_sigma005_user_stop_20261202.json`.
+Incomplete .05 diagnostics and exact
+relocation hashes are indexed in
+`scratch/retired_experiments/manuscript_training_sigma005_only_20261202.json`.
+Use the single-policy reporter's validation for this scoped report; the earlier
+two-policy verifier intentionally requires two completed runs.
+`scratch/plot_generali_naive_chapter.py VARIANT THESIS` replays the saved
+held-out sigma=.01 policy into three chapter figures: combined mean-profit and
+pricing distributions, representative acceptance/profit curves, and elasticity
+group distributions. Outputs and provenance live in the variant's
+`chapter-figures/`; exact PDF copies live in the thesis's
+`figures/12-01-generali-experiments/`. No fitting or model queries occur. Label
+this 4,999-row illustration separately from the planned 20,000 training-covariate
+OLS/WLS comparison. The user selected the saved November 2 MLP for that later
+comparison and narrowed WLS to kappa=1.5, requesting reuse without additional
+representation-separation checks; do not claim those checks were performed.
+Wide presentation exports were replaced by figures sized for thesis readability;
+the numerical tables are byte-identical. The original exports and thesis copies
+are indexed in `scratch/retired_experiments/manuscript_naive_chapter_readability_20261202.json`.
 
 The 2026-12-01 integration stack starts with calibration/held-out support,
 then weighted-bootstrap support, then interaction bases. New thesis experiments
@@ -2052,7 +2213,7 @@ Regenerate docs when public API changes.
 
 ```bash
 conda activate simulation_env
-pdoc --math src/objective src/optimization src/experiments src/data src/reporting src/experiments/envelopes/feature_wild.py -o docs
+pdoc --math src/objective src/optimization src/experiments src/data src/reporting src/experiments/envelopes/feature_wild.py src/experiments/envelopes/contextual_polynomial.py src/experiments/envelopes/contextual_study.py src/experiments/envelopes/contextual_reporting.py -o docs
 ```
 
 Run this command whenever docstrings are added, updated, or removed in any
@@ -2060,6 +2221,7 @@ public class or function under `src/`. The command regenerates HTML for all
 modules at once so cross-module links stay consistent.
 Include `feature_wild.py` explicitly: its re-exported symbols alone do not
 regenerate the standalone module page through the package's `__all__`.
+The three contextual modules are also explicit standalone documentation targets.
 
 Major classes and methods MUST have docstrings that render via pdoc:
 - Objective classes (`FixedRegressionObjective`, `PlantedLogisticObjective`, `ModelBasedObjective`)
@@ -2158,3 +2320,25 @@ pytest -q
   sees `/home/...`; use the recorded prefix for imports and result paths when
   replaying the collector. Identical hashes with different path aliases are
   not a reason to force-overwrite completed repetitions.
+
+The manuscript OLS/WLS MLP comparison uses the existing residual entry point's
+`--manuscript-mlp scratch/generali_manuscript_mlp.json --manuscript-mlp-stage`
+`prepare|pilot|optimize|evaluate|report`. Its companion adapter calibrates on the
+4,999 eligible held-out rows and selects the same deterministic 20,000 training
+covariates for OLS and WLS (kappa=1.5). Use the frozen November 2 MLP and its
+original GLM input transform; the user explicitly waived additional checks of
+representation-training/calibration separation. Use full-design leverage
+weights, not the historical trusted-subset helper. Calibration reuses the saved
+coefficient-ellipsoid bootstrap construction, distinct from exact action-supremum
+calibration; document this distinction and unknown real-data coverage. Results
+live in `results/manuscript-generali-results/wild-bootstrap-mlp/`. Source snapshots
+are immutable after prepare; reports replay arrays without refitting or solving.
+See MATH §7.24a and `tests/scripts/test_generali_manuscript_mlp.py`.
+The completed MLP comparison uses numerical commit `650d062` and Slurm array
+31283104. OLS/WLS terminate on xtol at 204/197 iterations, both feasible but
+not gradient-converged. `scratch/plot_generali_manuscript_mlp.py` replays four
+vector thesis figures and coordinate/metric CSVs; it does not refit or optimize.
+Timing pilots and the CPU smoke are archived with checksums in
+`scratch/retired_experiments/manuscript_mlp_validation_20261202.json`.
+The current result's `verification.json` records 82 focused tests, replay checks,
+and thesis validation. The scheduler-only queue adjustment is in `execution.json`.

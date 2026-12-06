@@ -515,6 +515,77 @@ objective but never selects a reported optimum.
 Sources: `src/reporting/profit_dispersion.py`, `src/reporting/real_data.py`,
 `src/data/coverage.py`, `src/objective/gridded.py`.
 
+### Manuscript calibration-XGB naive policy
+
+The `--naive-optimization` revision uses only rows labeled `held_out` in
+`dataset-calibration-split.csv`, optionally excluding IDs present in `train`.
+It evaluates the two frozen `calibration-xgb` models directly, without fitting
+an acceptance model, loss model, residual model, or uncertainty band. With
+baseline premium $P_i$, predicted loss $\widehat L_i$, and acceptance
+$\widehat q_i(u)$, its objective and policy are
+
+$$
+\widehat f_i(u)=\widehat q_i(u)((1+u)P_i-\widehat L_i),\qquad
+\pi_\theta(x_i)=-0.1+0.3\,\mathrm{sigmoid}(\theta^\top[1,z_i]),\qquad
+\min_\theta-\frac{1}{n}\sum_i\widehat f_i(\pi_\theta(x_i)).
+$$
+
+Here $z_i$ uses the supplied artifact's context transform followed by
+held-out-only standardization and whitening, with covariance eigenvalues
+floored at $10^{-6}$ and no PCA truncation. If enabled, the acceptance constraint
+uses the exact frozen-model historical mean, $n^{-1}\sum_i\widehat q_i(U_i)$.
+Both objective and constraint Jacobians use repository scalar-action
+Stein difference (section 8), with independent Gaussian streams and exact
+sigmoid policy Jacobians. Policy outputs are bounded; Gaussian model probes
+are not clipped or truncated and use the original trees at every queried action.
+The numerical objective and constraint values remain unsmoothed; a smoothed
+gradient surrogate is not a global or stationary-point certificate for trees.
+
+The explicitly authorized `training_covariates` revision instead optimizes over
+labeled training covariates, excluding policy IDs present in the reserved
+held-out split. It loads no observed outcomes or OOF columns. The supplied
+predictors remain fixed; policy whitening and the historical predicted-acceptance
+floor are computed on the training cohort. The original held-out contracts are
+unchanged. Two sigmas, .05 and .005, share the same 300-step budget and m=50.
+
+For fixed covariates, tree acceptance is constant between consecutive native
+action split thresholds. Let the distinct float32 thresholds be $t_1<\cdots<t_K$
+and let $a_{32}$ be the same float32 action passed to XGBoost. Cache the original
+model probability $Q_{ki}$ for each interval and context. Then evaluate
+
+$$
+k(a)=\sum_{j=1}^K \mathbf{1}[a_{32}\geq t_j],\qquad
+\widehat q_i(a)=Q_{k(a),i},\qquad
+\widehat f_i(a)=Q_{k(a),i}((1+a)P_i-\widehat L_i).
+$$
+
+The native tree comparator is strict on the left, so equality enters the right
+interval. Include both outer intervals; do not clip perturbations to policy
+bounds. Cache probabilities by calling the supplied model, preserving its
+floating-point tree aggregation and link function. Profit arithmetic uses the
+original float64 action as before. This is exact model memoization, not a fitted
+surrogate or an optimization grid. Validate values at and adjacent to thresholds
+and equality of repository Stein gradients/optimizer trajectories.
+
+At the common reference $u_0=\mathrm{median}_i U_i$, descriptive sensitivity is
+$d_i=[\widehat q_i(u_0+h)-\widehat q_i(u_0-h)]/(2h)$ with $h=0.01$.
+Sort $|d_i|$ stably by source-row order and split into equal-count tertiles;
+the middle-ranked row represents each group. This is finite-scale acceptance
+sensitivity, not a classical derivative of the stepwise trees or dimensionless
+elasticity. It never selects an optimizer action.
+
+Curves average individual predictions at each common price; policy performance
+averages predictions at the individual policy prices and is a horizontal
+reference, not the value of the common-price curve at the mean policy action.
+Historical observed profit uses $(1-c_i)((1+U_i)P_i-L_i)$ only at the logged
+price. Historical actions outside the policy interval are retained in all
+metrics. Histogram density divides by the full cohort size and bin width,
+so a cropped historical display need not integrate to one. No counterfactual
+outcomes, fresh policy-test scores, or global optima are claimed.
+
+Sources: `scratch/generali_naive_optimization.py`,
+`scratch/generali_naive_optimization.json`.
+
 ## 7. Uncertainty and Lower Bounds
 
 For finite policy class $\Pi$, simultaneous error widths $\mathcal{E}^{\pi}$ give
@@ -2518,3 +2589,68 @@ the precedence in Section 1 and update this document.
 
 The implementation and tests above are authoritative. This file is the single
 mathematical reference for maintainers, not a second implementation.
+
+### 7.24b Contextual synthetic manuscript protocol
+
+Use $x\sim N(0,I_3)$, $\mu=.1+.2x_1-.15x_2+.1x_3$,
+$b=.8+.15x_1+.1x_2x_3$, $r=a-\mu$, $f=-r^2$, and
+$\widehat f=-.8r^2+br$. Thus $g=f-\widehat f=-.2r^2-br$,
+and regret is $r^2$. Analytical actions $\mu$ and $\mu+b/1.6$ validate,
+but never replace, repository first-order solver endpoints. The total-degree
+space in $(x,a)$ equals that in any invertible affine transform of $(x,r)$.
+The degree-k dimension is $\binom{k+4}{4}$; reject $p\geq n$ or deficient rank.
+
+For the full-design weights and QR bootstrap use §7.24a, with B=999 and order
+$\lceil .95B\rceil=950$. At a fixed evaluation context let fitted residual
+$H(r)$ and squared half-width $V(r)=q^2\|R_W^{-T}\phi(x,r)\|^2$.
+Write $E=g-H$, $P=V-E^2$. Residual coverage is $P\geq0$ everywhere.
+Transferred coverage fails exactly where $(g>0,E>0,P<0)$ or
+$(g<0,E<0,P<0)$. Evaluate stationary points, real sign cells and polynomial
+tails; use rational isolation for ambiguous roots/signs. Never substitute the
+sufficient coefficient-containment event for these function-level events.
+
+The lower endpoint is $L=\min(\widehat f,\widehat f+H-\sqrt{V})$.
+Its branch derivatives are $\widehat f'$ and
+$\widehat f'+H'-V'/(2\sqrt{V})$. At ties either active branch gives a
+one-sided derivative. Repository first-order solves are checked globally:
+$L>\ell$ iff all three polynomials $\widehat f-\ell$,
+$\widehat f+H-\ell$, and $(\widehat f+H-\ell)^2-V$ are positive.
+Since $L\leq\widehat f=b^2/3.2-.8(r-b/1.6)^2$, an achieved value L0
+gives the finite reference interval documented in the protocol; the optimizer
+itself remains unrestricted. On transferred coverage, regret at an endpoint
+with global gap at most epsilon is bounded by $U(\mu)-L(\mu)+\epsilon$.
+See `docs/synthetic_manuscript.md` for fixed-design pairing and support metrics.
+
+### 7.24a Full-design weighting for the manuscript frozen-MLP comparison
+
+For the full logged calibration feature design $P=QR$, set
+$h_i=\Vert Q_{i,:}\Vert_2^2$, $\tau=\kappa p/n$, and
+$w_i=\min(1,\tau/h_i)$. These weights depend only on the full design and remain
+fixed across all bootstrap refits. They do not use a trusted subset.
+Let $c_n=\lambda_{\min}(Q^\top WQ)$. The weighted design's leverage satisfies
+$h_i^W\leq w_i h_i/c_n\leq\tau/c_n$; record $c_n$ and actual maximum leverage.
+Use the existing weighted QR coefficient-ellipsoid bootstrap of §7.20 with
+$W^{1/2}P=Q_WR_W$, fitted residuals $e=y-P\widehat\beta_W$, and
+$T_b=\Vert Q_W^\top W^{1/2}(e\odot\xi_b)\Vert_2$.
+The 95% critical value is order statistic $\lceil .95B\rceil$, $B=1999$.
+OLS and WLS share the historical draw seeds and the new calibration row order.
+
+The manuscript revision reuses the November 2 two-layer tanh feature map
+unchanged, transforms covariates with its original GLM preprocessor, then fits
+new residual heads on the 4,999 eligible calibration rows. Representation
+training/calibration separation is not audited, at the user's explicit request.
+This coefficient-ball construction bounds standardized errors uniformly in
+feature vectors, but is not an exact bootstrap supremum over the action domain;
+its bootstrap coverage and feature approximation error remain unverified.
+For every query, $L=\widehat f-[c\Vert R_W^{-\top}\phi\Vert-g]_+$ and
+$U=\widehat f+[c\Vert R_W^{-\top}\phi\Vert+g]_+$. Transfer before averaging.
+
+`scratch/generali_manuscript_mlp.py` extends the existing residual entry point
+with separate prepare, pilot, optimize, evaluate and replay-report stages.
+A shared deterministic sample of 20,000 training covariates excludes all
+held-out policy IDs; no training outcomes are loaded. Policy preprocessing is
+fitted on this sample. Both solves use the repository optimizer, the same
+sigmoid-linear policy, historical predicted acceptance floor, and independent
+objective/constraint action-Stein streams at sigma .01 with m=50. Exact tanh
+formulas and native XGB split-interval responses apply off grid, including
+Gaussian probes outside the policy bounds. Display grids never select actions.

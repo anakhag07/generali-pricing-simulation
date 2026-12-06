@@ -1,0 +1,29 @@
+{
+  "family": "glm-spline-profit-dispersion",
+  "revision": "manuscript-naive-optimization",
+  "dataset": "src/data/dataset-calibration-split.csv",
+  "models": {
+    "acceptance": "src/data/models/calibration-xgb/acceptance_model_xgb_calib_split.pkl",
+    "loss": "src/data/models/calibration-xgb/financial_loss_model_xgb_calib_split.pkl"
+  },
+  "exclude_training_ids": true,
+  "expected_rows": 4999,
+  "action_bounds": [-0.1, 0.2],
+  "initial_action": 0.08,
+  "acceptance_constraint": "historical_model_mean",
+  "seed_root": 20261201,
+  "optimizer": {
+    "algorithm": "trust-constr",
+    "estimator": "stein_difference",
+    "perturbation_space": "u",
+    "sigma": 0.05,
+    "n_grad_samples": 50,
+    "max_steps": 1000,
+    "grad_norm_tol": 0.000001,
+    "initial_constr_penalty": 1.0
+  },
+  "elasticity": {"reference": "median_historical_action", "difference_step": 0.01},
+  "action_grid_count": 301,
+  "histogram_bin_width": 0.01,
+  "slurm": {"time_limit": "04:00:00", "cpus_per_task": 1, "mem": "4G"}
+}

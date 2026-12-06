@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "archive": {
+        "bytes": 20073,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/context_average_optimized.pdf",
+        "sha256": "da193096f7f5bf605df795f7dc404ca93b01836c6592f169061fcda5592c1a8f"
+      },
+      "source": {
+        "bytes": 20073,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/context_average_optimized.pdf",
+        "sha256": "da193096f7f5bf605df795f7dc404ca93b01836c6592f169061fcda5592c1a8f"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 21119,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/context_average_vs_historical.pdf",
+        "sha256": "77eab05497f000e96c01bdff4f489bf74788d7f22542e45108eccc5f26b79d31"
+      },
+      "source": {
+        "bytes": 21119,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/context_average_vs_historical.pdf",
+        "sha256": "77eab05497f000e96c01bdff4f489bf74788d7f22542e45108eccc5f26b79d31"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 26408,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/elasticity_groups_optimized.pdf",
+        "sha256": "b16a6f740cd56bc86b6df812377dd76abf282d87f38386ac1e643d4a0155b639"
+      },
+      "source": {
+        "bytes": 26408,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/elasticity_groups_optimized.pdf",
+        "sha256": "b16a6f740cd56bc86b6df812377dd76abf282d87f38386ac1e643d4a0155b639"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 28459,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/elasticity_groups_vs_historical.pdf",
+        "sha256": "e64c0d523405be1a226c187d4f3dc7673675488923cd74946ef307b768557f9c"
+      },
+      "source": {
+        "bytes": 28459,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/elasticity_groups_vs_historical.pdf",
+        "sha256": "e64c0d523405be1a226c187d4f3dc7673675488923cd74946ef307b768557f9c"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 19612,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/historical_policy_sanity_check.pdf",
+        "sha256": "abcdad5d3afe7122475ea98d2ea0eca1c191dd697f68458b5801baf7ddba31f8"
+      },
+      "source": {
+        "bytes": 19612,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/historical_policy_sanity_check.pdf",
+        "sha256": "abcdad5d3afe7122475ea98d2ea0eca1c191dd697f68458b5801baf7ddba31f8"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 21736,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/representative_customers_optimized.pdf",
+        "sha256": "532bfa581f38f883d67d63747d0729df772eb1094bd2e28e534ef8a22078ac07"
+      },
+      "source": {
+        "bytes": 21736,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/representative_customers_optimized.pdf",
+        "sha256": "532bfa581f38f883d67d63747d0729df772eb1094bd2e28e534ef8a22078ac07"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 23105,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/representative_customers_vs_historical.pdf",
+        "sha256": "42f3bf3c65e5f932ddd87c7b5ba39576b3f6b8efab7515effd79514d3b7c7cc9"
+      },
+      "source": {
+        "bytes": 23105,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/figures/representative_customers_vs_historical.pdf",
+        "sha256": "42f3bf3c65e5f932ddd87c7b5ba39576b3f6b8efab7515effd79514d3b7c7cc9"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 4861,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/representative-curves-before-policy-query-insertion/report_provenance.json",
+        "sha256": "8da9928d26e107ca20fb6dc7e0be41416bb532bd175e9d14a38c7469b04c6db8"
+      },
+      "source": {
+        "bytes": 4861,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/report_provenance.json",
+        "sha256": "8da9928d26e107ca20fb6dc7e0be41416bb532bd175e9d14a38c7469b04c6db8"
+      }
+    }
+  ],
+  "reason": "Insert exact saved selected-price/logged-price predictions into representative display curves; raw trees can jump between regular grid points. Numerical artifacts unchanged."
+}

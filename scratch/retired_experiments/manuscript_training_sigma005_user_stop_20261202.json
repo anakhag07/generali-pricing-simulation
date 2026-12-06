@@ -1,0 +1,52 @@
+{
+  "job_id": "31271516_1",
+  "status": "Stopped at explicit user request",
+  "last_saved_iteration": 283,
+  "reported_as_converged": false,
+  "cancelled_report_job": "31277258",
+  "reason": "User requested stopping before iteration 300 and retaining summary figures from the last saved repository policy iterate. Original raw diagnostics retained byte-for-byte; endpoint will be replayed without optimization.",
+  "files": [
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/optimization/solver_options.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-covariates-sigma-0.005-user-stopped-20261202/optimization/solver_options.json",
+      "bytes": 268,
+      "sha256": "062c37e4142e9c4ae67a83fe54f3fe8ac49572e83417cbf1be6dd63abddf06d7"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/optimization/solver_trace.jsonl",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-covariates-sigma-0.005-user-stopped-20261202/optimization/solver_trace.jsonl",
+      "bytes": 78937,
+      "sha256": "4900f1a29a54c96ada4a69c2b9c67034759108d0c2fa72fdca043d93ecd572d1"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/optimization/summary.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-covariates-sigma-0.005-user-stopped-20261202/optimization/summary.json",
+      "bytes": 963,
+      "sha256": "2f165f4c5275be03605cf66e8ad3a85dfecc89e908b4f4e7dbb66a88c0b754c8"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/optimization/trace.jsonl",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-covariates-sigma-0.005-user-stopped-20261202/optimization/trace.jsonl",
+      "bytes": 311534,
+      "sha256": "abaffe32c484ee5c53582f69cdbbb0c12d5e9f586b0143183be6db27e1856b35"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/contract.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-covariates-sigma-0.005-user-stopped-20261202/contract.json",
+      "bytes": 78532,
+      "sha256": "01c7f133ad6301bc94a385a1abc665c9e22a6b6e935ddbaa2967d8ef3f61464a"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/naive-optimization/training-covariates/sigma-0.005/resolved_config.json",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-covariates-sigma-0.005-user-stopped-20261202/resolved_config.json",
+      "bytes": 1196,
+      "sha256": "31cf497624e6d8eac6db6d91296f62a22e9fa371db060d1afbedc82557d26577"
+    },
+    {
+      "source": "/home/anakhag/projects/generali-pricing/results/slurm/manuscript-traincov-31271516.out",
+      "archive": "/home/anakhag/projects/generali-pricing/scratch-results/manuscript-generali-results/training-covariates-sigma-0.005-user-stopped-20261202/manuscript-traincov-31271516.out",
+      "bytes": 2723,
+      "sha256": "f749237458137a386bde341cc4294a3f65f690d31d551b5e0e6c9737ccaab161"
+    }
+  ]
+}

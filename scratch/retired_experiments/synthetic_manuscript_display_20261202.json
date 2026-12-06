@@ -1,0 +1,236 @@
+{
+  "files": [
+    {
+      "archive": {
+        "bytes": 16189,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/true_regret_vs_kappa.pdf",
+        "sha256": "cfa3c535e29f4db6e783d3408ef998e592ad04965e80978a8f0b7e94815b7bfd"
+      },
+      "original": {
+        "bytes": 16189,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/true_regret_vs_kappa.pdf",
+        "sha256": "cfa3c535e29f4db6e783d3408ef998e592ad04965e80978a8f0b7e94815b7bfd"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 18072,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/width_at_true_optimum_vs_kappa.pdf",
+        "sha256": "6bf9d86948b473fcfec23751e6e4bcc08b542d21db1e9d7cefa9d9d559fe2b2a"
+      },
+      "original": {
+        "bytes": 18072,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/width_at_true_optimum_vs_kappa.pdf",
+        "sha256": "6bf9d86948b473fcfec23751e6e4bcc08b542d21db1e9d7cefa9d9d559fe2b2a"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 20819,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/continuous_simultaneous_coverage_vs_kappa.pdf",
+        "sha256": "b8ade4a26f34e0858d1024d02cfb6a15bcd2cec097771751a73d39a297160956"
+      },
+      "original": {
+        "bytes": 20819,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/continuous_simultaneous_coverage_vs_kappa.pdf",
+        "sha256": "b8ade4a26f34e0858d1024d02cfb6a15bcd2cec097771751a73d39a297160956"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 18560,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/leverage_and_information_retention.pdf",
+        "sha256": "717437b67f779c79c35d2c5ec98b5e5858794e221478b27d89c9cefda1bd2c1b"
+      },
+      "original": {
+        "bytes": 18560,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/leverage_and_information_retention.pdf",
+        "sha256": "717437b67f779c79c35d2c5ec98b5e5858794e221478b27d89c9cefda1bd2c1b"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 22491,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/leverage_and_noise_variance.pdf",
+        "sha256": "b2c1b80965797c8457832d9ff46726585671a84885acb94f90fbb31f50f561fc"
+      },
+      "original": {
+        "bytes": 22491,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/leverage_and_noise_variance.pdf",
+        "sha256": "b2c1b80965797c8457832d9ff46726585671a84885acb94f90fbb31f50f561fc"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 71898,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/representative_functions_and_actions_homoskedastic.pdf",
+        "sha256": "d8f62920f9aa8a5099a748c394e3836904a92c45f9a6980c9f2d421cf5a1e313"
+      },
+      "original": {
+        "bytes": 71898,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/representative_functions_and_actions_homoskedastic.pdf",
+        "sha256": "d8f62920f9aa8a5099a748c394e3836904a92c45f9a6980c9f2d421cf5a1e313"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 73063,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/representative_functions_and_actions_heteroskedastic.pdf",
+        "sha256": "85c768baf74b37dbe0eae2f3cf80129fe52c3d4885804d90004dd71cb9fe1a60"
+      },
+      "original": {
+        "bytes": 73063,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/representative_functions_and_actions_heteroskedastic.pdf",
+        "sha256": "85c768baf74b37dbe0eae2f3cf80129fe52c3d4885804d90004dd71cb9fe1a60"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 20569,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/optimized_action_offsets_repetition_zero.pdf",
+        "sha256": "8593a4c221f3e9bfa01e84bd032b484d395409ec3fb68557296e92423eddd588"
+      },
+      "original": {
+        "bytes": 20569,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/optimized_action_offsets_repetition_zero.pdf",
+        "sha256": "8593a4c221f3e9bfa01e84bd032b484d395409ec3fb68557296e92423eddd588"
+      }
+    },
+    {
+      "archive": {
+        "bytes": 3227,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/report_provenance.json",
+        "sha256": "25c307e2fd3c087326f66e1ea1fd3a60cf096e11355ab4038c5cc3ae5e1fab74"
+      },
+      "original": {
+        "bytes": 3227,
+        "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/report_provenance.json",
+        "sha256": "25c307e2fd3c087326f66e1ea1fd3a60cf096e11355ab4038c5cc3ae5e1fab74"
+      }
+    }
+  ],
+  "legend_inspection_followup": {
+    "files": [
+      {
+        "archive": {
+          "bytes": 16189,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/true_regret_vs_kappa.pdf",
+          "sha256": "10b5c1cd34036b45db60265dc22e8f47871c713c57bace3e066eb353eef0c762"
+        },
+        "original": {
+          "bytes": 16189,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/true_regret_vs_kappa.pdf",
+          "sha256": "10b5c1cd34036b45db60265dc22e8f47871c713c57bace3e066eb353eef0c762"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 18072,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/width_at_true_optimum_vs_kappa.pdf",
+          "sha256": "6c5201b873cde977161190d603b4a1b8e0f811e7926a9bd9629930f22b80e93b"
+        },
+        "original": {
+          "bytes": 18072,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/width_at_true_optimum_vs_kappa.pdf",
+          "sha256": "6c5201b873cde977161190d603b4a1b8e0f811e7926a9bd9629930f22b80e93b"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 20769,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/continuous_simultaneous_coverage_vs_kappa.pdf",
+          "sha256": "85b90ac133629a8cb9347fa80f039f1f1586809a2fb1a57ef83006cd7d0492d1"
+        },
+        "original": {
+          "bytes": 20769,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/continuous_simultaneous_coverage_vs_kappa.pdf",
+          "sha256": "85b90ac133629a8cb9347fa80f039f1f1586809a2fb1a57ef83006cd7d0492d1"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 18560,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/leverage_and_information_retention.pdf",
+          "sha256": "725f0098b6672201645d0558458a85943393b3ee69791659ce8b7fb31473b4d7"
+        },
+        "original": {
+          "bytes": 18560,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/leverage_and_information_retention.pdf",
+          "sha256": "725f0098b6672201645d0558458a85943393b3ee69791659ce8b7fb31473b4d7"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 22491,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/leverage_and_noise_variance.pdf",
+          "sha256": "21917c44b4614d783d04994056762e6f8a4b293d518868698a68d1919bd365ef"
+        },
+        "original": {
+          "bytes": 22491,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/leverage_and_noise_variance.pdf",
+          "sha256": "21917c44b4614d783d04994056762e6f8a4b293d518868698a68d1919bd365ef"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 71898,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/representative_functions_and_actions_homoskedastic.pdf",
+          "sha256": "ccad6a9ccf7520b8ebffadeb5a96ef84650d71c03a6bc67ef4f4fe4f0dd49db6"
+        },
+        "original": {
+          "bytes": 71898,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/representative_functions_and_actions_homoskedastic.pdf",
+          "sha256": "ccad6a9ccf7520b8ebffadeb5a96ef84650d71c03a6bc67ef4f4fe4f0dd49db6"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 73063,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/representative_functions_and_actions_heteroskedastic.pdf",
+          "sha256": "63d08db25fc024baff5c1531e99c49c124bfe541e3e8c1a6944ca16961c4d5b6"
+        },
+        "original": {
+          "bytes": 73063,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/representative_functions_and_actions_heteroskedastic.pdf",
+          "sha256": "63d08db25fc024baff5c1531e99c49c124bfe541e3e8c1a6944ca16961c4d5b6"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 20569,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/optimized_action_offsets_repetition_zero.pdf",
+          "sha256": "5ab1a7f05399d34e259e1bc3447cc6c52b23b910ead5b7ed85e72d5b6adc5a58"
+        },
+        "original": {
+          "bytes": 20569,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/figures/optimized_action_offsets_repetition_zero.pdf",
+          "sha256": "5ab1a7f05399d34e259e1bc3447cc6c52b23b910ead5b7ed85e72d5b6adc5a58"
+        }
+      },
+      {
+        "archive": {
+          "bytes": 3128,
+          "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/report_provenance.json",
+          "sha256": "7f621e8692d282026c1b3afb207395002f905cd89a6ac7eb7e2820df2a4744b3"
+        },
+        "original": {
+          "bytes": 3128,
+          "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-weighting/report_provenance.json",
+          "sha256": "7f621e8692d282026c1b3afb207395002f905cd89a6ac7eb7e2820df2a4744b3"
+        }
+      }
+    ],
+    "reason": "Move obstructing legend outside panels using constrained layout, and include OLS confidence intervals.",
+    "source": {
+      "bytes": 15638,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/overlapping-legend/contextual_reporting.py",
+      "sha256": "585219e2b1c02d1d8f036f288fc85ef90e5d857b0a7469d6d705c0b7ac52f66c"
+    }
+  },
+  "reason": "Make coverage differences readable using automatic shared limits and keep OLS/WLS colors consistent. No numerical changes.",
+  "source": {
+    "bytes": 15628,
+    "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-manuscript-validation/coverage-display/contextual_reporting.py",
+    "sha256": "c3df4805f8d26ca17cb5e4c7dc2202db74a015e2e683e474a8c3a6f98550d72a"
+  }
+}

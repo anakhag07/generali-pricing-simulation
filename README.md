@@ -200,8 +200,14 @@ architectures at fixed feature dimension, with three seeds and matched training-
 OLS/WLS heads. Use `--previous-year-mlp scratch/generali_previous_year_mlp.json`
 and `--previous-year-mlp-stage prepare|pilot|train|report` through the same entry
 point. It does not use the 2023 calibration dataset or run policy optimization.
+All twelve GPU fits completed; 128→128→16 has the lowest mean test OLS RMSE
+(60.574 ± 0.003 across initialization seeds). All maps and comparison PDFs are
+in shared `results/glm-spline-profit-dispersion/previous-year-mlp/`.
+Use `scratch/verify_previous_year_mlp.py <result-folder>` to audit saved outputs
+without training. The study guide explains the small capacity gains and the
+separate downstream calibration/optimization work.
 See [the study protocol](docs/generali_residual_basis_study.md) for execution and
-checkpointing through the existing diagnostic entry point. The `_trimmed.json`
+checkpointing through the existing diagnostic entry point. The historical `_trimmed.json`
 configuration repeats the study after the ten-record exclusion sensitivity
 analysis while preserving original split and multiplier coordinates.
 The `_interactions.json` configuration fits only `[1,x,a,xa]`, then adds

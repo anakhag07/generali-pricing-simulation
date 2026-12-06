@@ -20,6 +20,18 @@ study guide. Results are shared `results/glm-spline-profit-dispersion/previous-y
 Historical completed contracts and the separate calibration/optimization work
 remain unchanged. New numerical sources must stay frozen after preparation.
 
+The twelve GPU fits completed under numerical commit `761f39d` and Slurm array
+`31841803`. Best mean test OLS RMSE is 60.574 ± 0.003 (initialization SD) for
+128→128→16; 64→64→16 has slightly lower MAE. Capacity gains are modest.
+All runs use validation early stopping, not certified neural convergence.
+The eligible split is 147,675 train / 36,907 test, with 132,907 neural-fit and
+14,768 internal-validation rows. All twelve maps remain available for downstream
+comparisons; no calibration or optimized-action performance has been measured.
+`scratch/verify_previous_year_mlp.py` audits saved hashes, splits, checkpoints,
+prediction replay, metrics, leverage and vector PDFs without fitting. The report
+and `verification.json`/`execution.json` are in the result folder. Pilot/demo
+archives are indexed by `scratch/retired_experiments/previous_year_mlp_validation_20261205.json`.
+
 ## Dataset roles and input audit (2026-12-05)
 
 This section supersedes older dataset-path and alias descriptions below.
@@ -41,8 +53,8 @@ held-out, none previous-year). Its probability columns are acceptance then churn
 raw XGB classifiers return churn then acceptance. Cached inference currently fails
 on serialized SciPy interpolator compatibility; independent saved-coefficient
 analysis is diagnostic, not verified wrapper inference. Keep it out of the runtime
-registry. The previous-year `Y_G_Loss` uses decimal commas and has unverified
-observed/predicted provenance. The reproducible driver is
+registry. The previous-year `Y_G_Loss` uses decimal commas; the user subsequently
+confirmed it is observed loss (see the new study above). The reproducible driver is
 `scratch/audit_calibration_inputs.py`; the single deliverables folder is shared
 `results/calibration-inputs-eda/`. See `docs/calibration_inputs_eda.md`.
 
@@ -52,8 +64,8 @@ The requested previous-year 80/20 split is in that folder's `previous-year-split
 `phi_previous_year_train_test` PCG64 stream owns only this membership. Original
 cells and input bytes are preserved; assignments and hashes are saved. Use inner
 validation within train to select phi; reserve test for final assessment.
-No new phi or policy has been trained. The optimization cohort and previous-year
-loss provenance remain unresolved. The current manuscript adapter still pins
+The original input audit trained no phi or policy; the subsequent phi study is
+documented above. The optimization cohort remains unresolved. The current manuscript adapter still pins
 the old MLP hash; the workflow/missing-work audit is in the input EDA guide.
 
 The December 2 synthetic counterpart is `manifests/synthetic-manuscript-weighting.json`,

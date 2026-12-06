@@ -51,8 +51,9 @@ files; they do not themselves filter rows or fit phi.
   `dummy_id`. Its source row semantics are not otherwise established.
 - `Y_G_Loss` uses decimal commas. The audit parses that column explicitly after
   semicolon-separated CSV loading, without modifying the input. All 186,153
-  values parse; their mean is 143.099 and median is 123.003. Do not interpret
-  these as verified observed-outcome summaries until provenance is supplied.
+  values parse; their mean is 143.099 and median is 123.003. Their observed-loss
+  provenance was unresolved in the original audit and was subsequently confirmed
+  by the user, as recorded above.
 - Missing values occur in driving-license years (880), age (846), vehicle age
   (677), district (6), upcoming premium (5), and `U` (5). There are 184,582 rows
   with complete model covariates and `U`. Whitespace category values are counted

@@ -1,5 +1,16 @@
 # Agent Instructions
 
+## Direct-action comparison (2026-12-06)
+
+The latest user request replaces the proposed shared-policy run with one price
+variable per customer while retaining the 88% portfolio acceptance constraint.
+Use the existing manuscript entry point's `phi128-matched-spline` revision,
+one frozen 128-128-16 seed-2 map, and the new matched spline cache. Run only
+base naive and OLS/WLS lower-bound objectives; the user explicitly excluded
+phi-corrected naive. No representation training or spline fitting. See
+`docs/phi128_direct_actions.md`. This supersedes the older as-is artifact and
+shared-policy instructions for this new comparison only; retain their outputs.
+
 ## Previous-year MLP downstream optimization (2026-12-06)
 
 The user authorized the two supplied acceptance artifacts as-is, including the

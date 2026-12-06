@@ -31,6 +31,9 @@ comparisons; no calibration or optimized-action performance has been measured.
 prediction replay, metrics, leverage and vector PDFs without fitting. The report
 and `verification.json`/`execution.json` are in the result folder. Pilot/demo
 archives are indexed by `scratch/retired_experiments/previous_year_mlp_validation_20261205.json`.
+The additional training-loss PDF and its provenance JSON live at the result root.
+`scratch/plot_previous_year_mlp_training_loss.py` replays the twelve histories;
+the frozen numerical sources and original report stay unchanged.
 
 ## Dataset roles and input audit (2026-12-05)
 

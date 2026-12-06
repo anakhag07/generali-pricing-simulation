@@ -137,6 +137,14 @@ and final accounting. The pilot and CPU demo are preserved under shared
 `scratch-results/previous-year-mlp-validation/`, with hashes/restoration paths
 in `scratch/retired_experiments/previous_year_mlp_validation_20261205.json`.
 
+The additional `training_loss_curves.pdf` at the result root plots the saved
+penalized training objective for all twelve runs, including iterations after
+the validation-selected checkpoint. It uses standardized targets and the L2
+weight penalty, so its vertical scale is neither MAE nor profit-unit MSE.
+Reproduce with `python scratch/plot_previous_year_mlp_training_loss.py <result-folder>`
+after archiving any existing copy. `training_loss_curves_provenance.json` records
+the source, input and PDF hashes; the original report artifacts remain intact.
+
 After activating `simulation_env`, independently audit the saved run with:
 
 ```bash

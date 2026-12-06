@@ -203,6 +203,8 @@ point. It does not use the 2023 calibration dataset or run policy optimization.
 All twelve GPU fits completed; 128→128→16 has the lowest mean test OLS RMSE
 (60.574 ± 0.003 across initialization seeds). All maps and comparison PDFs are
 in shared `results/glm-spline-profit-dispersion/previous-year-mlp/`.
+That folder's `training_loss_curves.pdf` shows all twelve saved training histories;
+`scratch/plot_previous_year_mlp_training_loss.py` generates it without refitting.
 Use `scratch/verify_previous_year_mlp.py <result-folder>` to audit saved outputs
 without training. The study guide explains the small capacity gains and the
 separate downstream calibration/optimization work.

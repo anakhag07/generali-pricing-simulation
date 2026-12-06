@@ -490,6 +490,12 @@ These are actual, byte-preserved files, not aliases. The future optimization
 cohort remains undecided. Training and unlabeled rows in the calibration file
 are not calibration observations. See the [input EDA and migration guide](docs/calibration_inputs_eda.md)
 for date semantics, parsing, cohort differences, hashes and historical replay.
+The previous-year [80/20 phi-development split and workflow audit](docs/calibration_inputs_eda.md#previous-year-8020-split-for-phi-development)
+are available via `python scratch/split_previous_year.py`: 148,922 training and
+37,231 test rows, seed 20261205, with original cells and source bytes preserved.
+Exports and membership/hash records live in shared
+`results/calibration-inputs-eda/previous-year-split/`. Use inner validation within
+the training partition for phi selection; reserve test rows for final assessment.
 Runtime model artifacts live under `src/data/models/linear/`,
 `src/data/models/xgb/`, and `src/data/models/monotone-spline-xgb/`. See the
 [model artifact hierarchy](docs/model_artifact_hierarchy.md) for lineage and

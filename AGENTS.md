@@ -26,6 +26,16 @@ observed/predicted provenance. The reproducible driver is
 `scratch/audit_calibration_inputs.py`; the single deliverables folder is shared
 `results/calibration-inputs-eda/`. See `docs/calibration_inputs_eda.md`.
 
+The requested previous-year 80/20 split is in that folder's `previous-year-split/`:
+148,922 train / 37,231 test rows, before eligibility filtering. Reproduce with
+`scratch/split_previous_year.py --split-seed 20261205`; the dedicated
+`phi_previous_year_train_test` PCG64 stream owns only this membership. Original
+cells and input bytes are preserved; assignments and hashes are saved. Use inner
+validation within train to select phi; reserve test for final assessment.
+No new phi or policy has been trained. The optimization cohort and previous-year
+loss provenance remain unresolved. The current manuscript adapter still pins
+the old MLP hash; the workflow/missing-work audit is in the input EDA guide.
+
 The December 2 synthetic counterpart is `manifests/synthetic-manuscript-weighting.json`,
 using the existing wild-envelope/polynomial manifest family with
 `protocol: thesis_contextual`. `contextual_polynomial.py` owns affine-equivalent

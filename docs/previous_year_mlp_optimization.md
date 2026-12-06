@@ -75,7 +75,7 @@ Deliverables are under shared
 - `optimization_comparison.pdf` and `price_distributions_and_solver_traces.pdf`:
   replayed vector figures with saved plot coordinates and source provenance.
 - `tasks/`: per-policy arrays, checkpoints/traces and complete solver metadata;
-  `execution.json`: actual Slurm IDs and resources.
+  `launch/execution.json`: actual Slurm IDs and resources.
 
 Boundary diagnostics use U≥.19 and U≥.199 and separate the six smooth-cache rows
 from the fallback population. Cross-model scoring evaluates each saved policy

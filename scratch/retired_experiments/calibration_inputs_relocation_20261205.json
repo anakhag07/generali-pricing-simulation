@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-05",
+  "operation": "Physical, byte-preserving renames; calibration alias removed",
+  "removed_symlink": {
+    "path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset-calibration-split.csv",
+    "target": "df_raw_single_year_with_predictions_tp_split.csv"
+  },
+  "files": [
+    {
+      "old_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset.csv",
+      "new_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset-train-test.csv",
+      "bytes": 131995273,
+      "sha256_before": "b42b72057d989a2a3edf5cc49440faf7c362dfd527a11e437f06c4f578e2c75a",
+      "sha256_after": "b42b72057d989a2a3edf5cc49440faf7c362dfd527a11e437f06c4f578e2c75a"
+    },
+    {
+      "old_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/df_raw_single_year_with_predictions_tp_split.csv",
+      "new_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset-calibration-split.csv",
+      "bytes": 185100228,
+      "sha256_before": "aae4623582ac3c26b0f80ad64252a8d57b2c01c896937981954404e68a047a10",
+      "sha256_after": "aae4623582ac3c26b0f80ad64252a8d57b2c01c896937981954404e68a047a10"
+    },
+    {
+      "old_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/df_raw_single_prev_year_with_predictions_tp.csv",
+      "new_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset-heldout-prev-year.csv",
+      "bytes": 33262036,
+      "sha256_before": "c8a601c20b896c170398aa7fae2447e54ded27341a8e0915c003ef17b05a4e49",
+      "sha256_after": "c8a601c20b896c170398aa7fae2447e54ded27341a8e0915c003ef17b05a4e49"
+    },
+    {
+      "old_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models/calibration-xgb/acceptance_smoothing_wrapper_monotone_smoothing_spline_05122026.pkl",
+      "new_path": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models/calibration-xgb/acceptance-smoothed-monotone-spline.pkl",
+      "bytes": 5657660,
+      "sha256_before": "87a4851b241f5f2eb2edf587028770c060fcc87e75581322b4e373ccc26cf0b9",
+      "sha256_after": "87a4851b241f5f2eb2edf587028770c060fcc87e75581322b4e373ccc26cf0b9"
+    }
+  ],
+  "historical_replay": "Restore the pinned source checkout and copy the matching new-path bytes to its recorded old absolute input paths; recreate the old calibration symlink only within that replay environment. Do not rewrite completed contracts."
+}

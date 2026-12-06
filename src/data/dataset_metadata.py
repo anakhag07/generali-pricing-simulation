@@ -1,4 +1,4 @@
-"""Metadata for the canonical 052726 real-data optimization dataset."""
+"""Dataset roles and artifact paths for Generali training, calibration and phi fitting."""
 
 from __future__ import annotations
 
@@ -7,10 +7,17 @@ from typing import Literal, TypedDict
 
 
 DATA_DIR = Path(__file__).parent
-DATASET_FILENAME = "dataset.csv"
+DATASET_FILENAME = "dataset-train-test.csv"
 DATASET_PATH = DATA_DIR / DATASET_FILENAME
-# Separate analysis inputs; these do not change the canonical runtime registry.
+# Legacy loaders retain the original row population; future optimization cohort is undecided.
 CALIBRATION_DATASET_PATH = DATA_DIR / "dataset-calibration-split.csv"
+HELDOUT_PREV_YEAR_DATASET_PATH = DATA_DIR / "dataset-heldout-prev-year.csv"
+CALIBRATION_SMOOTHED_ACCEPTANCE_PATH = (
+    DATA_DIR / "models" / "calibration-xgb" / "acceptance-smoothed-monotone-spline.pkl"
+)
+# Only split=held_out is eligible for calibration, with existing ID/feature safeguards.
+# The previous-year input is reserved for fitting phi; no fit is performed by metadata.
+# The supplied smoother is an analysis artifact, not a runtime model selection.
 CALIBRATION_XGB_ARTIFACT_PATHS: dict[str, Path] = {
     "acceptance": DATA_DIR / "models" / "calibration-xgb" / "acceptance_model_xgb_calib_split.pkl",
     "loss": DATA_DIR / "models" / "calibration-xgb" / "financial_loss_model_xgb_calib_split.pkl",
@@ -18,7 +25,8 @@ CALIBRATION_XGB_ARTIFACT_PATHS: dict[str, Path] = {
 DATASET_SCHEMA_VERSION = "generali-052726-v1"
 DATASET_SOURCE = "Generali 052726 raw single-year export with separate acceptance/loss artifacts."
 DATASET_DESCRIPTION = (
-    "Canonical 052726 real-data source rows for pricing optimization. The objective "
+    "Original 052726 training/test source, retained by legacy runtime loaders. "
+    "The future optimization cohort is undecided. The objective "
     "uses only the model artifact X covariates and policy-generated U; observed "
     "targets/actions are retained only for diagnostics."
 )
@@ -216,6 +224,8 @@ DATASET_COLUMN_DESCRIPTIONS: dict[str, str] = {
 
 
 __all__ = [
+    "HELDOUT_PREV_YEAR_DATASET_PATH",
+    "CALIBRATION_SMOOTHED_ACCEPTANCE_PATH",
     "CALIBRATION_DATASET_PATH",
     "CALIBRATION_XGB_ARTIFACT_PATHS",
     "ACCEPTANCE_MODEL_ARTIFACTS",

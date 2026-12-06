@@ -4,7 +4,13 @@ import pandas as pd
 
 
 def test_dataset_metadata_matches_canonical_csv_columns():
-    from data.dataset_metadata import DATASET_PATH, REQUIRED_DATASET_COLUMNS
+    from data.dataset_metadata import (
+        CALIBRATION_DATASET_PATH, DATASET_PATH, HELDOUT_PREV_YEAR_DATASET_PATH,
+        REQUIRED_DATASET_COLUMNS,
+    )
+
+    for path in (DATASET_PATH, CALIBRATION_DATASET_PATH, HELDOUT_PREV_YEAR_DATASET_PATH):
+        assert path.is_file() and not path.is_symlink()
 
     header = pd.read_csv(DATASET_PATH, sep=";", nrows=0)
     missing = [col for col in REQUIRED_DATASET_COLUMNS if col not in header.columns]

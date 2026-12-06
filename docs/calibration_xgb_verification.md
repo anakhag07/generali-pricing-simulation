@@ -1,5 +1,12 @@
 # Calibration-split XGBoost audit — 2026-11-28
 
+**Path migration, 2026-12-05:** the filenames below describe the original audit.
+`dataset.csv` is now the real file `dataset-train-test.csv`, and
+`df_raw_single_year_with_predictions_tp_split.csv` is now the real file
+`dataset-calibration-split.csv` (its former symlink was removed). Bytes and completed
+audit outputs are unchanged. The audit driver uses current metadata paths. See the
+[current input guide](calibration_inputs_eda.md) and its relocation record for replay.
+
 The supplied CSV is an exact filtered subset of `dataset.csv`, with eight added
 columns. It is **not** the complete original dataset with only a holdout flag.
 The two XGBoost artifacts have matching split counts and expected features, but

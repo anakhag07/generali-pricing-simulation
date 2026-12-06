@@ -29,10 +29,10 @@ def test_model_tree_contains_runtime_families_and_calibration_inputs() -> None:
         "acceptance-curves.npz"
     }
     assert not (DATA_DIR / "model_sources").exists()
-    from data.dataset_metadata import CALIBRATION_XGB_ARTIFACT_PATHS
+    from data.dataset_metadata import CALIBRATION_SMOOTHED_ACCEPTANCE_PATH, CALIBRATION_XGB_ARTIFACT_PATHS
 
     assert set((MODEL_DIR / "calibration-xgb").iterdir()) == set(
-        CALIBRATION_XGB_ARTIFACT_PATHS.values()
+        [*CALIBRATION_XGB_ARTIFACT_PATHS.values(), CALIBRATION_SMOOTHED_ACCEPTANCE_PATH]
     )
 
 

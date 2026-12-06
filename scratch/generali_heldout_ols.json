@@ -1,7 +1,7 @@
 {
   "family": "glm-spline-profit-dispersion",
   "revision": "heldout-ols-stein-20261129",
-  "dataset": "src/data/df_raw_single_year_with_predictions_tp_split.csv",
+  "dataset": "src/data/dataset-calibration-split.csv",
   "models": {
     "acceptance": "src/data/models/calibration-xgb/acceptance_model_xgb_calib_split.pkl",
     "loss": "src/data/models/calibration-xgb/financial_loss_model_xgb_calib_split.pkl"

@@ -61,3 +61,17 @@ It repairs the wrapper's NumPy-2 single-element scalar conversion in memory.
 The pickle itself retains the original class without a serialized bound-method
 patch. The saved float64 cache is independently compared with the reloaded
 wrapper for every profile. No policy is optimized by this cache builder.
+
+The complete build is Slurm job `31959323`, numerical source commit `05a37ce`:
+24,999/24,999 curves, zero missing profiles, unchanged embedded XGBoost model,
+and maximum saved-cache prediction difference `2.22e-16`. Fitting took 129.17 s,
+shard writing and validation 3.96 s, wrapper serialization 1.28 s, and wrapper
+reload 1.17 s. Total measured preparation was 150.57 s; Slurm elapsed 2:45.
+All 21 focused tests and the repository's two-step CPU demo passed.
+
+On the optimization cohort, mean smoothed acceptance is 88.84% at a uniform
++8% price, 83.13% at +16%, and 80.26% at +20%. Logged-price acceptance is 88.43%.
+The existing raw-model naive policy evaluates to 88.27% under the new smoother.
+These evaluations establish feasibility of an 88% portfolio floor, not the
+price distribution of a new optimum. No 88%-floor optimization has been run by
+this cache preparation.

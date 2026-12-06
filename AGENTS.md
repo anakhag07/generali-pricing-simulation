@@ -1,5 +1,41 @@
 # Agent Instructions
 
+## Dataset roles and input audit (2026-12-05)
+
+This section supersedes older dataset-path and alias descriptions below.
+The physical input files are `src/data/dataset-train-test.csv` (original 2023
+training/test export), `src/data/dataset-calibration-split.csv` (calibration:
+`split=held_out` only, with existing feature and training-ID exclusion safeguards),
+and `src/data/dataset-heldout-prev-year.csv` (2022 policy starts, reserved for fitting
+phi). The optimization cohort remains undecided. Legacy runtime loaders retain
+the original population under its new filename. The calibration path is now a
+regular file, not a symlink. Input bytes and completed contracts are unchanged;
+`scratch/retired_experiments/calibration_inputs_relocation_20261205.json` records
+old/new paths and SHA-256 hashes. Restore recorded paths and pinned sources for
+historical replay instead of rewriting historical contracts.
+
+The supplied wrapper is `models/calibration-xgb/acceptance-smoothed-monotone-spline.pkl`
+under `src/data/`. It contains a different embedded XGBoost model from the supplied
+calibration acceptance pickle and caches only 200 policy curves (2 calibration
+held-out, none previous-year). Its probability columns are acceptance then churn;
+raw XGB classifiers return churn then acceptance. Cached inference currently fails
+on serialized SciPy interpolator compatibility; independent saved-coefficient
+analysis is diagnostic, not verified wrapper inference. Keep it out of the runtime
+registry. The previous-year `Y_G_Loss` uses decimal commas and has unverified
+observed/predicted provenance. The reproducible driver is
+`scratch/audit_calibration_inputs.py`; the single deliverables folder is shared
+`results/calibration-inputs-eda/`. See `docs/calibration_inputs_eda.md`.
+
+The requested previous-year 80/20 split is in that folder's `previous-year-split/`:
+148,922 train / 37,231 test rows, before eligibility filtering. Reproduce with
+`scratch/split_previous_year.py --split-seed 20261205`; the dedicated
+`phi_previous_year_train_test` PCG64 stream owns only this membership. Original
+cells and input bytes are preserved; assignments and hashes are saved. Use inner
+validation within train to select phi; reserve test for final assessment.
+No new phi or policy has been trained. The optimization cohort and previous-year
+loss provenance remain unresolved. The current manuscript adapter still pins
+the old MLP hash; the workflow/missing-work audit is in the input EDA guide.
+
 The December 2 synthetic counterpart is `manifests/synthetic-manuscript-weighting.json`,
 using the existing wild-envelope/polynomial manifest family with
 `protocol: thesis_contextual`. `contextual_polynomial.py` owns affine-equivalent

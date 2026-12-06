@@ -173,7 +173,7 @@ horizontal axis with separate vertical scales. The current thesis note is
 ### Generali residual diagnostics
 
 The manuscript naive-policy revision uses the two supplied `calibration-xgb`
-models and the unchanged-byte `dataset-calibration-split.csv` alias. It selects
+models and the byte-preserved `dataset-calibration-split.csv` file. It selects
 only labeled held-out rows. From this checkout, use the existing diagnostic
 entry point with `--naive-optimization scratch/generali_naive_optimization.json`,
 `--naive-stage prepare|optimize|report`, and
@@ -478,10 +478,24 @@ The objective for real-data configs is $$f(u; x) = a(x,u)(L(x) - (u + 1) \cdot p
 where $$a$$ is acceptance probability, $$L$$ is either expected financial loss
 $$\hat{Y}$$ or observed `Y_G_Loss`, and $$p$$ is policy premium.
 
-Real-data source rows now live in the canonical `src/data/dataset.csv` file,
-with schema/path metadata tracked in `src/data/dataset_metadata.py`. The current
-canonical CSV is the 052726 raw single-year export; both GLM/linear and XGB
-real-data loaders sample complete eligible rows from it.
+Dataset roles and paths are tracked in `src/data/dataset_metadata.py`:
+
+| File under `src/data/` | Role |
+|---|---|
+| `dataset-train-test.csv` | Original 052726 export, 740,667 rows starting in 2023; retained by legacy GLM/XGB loaders. |
+| `dataset-calibration-split.csv` | Calibration source, 705,311 rows starting in 2023; only `split=held_out` is eligible, with existing feature and training-ID exclusion safeguards. |
+| `dataset-heldout-prev-year.csv` | 186,153 rows starting in 2022, reserved for fitting phi; no explicit prediction columns. |
+
+These are actual, byte-preserved files, not aliases. The future optimization
+cohort remains undecided. Training and unlabeled rows in the calibration file
+are not calibration observations. See the [input EDA and migration guide](docs/calibration_inputs_eda.md)
+for date semantics, parsing, cohort differences, hashes and historical replay.
+The previous-year [80/20 phi-development split and workflow audit](docs/calibration_inputs_eda.md#previous-year-8020-split-for-phi-development)
+are available via `python scratch/split_previous_year.py`: 148,922 training and
+37,231 test rows, seed 20261205, with original cells and source bytes preserved.
+Exports and membership/hash records live in shared
+`results/calibration-inputs-eda/previous-year-split/`. Use inner validation within
+the training partition for phi selection; reserve test rows for final assessment.
 Runtime model artifacts live under `src/data/models/linear/`,
 `src/data/models/xgb/`, and `src/data/models/monotone-spline-xgb/`. See the
 [model artifact hierarchy](docs/model_artifact_hierarchy.md) for lineage and
@@ -490,8 +504,11 @@ fold selection and wrapper composition. Rebuild the hierarchy with
 Runtime artifact names are date-free; each pickle records its source CV filename,
 SHA-256, and selected fold as metadata.
 The separately supplied calibration-split XGBoost models live in
-`src/data/models/calibration-xgb/`, with their original filenames. They and
-`src/data/df_raw_single_year_with_predictions_tp_split.csv` are analysis inputs,
+`src/data/models/calibration-xgb/`. The two original models keep their filenames;
+the new wrapper is `acceptance-smoothed-monotone-spline.pkl`. It stores only 200
+policy curves, uses a different embedded XGBoost model, and currently fails on
+cached-curve inference in `simulation_env`; it is not a runtime replacement. They and
+`src/data/dataset-calibration-split.csv` are analysis inputs,
 separate from the runtime model registry. See the
 [calibration audit](docs/calibration_xgb_verification.md) for dataset differences,
 split checks, inference limitations, and the reproducible analysis command.

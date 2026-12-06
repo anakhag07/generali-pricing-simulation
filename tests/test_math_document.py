@@ -35,7 +35,7 @@ def test_math_document_defines_precedence_and_real_data_processing() -> None:
 
     positions = [text.index(item) for item in precedence]
     assert positions == sorted(positions)
-    assert "`src/data/dataset.csv` is the canonical" in text
+    assert "`src/data/dataset-train-test.csv` is the canonical" in text
     assert "Loaders\nnever modify it" in text
     assert "Acceptance state" in text
     assert "Loss state" in text

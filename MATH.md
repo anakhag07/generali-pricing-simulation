@@ -50,9 +50,17 @@ Source: `src/objective/_math.py::_sigmoid`.
 
 ### 2.1 Immutable rows and column roles
 
-`src/data/dataset.csv` is the canonical semicolon-separated source. Loaders
+`src/data/dataset-train-test.csv` is the canonical semicolon-separated source. Loaders
 never modify it. They select columns and stable zero-based CSV row positions,
 then transform copies in memory.
+
+This is the legacy training/test population, not a decision about the next
+optimization cohort. `dataset-calibration-split.csv` supplies only `split=held_out`
+rows for calibration, subject to the existing feature and training-ID exclusions.
+`dataset-heldout-prev-year.csv` is reserved for fitting phi. The latter contains
+2022 policy starts (mostly 2023 ends); its loss field requires decimal-comma parsing
+and its observed-versus-predicted origin is unverified. See
+`docs/calibration_inputs_eda.md`. No new optimization cohort or phi fit is selected here.
 
 A row is eligible when every `REQUIRED_DATASET_COLUMNS` value is present.
 Seeded cohorts are sorted samples without replacement from eligible positions.

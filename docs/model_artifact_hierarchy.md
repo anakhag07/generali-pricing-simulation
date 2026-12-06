@@ -13,6 +13,7 @@ src/data/models/
 ├── monotone-spline-xgb/
 │   └── acceptance-curves.npz
 └── calibration-xgb/  (separate analysis inputs)
+    ├── acceptance-smoothed-monotone-spline.pkl
     ├── acceptance_model_xgb_calib_split.pkl
     └── financial_loss_model_xgb_calib_split.pkl
 ```
@@ -36,7 +37,13 @@ non-increasing in acceptance). Logit-spline, shifted-sigmoid, dated duplicate
 models, conversion-only source pickles, and the old 199-policy comparison
 manifest are not part of the runtime hierarchy.
 
-`calibration-xgb` preserves the two supplied calibration-split artifacts unchanged.
+`calibration-xgb` preserves the two supplied calibration-split artifacts unchanged
+and the separately supplied smoothing wrapper, renamed without changing its bytes.
+The wrapper has a different embedded classifier and 200 cached curves; it currently
+fails on cached-curve inference due to SciPy serialization compatibility. It is not
+interchangeable with either the supplied calibration classifier or the runtime
+`monotone-spline-xgb` family. See the [current input EDA](calibration_inputs_eda.md)
+for coverage, probability-column order, compatibility and relocation provenance.
 It is not registered as another runtime model family. Its paths and companion CSV
 are recorded in `data.dataset_metadata`; runtime export `--prune` preserves this
 directory. The original-to-current paths and SHA-256 hashes are recorded in

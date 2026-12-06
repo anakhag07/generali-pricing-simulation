@@ -194,6 +194,12 @@ prepare, pilot, optimize and report stages on the existing diagnostic entry poin
 
 The residual-basis study compares affine, quadratic, cubic and frozen learned
 MLP features with a shared 40/40/20 split and unchanged 20k policy optimization.
+The separate [previous-year GPU MLP revision](docs/generali_residual_basis_study.md#previous-year-only-gpu-mlp-comparison)
+uses only the saved previous-year 80/20 partition and compares four larger tanh
+architectures at fixed feature dimension, with three seeds and matched training-only
+OLS/WLS heads. Use `--previous-year-mlp scratch/generali_previous_year_mlp.json`
+and `--previous-year-mlp-stage prepare|pilot|train|report` through the same entry
+point. It does not use the 2023 calibration dataset or run policy optimization.
 See [the study protocol](docs/generali_residual_basis_study.md) for execution and
 checkpointing through the existing diagnostic entry point. The `_trimmed.json`
 configuration repeats the study after the ten-record exclusion sensitivity

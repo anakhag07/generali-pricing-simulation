@@ -1,5 +1,74 @@
 # Generali residual-basis comparison
 
+## Previous-year-only GPU MLP comparison
+
+The new revision `previous-year-mlp` is separate from the historical experiments
+below. Its only data source is `dataset-heldout-prev-year.csv`. The user explicitly
+confirmed `Y_G_Loss` is observed loss. The fixed supplied calibration-XGB model
+pair constructs predicted profit at logged actions; no 2023 dataset or old
+learned representation is loaded. The target is observed profit minus that
+prediction, consistent with MATH section 7.20a. The supplied smoothing wrapper
+is not used.
+
+Keep the existing 148,922/37,231 outer train/test assignment (seed 20261205).
+Apply complete-case eligibility inside those memberships, giving 147,675 training
+and 36,907 test rows. Do not trim action tails. Ten percent of eligible training
+rows form an internal validation pool; all numerical preprocessing and category
+dictionaries are fitted on the remaining neural-fit pool. The nine categorical
+fields include district, as in the supplied XGB schema; the other ten covariates
+are numeric, with action supplied explicitly. Preserve whitespace category codes
+and encode unseen categories with a separate indicator. No outcomes/IDs/lookahead
+premium are inputs to phi.
+
+Compare tanh stacks 16→16, 64→64→16, 128→128→16 and 256→256→128→16, each at
+three initializations. All have sixteen learned features plus an intercept.
+Train standardized-residual MSE with weight-only L2 penalty 1e-4 using JAX float64
+GPU gradients through the repository L-BFGS-B solver. The common cap is 1,500
+iterations, gtol 1e-6 and ftol 1e-10. Check validation MSE every 25 accepted
+iterations; stop after eight checks without at least 1e-5 improvement in scaled
+MSE. Save the best validation iterate and report the actual solver status.
+A cap, early stopping, or xtol/ftol termination does not establish a neural optimum.
+
+The named `previous-year-mlp:internal-validation` seed is shared across candidates.
+Each architecture/replicate has its own named initialization stream under root
+20261205. There is no minibatch, dropout or bootstrap randomness in this round.
+Initialization seeds affect network training only, never the data partition.
+
+After freezing phi, fit matched OLS and full-design leverage WLS (kappa 1.5)
+readouts on the entire eligible outer training pool. Also score the original
+neural head. These are training-only predictive readouts, not calibration bands;
+reusing training responses here is explicit. All error comparisons use the same
+outer test rows. Report RMSE, MAE, bias and R2, train/test differences, each seed,
+feature conditioning/leverage and solver outcomes. Rank architectures by mean
+test OLS RMSE across seeds. This is the requested descriptive test selection;
+the winner does not have a fresh post-selection test score. Calibration and
+downstream optimization are deferred and their outcomes cannot be inferred here.
+
+The existing diagnostic entry point now supports
+`--previous-year-mlp scratch/generali_previous_year_mlp.json` with stages
+`prepare|pilot|train|report`. Implementation is the companion
+`scratch/generali_previous_year_mlp.py`; no historical configuration changes.
+Results belong in shared `results/glm-spline-profit-dispersion/previous-year-mlp/`.
+Prepare and train on compute nodes for consistent source-path provenance.
+
+```bash
+source /orcd/software/core/001/pkg/miniforge/24.3.0-0/etc/profile.d/conda.sh
+conda activate simulation_env
+python scratch/plot_generali_profit_residuals.py \
+  --previous-year-mlp scratch/generali_previous_year_mlp.json \
+  --previous-year-mlp-stage prepare --launch slurm \
+  --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/previous-year-mlp
+```
+
+After preparation finishes, run `pilot` for 25 iterations of the largest network.
+Then use `train --array --array-max-parallel 3`, which submits one architecture/
+replicate per L40S GPU job and a dependent collector. `report --launch local`
+only replays saved arrays and requires a fresh report destination. Completed
+outputs are immutable; interruptions retain checkpoints and need an explicitly
+recorded restart. A GPU job allocation is checked before fitting. Source/input
+hashes, preprocessing, split positions, scalar heads, full network parameters,
+test predictions and exact solver metadata are retained for downstream reuse.
+
 ## Saved feature maps used by the November 2 diagnostics
 
 The exact learned spline/XGBoost residual map is in shared

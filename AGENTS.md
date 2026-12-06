@@ -1,5 +1,25 @@
 # Agent Instructions
 
+## Previous-year MLP representation study
+
+The user explicitly confirmed `Y_G_Loss` is observed loss. The new
+`previous-year-mlp` revision trains and assesses phi exclusively on the 2022
+previous-year data, preserving its existing 80/20 memberships. Do not load either
+2023 dataset or reuse an old phi for this study. The fixed supplied calibration-XGB
+model files only construct the base profit prediction at logged actions.
+The four tanh stacks are 16→16, 64→64→16, 128→128→16 and 256→256→128→16,
+each at three seeds. Fit GPU JAX losses through the repository L-BFGS-B optimizer;
+all feature maps have sixteen learned columns plus intercept. Internal validation
+is carved from training only. Matched OLS/full-design WLS readouts also use only
+previous-year training responses; no confidence bands are inferred from these
+non-independent readouts. The user requested ranking by observed test error:
+label this descriptive model selection, not a fresh test assessment of its winner.
+Use the existing residual entry point's `--previous-year-mlp`/stage interface and
+`scratch/generali_previous_year_mlp.json`; see MATH 7.20a and the residual-basis
+study guide. Results are shared `results/glm-spline-profit-dispersion/previous-year-mlp/`.
+Historical completed contracts and the separate calibration/optimization work
+remain unchanged. New numerical sources must stay frozen after preparation.
+
 ## Dataset roles and input audit (2026-12-05)
 
 This section supersedes older dataset-path and alias descriptions below.

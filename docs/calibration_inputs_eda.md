@@ -1,5 +1,13 @@
 # Generali input roles and EDA — 2026-12-05
 
+**Subsequent user clarification:** `Y_G_Loss` is observed loss. The uncertainty
+described in the original audit below records what the files alone established
+at audit time; it is not evidence that this target was replaced by predictions.
+The new [previous-year-only MLP study](generali_residual_basis_study.md#previous-year-only-gpu-mlp-comparison)
+uses this clarification to form observed-profit residuals. Its training,
+validation and test rows all come from the previous-year file; the 2023
+calibration dataset is reserved for later independent work.
+
 The newly supplied previous-year CSV contains **2022 policy starts**, not 2023
 starts. Nearly all policies end in 2023. It has no explicit prediction columns:
 the filename alone does not establish that predictions were exported, or whether

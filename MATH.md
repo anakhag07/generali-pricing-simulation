@@ -2102,6 +2102,60 @@ This band-only revision reuses the original split and multiplier coordinates;
 it evaluates the cached MLP on the identical saved grids and does not select
 an optimum or retrain the MLP.
 
+### 7.20a Previous-year neural representation comparison
+
+This predictive study uses only the 2022 previous-year dataset. The user
+confirmed that `Y_G_Loss` is observed loss. At the logged action $u_i$, set
+$R_i=(1+u_i)p_i$, observed profit $Y_i=(1-C_i)(R_i-L_i)$, and the fixed
+supplied-XGB prediction $\widehat f_i=\widehat A(x_i,u_i)(R_i-\widehat L(x_i))$.
+The target is $r_i=Y_i-\widehat f_i$. Neither base model is fitted here;
+the 2023 calibration/training CSVs and historical MLP artifacts are not used.
+Predictive accuracy for these noisy logged residuals is distinct from
+conditional-mean coverage and counterfactual policy performance.
+
+Preserve the saved 80/20 memberships before complete-case eligibility. Within
+the training portion, reserve 10% for internal validation with a separately
+named seed. Numerical standardization and categorical dictionaries are learned
+only on the remaining neural-fit rows $F$. Standardize the target as
+$t_i=(r_i-\mu_F)/s_F$, using its fit-pool mean and population standard deviation.
+Each hidden layer is $h_{j}=\tanh(h_{j-1}W_j+b_j)$, starting from the numeric
+standardization/one-hot input, including action. The scalar training output is
+$q_\theta=h_K w+b$. Fit all weights and biases by minimizing
+
+$$
+J(\theta)=\frac{1}{2|F|}\sum_{i\in F}(q_\theta(x_i,u_i)-t_i)^2
+  +\frac{\lambda}{2}\left(\sum_{j=1}^{K}\Vert W_j\Vert_F^2+\Vert w\Vert_2^2\right).
+$$
+
+Biases are unpenalized. JAX float64 supplies exact automatic derivatives on
+the GPU to `optimization.solvers.run_first_order_minimize` (L-BFGS-B).
+There is no alternate optimizer or hand-written training loop. Full-batch
+training introduces no minibatch stream. Each architecture/replicate has a
+named Glorot-initialization seed. Select only accepted repository iterates by
+unpenalized internal-validation MSE, using the configured patience and budget;
+test responses never enter initialization, preprocessing, fitting or checkpoints.
+All architectures end in sixteen hidden coordinates; with the intercept,
+the frozen representation has seventeen columns. Exact tanh expressions apply
+at new actions; no interpolation grid defines the feature function.
+
+After freezing the network, normalize its features using the outer training
+partition and refit OLS/full-design WLS heads with the QR method of section
+7.20 and weights of section 7.24a, kappa 1.5. These training-only readouts
+reuse representation-training responses and are predictive fits, not an
+independent inference experiment. No bands or coverage claims are constructed.
+Report the original neural head as well. The 2023 calibration head is deferred.
+
+For each held-out prediction, error is $e_i=\widehat r_i-r_i$. Report
+RMSE $\sqrt{\mathrm{mean}(e_i^2)}$, MAE $\mathrm{mean}|e_i|$,
+bias $\mathrm{mean}(e_i)$, and
+$R^2=1-\sum e_i^2/\sum(r_i-\overline{r}_{test})^2$. Rank architectures by mean
+test OLS RMSE over the three fixed initialization replicates; retain the
+individual runs and WLS/network comparisons. Initialization SD is not a
+confidence interval. Paired row-level MSE differences and their descriptive
+standard errors do not account for model selection or unobserved clustering.
+The user requested selecting the best observed test performer: the resulting
+test ranking is descriptive, not fresh post-selection evaluation of the winner.
+
 ### 7.21 Generali action-power residual comparison
 
 The `action-powers` revision of `glm-spline-profit-dispersion` keeps the eleven

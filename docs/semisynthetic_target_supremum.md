@@ -69,3 +69,30 @@ Preview/preflight artifacts outside `run` remain unchanged. Slurm pilot requests
 one CPU, 8 GiB, and four hours on mit_preemptable. Runtime is measured separately
 for calibration, constrained optimization, and certificates; CPU/memory/storage
 measurements determine any subsequent production estimate.
+
+## Completed pilot
+
+Job 32143861 completed repetition zero under numerical commit aa38f40. All
+15 lower allocations are feasible and have numerical global-gap bounds at most
+7.70e-7. Fourteen terminate on gtol; high-leverage/high-variance OLS takes 1,550
+iterations and terminates on xtol, with a passing 6.78e-7 gap bound. The true
+reference passes at 7.29e-7; the nominal reference remains a feasible numerical
+reference with a 2.20e-5 bound. Selected iterates use a 1e-12 positive acceptance
+margin to guard roundoff when mapping back to prices; actual original-function
+feasibility is checked independently.
+
+Measured repeated-work time is 884.41 seconds: 18.17 calibration, 859.14 solving,
+5.77 certification, and remaining I/O overhead. The references take 99.03 seconds
+once. Slurm elapsed is 994 seconds, queue delay 221 seconds, and peak memory
+1,021,660 KiB. At eight workers, four validation repetitions followed by the
+remaining 195 project 6 hours 23 minutes of compute. Budget 8-9 hours plus queue
+and preemption after a 30% allowance, and update from the validation repetitions.
+Recommended resources are one CPU and 4 GiB per worker. Production is not launched.
+
+The independent audit is workspace `outputs/semisynthetic-pilot-audit.py`;
+evidence is the shared result root's `pilot-audit.json` and `launch/execution.json`.
+It independently reconstructs responses/multipliers, calibration and bootstrap
+fits, continuous statistics (including critical draws over every target customer),
+and all saved allocations. Maximum statistic discrepancy is 1.27e-13; allocation
+values replay exactly. Numerical source and input hashes match. Reporting-only
+updates do not change the frozen sources or completed artifacts.

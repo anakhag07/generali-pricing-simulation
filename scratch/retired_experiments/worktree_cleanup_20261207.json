@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "status": "complete",
+  "merged_main": "fd341ef",
+  "removed_worktrees": 5,
+  "removed_local_branches": 5,
+  "index": {
+    "path": "/home/anakhag/projects/generali-pricing/scratch-results/worktree-cleanup-20261207/index.json",
+    "sha256": "bc1ac0b3525b6eb952f0ba9000c61249edbc2f6fef978bfe1bd36fe03ea0d69a"
+  },
+  "retained": [
+    "main",
+    "feature/synthetic-target-supremum"
+  ],
+  "remote_branches": "not changed",
+  "scientific_results_and_contracts": "not changed",
+  "restoration": "Use the index to restore the exact original absolute path, then the numerical commit pinned by the experiment contract."
+}

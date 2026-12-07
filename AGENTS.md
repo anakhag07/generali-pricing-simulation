@@ -15,8 +15,12 @@ have gap bounds at most 1e-6, with no unresolved checks; an independent audit
 matches 6,000 exhaustive bootstrap fibers. Keep this repetition in the run.
 Reporters and audits may change independently of frozen numerical sources.
 Results are shared `results/synthetic-manuscript-target-supremum/`.
-The older five Generali branches are published as stacked PRs #204--#208;
-leave them open for the user to review and merge.
+The older five Generali branches were merged through PRs #204--#208 into
+simulation main `fd341ef`. Their local branches/worktrees were removed at the
+user's request; exact source archives, symlinks, checksums, retained refs and
+restoration commands are indexed in shared
+`scratch-results/worktree-cleanup-20261207/index.json`. Restore original source
+paths for historical replay; preserve this active synthetic worktree.
 
 ## Dataset roles and input audit (2026-12-05)
 

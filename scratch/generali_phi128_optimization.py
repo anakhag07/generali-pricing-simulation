@@ -1,4 +1,4 @@
-"""Single frozen-phi policy comparison with the matched calibration spline cache."""
+"""Frozen-phi direct-action comparisons with the matched calibration spline cache."""
 from dataclasses import replace
 import importlib.metadata
 import json
@@ -7,10 +7,11 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
-from scipy.sparse import diags
+from scipy.sparse import diags, csr_matrix
 
 from data.full_monotone_spline_cache import ShardedMonotoneSplineCache, _evaluate_mmap_pairwise
 from experiments.envelopes.feature_wild import full_design_weights
@@ -18,7 +19,7 @@ from experiments.launch import LaunchPlan, run_launch_plan
 from experiments.policy_utils import optimization_trace_summary
 from experiments.provenance import file_record, save_arrays_atomic, write_json_atomic
 from experiments.slurm import GPU_PROFILE
-from optimization import Optimization, FirstOrderGradient
+from optimization import Optimization, FirstOrderGradient, SteinDifferenceGradient
 from scratch import generali_manuscript_mlp as manuscript
 from scratch import generali_naive_optimization as naive
 from scratch import generali_previous_year_mlp_optimization as previous
@@ -31,6 +32,16 @@ METHODS = manuscript.METHODS
 def tasks(config):
     if config.get("include_corrected_naive", False):
         raise ValueError("The user excluded phi-corrected naive optimization")
+    if "phis" in config:
+        result = []
+        for estimator in config["estimators"]:
+            result.append(dict(name=estimator+"__naive", objective="nominal", head=None,
+                               phi=None, estimator=estimator))
+            for phi in config["phis"]:
+                for method in METHODS:
+                    result.append(dict(name=f"{estimator}__{phi}__{method}", objective="lower",
+                                       head=method, phi=phi, estimator=estimator))
+        return result
     result = [dict(name="naive", objective="nominal", head=None)]
     for method in METHODS:
         result.append(dict(name="lower-"+method, objective="lower", head=method))
@@ -53,6 +64,14 @@ class SplineResponses:
                                            self.slopes, self.positions, actions)
         q = 1.-churn
         return {"acceptance": q, "nominal": q*((1.+actions)*self.premium-self.loss)}
+
+    def evaluate_many(self, actions):
+        a = np.asarray(actions, dtype=float)
+        rows = np.broadcast_to(self.positions, a.shape)
+        churn, _ = _evaluate_mmap_pairwise(self.grid, self.values, self.derivatives,
+                                          self.slopes, rows, a)
+        q = 1.-churn
+        return {"acceptance":q, "nominal":q*((1.+a)*self.premium-self.loss)}
 
     def action_derivatives(self, actions):
         a = np.asarray(actions, dtype=float)
@@ -77,14 +96,18 @@ class DirectActions:
             raise ValueError("Require one price action per customer")
         return a
 
+    def weighted_grad(self, actions, X, weights):
+        self.value(actions, X)
+        return np.asarray(weights, dtype=float)
+
 
 class DirectActionObjective:
-    def __init__(self, response, band, X, floor):
+    def __init__(self, response, band, X, floor, *, exact_derivatives=True):
         self.response, self.band, self.X = response, band, X
         self.acceptance_floor, self.policy = floor, DirectActions()
         self._actions = self._parts = None
         self.n = len(X)
-        if band is not None:
+        if band is not None and exact_derivatives:
             import jax
             import jax.numpy as jnp
             # Each row's feature map depends only on its own action. Therefore
@@ -136,6 +159,53 @@ class DirectActionObjective:
     def _step_metrics(self, actions, X):
         self.record_theta = np.asarray(actions).copy()
         return {"mean_acceptance":self.mean_acceptance(actions, X)}
+
+
+class SteinDirectObjective(DirectActionObjective):
+    """Value-only action queries; independent objective and constraint streams."""
+    def __init__(self, response, band, X, floor, settings, constraint_rng):
+        super().__init__(response, band, X, floor, exact_derivatives=False)
+        if band is not None:
+            import jax
+            # Evaluate probes sequentially on device, avoiding an m*N*width tensor.
+            self._penalties_many = jax.jit(lambda a: jax.lax.map(lambda row: band._components(row)[2], a))
+        acceptance = SimpleNamespace(policy=self.policy, value=self.mean_acceptance,
+            _value_batch_many=lambda x,a: self.response.evaluate_many(a)["acceptance"])
+        self.constraint_estimator = Optimization(acceptance, X, SteinDifferenceGradient(),
+            t_steps=1, n_grad_samples=settings["n_grad_samples"], sigma=settings["sigma"],
+            perturbation_space="u", gradient_rng=constraint_rng)
+
+    def _value_batch_many(self, X, actions):
+        value = -self.response.evaluate_many(actions)["nominal"]
+        if self.band is not None:
+            value += np.asarray(self._penalties_many(actions))
+        return value
+
+    def mean_acceptance_grad(self, actions, X):
+        estimator = self.constraint_estimator
+        return estimator.gradient.theta_grad(estimator, actions, estimator._full_indices)
+
+    def hess(self, actions):
+        # A zero curvature model keeps trust-constr sparse without derivative access.
+        return csr_matrix((self.n,self.n))
+
+    def acceptance_hess(self, actions, multiplier):
+        return csr_matrix((self.n,self.n))
+
+
+class Progress:
+    """Save scalar progress; Optimization retains the exact action iterates."""
+    def __init__(self, output, objective, rngs):
+        self.output, self.objective, self.rngs = output, objective, rngs
+        self.started = time.perf_counter()
+
+    def log_step(self, method, step, mean_u, value, gradient_norm, **metrics):
+        entry = dict(step=step, mean_action=mean_u, objective=value, gradient_norm=gradient_norm,
+                     seconds=time.perf_counter()-self.started, **metrics)
+        with (self.output/"trace.jsonl").open("a") as stream:
+            stream.write(json.dumps(entry)+"\n")
+        if step <= 5 or step % 25 == 0:
+            print(f"{method} step {step}: objective={-value:.6f}, acceptance={metrics['mean_acceptance']:.9f}", flush=True)
 
 
 def ordered_cache(cache, rows, ids):
@@ -195,27 +265,32 @@ def prepare(config, config_path, output):
     save_arrays_atomic(output/"response_state.npz", calibration_acceptance=qheld,
         calibration_nominal=nominal, calibration_target=residual,
         historical_acceptance=historical["acceptance"], historical_profit=historical["nominal"])
-    name = config["phi"]
-    record = parent["representations"][name]
-    rep = manuscript._state(_checked(record["artifact"]))
-    features = manuscript._state(_checked(record["features"]))
-    phi, seeds = features["features"], features["draw_seeds"]
-    assert rep["widths"].tolist() == [128, 128, 16]
-    assert len(seeds) == config["bootstrap"]["count"]
-    signs = np.stack([2*np.random.default_rng(int(s)).integers(0, 2, len(held), dtype=np.int8)-1 for s in seeds])
-    weights, weighting = full_design_weights(phi, config["kappa"])
     bands, diagnostics = {}, []
-    for method, w in zip(METHODS, (np.ones(len(held)), weights)):
-        band = previous.fit_band(phi, residual, w, signs, config["bootstrap"]["delta"])
-        path = output/"bands"/method/"band.npz"
-        save_arrays_atomic(path, **band)
-        bands[method] = file_record(path)
-        diagnostics.append(dict(head=method, postfit_rmse=float(np.sqrt(np.mean(band["residuals"]**2))),
-            postfit_mae=float(np.mean(abs(band["residuals"]))), critical=float(band["critical"]),
-            max_leverage=float(band["leverage"].max()), condition_number=float(band["condition_number"]),
-            **({} if method == "ols" else weighting)))
-        if method != "ols":
-            assert band["leverage"].max() <= weighting["weighted_leverage_bound"]+1e-12
+    names = config.get("phis", [config.get("phi")])
+    representations = {name:parent["representations"][name] for name in names}
+    reference_seeds = None
+    for name, record in representations.items():
+        rep = manuscript._state(_checked(record["artifact"]))
+        features = manuscript._state(_checked(record["features"]))
+        phi, seeds = features["features"], features["draw_seeds"]
+        assert len(seeds) == config["bootstrap"]["count"]
+        if reference_seeds is not None:
+            np.testing.assert_array_equal(seeds, reference_seeds)
+        reference_seeds = seeds
+        signs = np.stack([2*np.random.default_rng(int(s)).integers(0, 2, len(held), dtype=np.int8)-1 for s in seeds])
+        weights, weighting = full_design_weights(phi, config["kappa"])
+        for method, w in zip(METHODS, (np.ones(len(held)), weights)):
+            band = previous.fit_band(phi, residual, w, signs, config["bootstrap"]["delta"])
+            key = f"{name}/{method}" if "phis" in config else method
+            path = output/"bands"/key/"band.npz"
+            save_arrays_atomic(path, **band)
+            bands[key] = file_record(path)
+            diagnostics.append(dict(phi=name, head=method, postfit_rmse=float(np.sqrt(np.mean(band["residuals"]**2))),
+                postfit_mae=float(np.mean(abs(band["residuals"]))), critical=float(band["critical"]),
+                max_leverage=float(band["leverage"].max()), condition_number=float(band["condition_number"]),
+                **({} if method == "ols" else weighting)))
+            if method != "ols":
+                assert band["leverage"].max() <= weighting["weighted_leverage_bound"]+1e-12
     pd.DataFrame(diagnostics).to_csv(output/"calibration_diagnostics.csv", index=False)
     sources = naive._snapshot(output)
     for path in (Path(__file__), ROOT/"scratch/generali_manuscript_mlp.py",
@@ -227,14 +302,15 @@ def prepare(config, config_path, output):
     contract = dict(config=config, tasks=tasks(config), sources=sources,
         parent=file_record(parent_path), spline_manifest=file_record(cache_root/"manifest.json"),
         prepared=parent["prepared"], phi_inputs=parent["phi_inputs"], preprocessing=parent["preprocessing"],
-        representation=record, rows=parent["rows"], calibration_rows=parent["calibration_rows"],
+        representation=representations[names[0]], representations=representations,
+        rows=parent["rows"], calibration_rows=parent["calibration_rows"],
         spline_responses=file_record(output/"spline_responses.npz"), response_state=file_record(output/"response_state.npz"),
         bands=bands, acceptance_floor=config["acceptance_floor"], seeds=parent["seeds"],
         source_revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         environment={p: importlib.metadata.version(p) for p in ("numpy", "scipy", "jax", "jaxlib")},
         preparation_seconds=time.perf_counter()-started,
         separation="Frozen previous-year phi, fresh heads on held-out calibration outcomes, original 20k optimization covariates; no training targets loaded or phi fitting.",
-        policy="Direct optimization over 20,000 customer price actions. No shared context-to-price function. Exact gradients and sparse diagonal curvature in repository trust-constr.",
+        policy="Direct optimization over 20,000 customer price actions with repository trust-constr. First-order uses exact derivatives; Stein uses value-only probes and sparse zero curvature.",
         lower_formula="nominal - max(0, width - residual_fit); original asymmetric transfer, capped at nominal",
         selection="128-128-16 had best mean OLS test RMSE; seed 2 had smallest OLS test RMSE within it. Descriptive selection, not fresh test evaluation.")
     write_json_atomic(output/"resolved_config.json", config)
@@ -255,11 +331,17 @@ def load(output, task, gpu=True):
     if task["head"] is None:
         pass
     else:
-        rep = manuscript._state(_checked(c["representation"]["artifact"]))
+        record = c["representations"][task["phi"]] if task.get("phi") else c["representation"]
+        rep = manuscript._state(_checked(record["artifact"]))
         inputs = manuscript._state(_checked(c["phi_inputs"]))["optimization"]
-        saved_band = manuscript._state(_checked(c["bands"][task["head"]]))
+        key = f"{task['phi']}/{task['head']}" if task.get("phi") else task["head"]
+        saved_band = manuscript._state(_checked(c["bands"][key]))
         band = previous.FrozenBand(inputs, rep, _read(_checked(c["preprocessing"])), saved_band, gpu=gpu)
-    objective = DirectActionObjective(response, band, state["X"], c["acceptance_floor"])
+    if task.get("estimator") == "stein":
+        objective = SteinDirectObjective(response, band, state["X"], c["acceptance_floor"],
+            c["config"]["optimizer"], rngs["constraint_gradient"])
+    else:
+        objective = DirectActionObjective(response, band, state["X"], c["acceptance_floor"], exact_derivatives=gpu)
     return c, state, objective, rngs, inputs, rep, saved_band
 
 
@@ -294,14 +376,19 @@ def optimize(output, task, pilot=False):
         previous.verify_band(obj, inputs, rep, saved_band, _read(_checked(c["preprocessing"])),
                              np.linspace(-.13, .23, len(state["X"])))
     theta0 = np.full(len(state["X"]), c["config"]["initial_action"])
-    if pilot or task["head"] is None:
+    is_stein = task.get("estimator") == "stein"
+    if not is_stein and (pilot or task["head"] is None):
         write_json_atomic(folder/"derivative_validation.json", verify_derivatives(obj, state))
     obj.parts(theta0, state["X"])
-    obj.grad(theta0,state["X"]); obj.hess(theta0)
-    progress = naive._Progress(folder, obj, rngs)
     settings = c["config"]["optimizer"]
-    optimizer = Optimization(obj, state["X"], FirstOrderGradient(), algorithm="trust-constr",
-        t_steps=5 if pilot else settings["max_steps"], n_grad_samples=1, sigma=.01,
+    if not is_stein:
+        obj.grad(theta0,state["X"]); obj.hess(theta0)
+    progress = Progress(folder, obj, rngs)
+    max_steps = settings.get("stein_max_steps", settings["max_steps"]) if is_stein else settings["max_steps"]
+    optimizer = Optimization(obj, state["X"], SteinDifferenceGradient() if is_stein else FirstOrderGradient(), algorithm="trust-constr",
+        t_steps=settings.get("pilot_steps",5) if pilot else max_steps,
+        n_grad_samples=settings.get("n_grad_samples",50) if is_stein else 1, sigma=settings.get("sigma",.005),
+        perturbation_space="u", gradient_rng=rngs["objective_gradient"],
         grad_norm_tol=settings["grad_norm_tol"], initial_constr_penalty=settings["initial_constr_penalty"],
         step_reporter=progress, parameter_bounds=tuple(c["config"]["action_bounds"]),
         objective_hess=obj.hess, acceptance_hess=obj.acceptance_hess, sparse_constraint_jacobian=True)
@@ -310,6 +397,23 @@ def optimize(output, task, pilot=False):
                 slurm_job_id=os.environ.get("SLURM_JOB_ID"), status="running")
     write_json_atomic(folder/"summary.json", base)
     theta, trace = optimizer.solve(theta0)
+    values, acceptance = np.asarray(trace.objective_values), np.asarray(trace.mean_acceptance_values)
+    feasible_steps = np.flatnonzero(np.isfinite(values) & (acceptance >= c["acceptance_floor"]))
+    if not len(feasible_steps):
+        raise RuntimeError("No feasible repository iterate, including initialization")
+    selected_step = int(min(feasible_steps, key=lambda i:values[i]))
+    selected_actions = np.asarray(trace.theta_values[selected_step])
+    selected = obj.parts(selected_actions, state["X"])
+    cache = ShardedMonotoneSplineCache(Path(c["config"]["spline_cache"]))
+    np.testing.assert_allclose(selected["acceptance"],cache.acceptance(state["row_indices"],selected_actions,pairwise=True),atol=1e-14,rtol=0.)
+    if saved_band is not None:
+        previous.verify_band(obj, inputs, rep, saved_band, _read(_checked(c["preprocessing"])), selected_actions)
+    save_arrays_atomic(folder/"selected.npz", **selected, row_indices=state["row_indices"])
+    selected_metrics = dict(step=selected_step, objective=float(-values[selected_step]),
+        mean_profit=float(selected["nominal"].mean()), mean_acceptance=float(selected["acceptance"].mean()),
+        mean_price=float(selected_actions.mean()), fraction_ge_19pct=float(np.mean(selected_actions >= .19)),
+        fraction_ge_19_9pct=float(np.mean(selected_actions >= .199)),
+        gain_per_customer=float(np.mean(selected["nominal"]-manuscript._state(_checked(c["response_state"]))["historical_profit"])))
     parts = obj.parts(theta, state["X"])
     cache = ShardedMonotoneSplineCache(Path(c["config"]["spline_cache"]))
     q = cache.acceptance(state["row_indices"], parts["actions"], pairwise=True)
@@ -320,6 +424,7 @@ def optimize(output, task, pilot=False):
         theta_trace=np.asarray(trace.theta_values), objective_trace=trace.objective_values,
         gradient_norm_trace=trace.theta_grad_norms, acceptance_trace=trace.mean_acceptance_values)
     summary = dict(**{**base, "status": "complete"}, seconds=time.perf_counter()-progress.started,
+        selected=selected_metrics, selected_artifact=file_record(folder/"selected.npz"),
         solver=optimization_trace_summary(trace), artifact=file_record(folder/"policy.npz"),
         mean_profit=float(parts["nominal"].mean()), mean_acceptance=float(q.mean()),
         acceptance_floor=c["acceptance_floor"], feasible=bool(q.mean() >= c["acceptance_floor"]),
@@ -336,9 +441,14 @@ def run(args, argv, config, config_path, output):
     if _read(output/"resolved_config.json") != config:
         raise ValueError("Configuration changed since preparation")
     if stage in ("report", "evaluate"):
+        if "phis" in config:
+            from scratch.plot_generali_phi128_optimization import report_sweep
+            return report_sweep(output)
         from scratch.plot_generali_phi128_optimization import report
         return report(output)
     if stage == "pilot":
+        if "phis" in config:
+            return sweep_pilot(config, output)
         task = next(t for t in tasks(config) if t["name"] == "lower-wls-kappa-1.5")
         summary = optimize(output, task, pilot=True)
         if summary["seconds"]*config["optimizer"]["max_steps"]/5 > 3000:
@@ -348,9 +458,62 @@ def run(args, argv, config, config_path, output):
     gate = _read(output/"pilot_passed.json"); _checked(gate["contract"])
     assert gate["status"] == "passed"
     resources = config["slurm"]
-    profile = replace(GPU_PROFILE, partition=resources["partition"], cpus_per_task=4,
-                      memory="32G", time="01:00:00", job_name="phi128-spline-optimization")
+    profile = replace(GPU_PROFILE, partition=resources["partition"], cpus_per_task=resources["cpus_per_task"],
+                      memory=resources["mem"], time=resources["time_limit"], job_name="phi128-spline-optimization")
     plan = LaunchPlan(name="phi128-spline-optimization", task_count=len(tasks(config)), requires_jax=True,
         run_task=lambda i, context: optimize(output, tasks(config)[i]), runs_root=str(output/"launch"),
         default_launch="local", default_array=True, slurm_profile=profile)
     run_launch_plan(plan, args=args, argv=[str(ROOT/"scratch/plot_generali_profit_residuals.py"), *argv], cwd=ROOT)
+
+
+def sweep_pilot(config, output):
+    """Check all maps, perturbation bias, and the largest-map runtime before launch."""
+    import gc
+    import jax
+    audits = []
+    for phi in config["phis"]:
+        task = next(t for t in tasks(config) if t.get("phi") == phi and t["head"] == "wls-kappa-1.5" and t["estimator"] == "first_order")
+        c,state,obj,rngs,inputs,rep,band = load(output,task)
+        a = np.linspace(-.13,.23,len(inputs))
+        previous.verify_band(obj, inputs, rep, band, _read(_checked(c["preprocessing"])), a)
+        audits.append(dict(phi=phi, feature_and_band_replay="passed", derivatives=verify_derivatives(obj,state)))
+        del obj,inputs,rep,band
+        gc.collect(); jax.clear_caches()
+    diagnostics = []
+    phi = config["main_phi"]
+    task = next(t for t in tasks(config) if t.get("phi") == phi and t["head"] == "wls-kappa-1.5" and t["estimator"] == "first_order")
+    c,state,exact,_,inputs,rep,band = load(output,task)
+    n = len(state["X"])
+    for sigma in config["pilot_sigmas"]:
+        settings = {**config["optimizer"],"sigma":sigma}
+        obj = SteinDirectObjective(exact.response,exact.band,state["X"],c["acceptance_floor"],settings,
+                                  np.random.default_rng(c["seeds"]["constraint_gradient"]))
+        for label,a in (("initial",np.full(n,config["initial_action"])),("action_range",np.linspace(-.1,.2,n))):
+            est=Optimization(obj,state["X"],SteinDifferenceGradient(),t_steps=1,n_grad_samples=settings["n_grad_samples"],
+                sigma=sigma,perturbation_space="u",gradient_rng=np.random.default_rng(c["seeds"]["objective_gradient"]))
+            tick=time.perf_counter()
+            actual=est.gradient.theta_grad(est,a,est._full_indices)
+            duration=time.perf_counter()-tick
+            expected=exact.grad(a,state["X"])
+            w=np.random.default_rng(c["seeds"]["objective_gradient"]).normal(size=settings["n_grad_samples"])
+            diagnostics.append(dict(sigma=sigma,actions=label,seconds=duration,
+                relative_error=float(np.linalg.norm(actual-expected)/np.linalg.norm(expected)),
+                cosine=float(np.dot(actual,expected)/(np.linalg.norm(actual)*np.linalg.norm(expected))),
+                normalized_error_diagnostic=float(np.linalg.norm(actual/np.mean(w*w)-expected)/np.linalg.norm(expected))))
+    write_json_atomic(output/"pilot_diagnostics.json",dict(maps=audits,sigma_diagnostics=diagnostics,
+        normalization="Second-moment normalization is diagnostic only; production uses the unchanged repository estimator."))
+    del exact,obj,inputs,rep,band
+    gc.collect();jax.clear_caches()
+    largest=max(config["phis"],key=lambda name:sum(map(int,name.split("-seed-")[0].split("-")[1:])))
+    summaries=[]
+    for estimator in config["estimators"]:
+        task=next(t for t in tasks(config) if t.get("phi")==largest and t["head"]=="wls-kappa-1.5" and t["estimator"]==estimator)
+        summary=optimize(output,task,pilot=True)
+        summaries.append(summary)
+        budget=config["optimizer"]["stein_max_steps"] if estimator=="stein" else config["optimizer"]["max_steps"]
+        projected=summary["seconds"]*budget/config["optimizer"]["pilot_steps"]
+        if projected > config["pilot_runtime_limit_seconds"]:
+            raise RuntimeError(f"{estimator} projects {projected:.0f}s beyond task allowance")
+        gc.collect();jax.clear_caches()
+    write_json_atomic(output/"pilot_passed.json",dict(status="passed",summaries=summaries,
+        contract=file_record(output/"contract.json"),restart="Uniform 8% actions and both existing RNG streams restart in every production solve"))

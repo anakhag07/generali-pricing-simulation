@@ -1,5 +1,20 @@
 # Agent Instructions
 
+## All-phi main-text comparison (2026-12-06)
+
+The user authorized all twelve frozen previous-year phi maps on the SAME 20,000
+optimization customers and matched spline cache, plus 4,999 calibration rows.
+Use `scratch/generali_all_phi_direct_actions.json` through the existing manuscript
+entry point. Compare base naive and OLS/WLS lower endpoints using first-order
+references and value-only action-space Stein differences. Main-text figures use
+Stein; select the main phi by previous-year OLS predictive RMSE, independently of
+pricing outcomes. Keep the 88% floor, [-10%,+20%] bounds, exact seed pairing,
+and no phi-corrected naive arm. No phi or curve retraining. See
+`docs/all_phi_direct_actions.md`. Local numerical commits are authorized.
+Preserve previous frozen worktrees and output contracts. The thesis real-data
+section and experiment appendix are authorized targets; keep existing colors
+and use compact horizontal Matplotlib figures.
+
 ## Direct-action comparison (2026-12-06)
 
 The latest user request replaces the proposed shared-policy run with one price

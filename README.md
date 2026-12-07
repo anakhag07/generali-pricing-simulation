@@ -60,6 +60,11 @@ instead of creating temporary package directories; see `AGENTS.md`.
 
 ### Residual-heteroskedastic studies
 
+The current main-text Generali comparison extends direct customer prices to all
+twelve frozen previous-year maps, using the matched spline cache, OLS/WLS, and
+first-order/Stein estimators. See [the protocol](docs/all_phi_direct_actions.md)
+and `scratch/generali_all_phi_direct_actions.json`.
+
 The previous-year MLP downstream comparison reuses the manuscript MLP entry point
 to compare twelve frozen maps with OLS/WLS and the two supplied acceptance artifacts
 on the same 20,000 covariates. It includes two naive baselines, a GPU parity/timing

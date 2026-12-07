@@ -13,6 +13,118 @@ from scratch.generali_manuscript_mlp import _state
 from scratch.generali_phi128_optimization import load, METHODS
 
 
+def report_sweep(output):
+    """Replay saved feasible iterates; main figures use only Stein allocations."""
+    output=Path(output)
+    c=_read(output/"contract.json")
+    target=output/"report"
+    if target.exists():
+        raise FileExistsError(f"Preserve existing report: {target}")
+    missing=[t["name"] for t in c["tasks"] if not (output/"tasks"/t["name"]/"summary.json").exists()]
+    if missing:
+        raise RuntimeError(f"Incomplete tasks: {missing}")
+    target.mkdir()
+    _,state,nominal,_,_,_,_=load(output,c["tasks"][0],gpu=False)
+    historical=_state(_checked(c["response_state"]))
+    logged=state["historical_actions"]
+    support=np.quantile(logged,[.05,.95])
+    center=np.full(len(logged),np.median(logged))
+    sensitivity=np.abs(nominal.response.evaluate(center+.01)["acceptance"]-nominal.response.evaluate(center-.01)["acceptance"])/.02
+    cuts=np.quantile(sensitivity,[1/3,2/3]);groups=np.digitize(sensitivity,cuts)
+    policies,table,records,group_rows={ },[],[],[]
+    for task in c["tasks"]:
+        folder=output/"tasks"/task["name"]
+        s=_read(folder/"summary.json")
+        assert s["status"]=="complete" and s["contract"]["sha256"]==file_record(output/"contract.json")["sha256"]
+        p=_state(_checked(s["selected_artifact"]))
+        np.testing.assert_array_equal(p["row_indices"],state["row_indices"])
+        evaluated=nominal.response.evaluate(p["actions"])
+        for key in ("nominal","acceptance"):
+            np.testing.assert_allclose(p[key],evaluated[key],atol=1e-12,rtol=0.)
+        assert p["acceptance"].mean() >= c["acceptance_floor"]
+        assert np.all((p["actions"]>=-.1)&(p["actions"]<=.2))
+        trace=pd.read_json(folder/"solver_trace.jsonl",lines=True)
+        chosen=trace[trace.nit==s["selected"]["step"]]
+        row=dict({**task,**s["selected"]},iterations=s["solver"]["steps"],seconds=s["seconds"],
+            final_feasible=s["feasible"],final_optimality=s["solver"]["optimality"],
+            selected_optimality=float(chosen.iloc[0].optimality) if len(chosen)==1 else None,
+            termination=s["solver"]["message"],
+            fraction_within_historical_90pct=float(np.mean((p["actions"]>=support[0])&(p["actions"]<=support[1]))),
+            fraction_le_minus9pct=float(np.mean(p["actions"]<=-.09)),
+            gain_total=float(np.sum(p["nominal"]-historical["historical_profit"])))
+        # Keep the objective label separate from its numeric endpoint.
+        row["objective_kind"]=task["objective"]
+        row["objective"]=s["selected"]["objective"]
+        table.append(row);policies[task["name"]]=p
+        records.extend([file_record(folder/"summary.json"),s["selected_artifact"]])
+        for group,mask in [("All",np.ones(len(logged),dtype=bool)),*[(label,groups==i) for i,label in enumerate(("Low","Medium","High"))]]:
+            local_support=np.quantile(logged[mask],[.05,.95])
+            group_rows.append(dict(name=task["name"],group=group,n=int(mask.sum()),
+                gain_per_customer=float(np.mean(p["nominal"][mask]-historical["historical_profit"][mask])),
+                acceptance=float(p["acceptance"][mask].mean()),support_low=local_support[0],support_high=local_support[1],
+                fraction_within_group_historical_90pct=float(np.mean((p["actions"][mask]>=local_support[0])&(p["actions"][mask]<=local_support[1])))))
+    frame=pd.DataFrame(table)
+    for i,row in frame.iterrows():
+        counterpart=row['name'].replace('stein__','first_order__')
+        ref=frame[frame.name==counterpart].iloc[0]
+        frame.loc[i,'first_order_minus_selected_objective']=ref.objective-row.objective
+    frame.to_csv(target/"comparison.csv",index=False)
+    pd.DataFrame(group_rows).to_csv(target/"elasticity_comparison.csv",index=False)
+    pd.DataFrame(dict(source_row_index=state["row_indices"],logged_action=logged,elasticity_group=groups,
+        **{name:p['actions'] for name,p in policies.items()})).to_csv(target/"pricing_coordinates.csv",index=False)
+    from scratch.generali_naive_optimization import HISTORICAL_COLOR, OPTIMIZED_COLOR
+    plt.rcParams.update({"figure.titlesize":16,"axes.titlesize":14,"axes.labelsize":12,
+        "xtick.labelsize":10,"ytick.labelsize":10,"legend.fontsize":10})
+    main_phi=c["config"]["main_phi"]
+    figures=target/"figures";figures.mkdir()
+    main_tasks=[t for t in c["tasks"] if t['estimator']=='stein' and (t['phi'] is None or t['phi']==main_phi)]
+    curve_rows=[]
+    edges=np.linspace(-10,20,31)
+    def histogram(ax,actions,mask,label,color):
+        counts=np.histogram(actions[mask]*100,edges)[0]
+        ax.stairs(counts/mask.sum(),edges,fill=True,alpha=.45,color=color,label=label)
+    for task in main_tasks:
+        p=policies[task['name']]
+        label='naive' if task['head'] is None else task['head']
+        _,_,obj,_,_,_,_=load(output,task,gpu=False)
+        grid=np.linspace(-.1,.2,121)
+        curves={key:[] for key in ('nominal','acceptance','lower','upper') if key in p or key in ('nominal','acceptance')}
+        for a in grid:
+            parts=obj.parts(np.full(len(logged),a),state['X'])
+            for key in curves:curves[key].append(float(parts[key].mean()))
+            curve_rows.append(dict(method=label,action=a,**{key:curves[key][-1] for key in curves}))
+        fig,(curve,hist)=plt.subplots(1,2,figsize=(10,3.1),constrained_layout=True)
+        if 'lower' in curves:
+            curve.fill_between(100*grid,curves['lower'],curves['upper'],color='C0',alpha=.2,label='Mean transferred band')
+        curve.plot(100*grid,curves['nominal'],color='C0',label='Model prediction')
+        curve.axhline(p['nominal'].mean(),color=OPTIMIZED_COLOR,linestyle='--',label='Selected allocation')
+        curve.axhline(historical['historical_profit'].mean(),color=HISTORICAL_COLOR,linestyle=':',label='Historical prices')
+        curve.set(xlabel='Price change (%)',ylabel='Mean predicted profit');curve.legend(loc='best')
+        all_rows=np.ones(len(logged),dtype=bool)
+        histogram(hist,logged,all_rows,'Historical',HISTORICAL_COLOR)
+        histogram(hist,p['actions'],all_rows,'Optimized',OPTIMIZED_COLOR)
+        hist.set(xlabel='Price change (%)',ylabel='Fraction per 1-point bin');hist.legend()
+        fig.savefig(figures/f'{label}_profit_and_pricing.pdf',format='pdf');plt.close(fig)
+        fig,axes=plt.subplots(1,3,figsize=(10,3.1),constrained_layout=True,sharey=True)
+        for i,ax in enumerate(axes):
+            mask=groups==i
+            histogram(ax,logged,mask,'Historical',HISTORICAL_COLOR)
+            histogram(ax,p['actions'],mask,'Optimized',OPTIMIZED_COLOR)
+            ax.set(title=('Low elasticity','Medium elasticity','High elasticity')[i],xlabel='Price change (%)',ylabel='Fraction per 1-point bin')
+        axes[0].legend()
+        fig.savefig(figures/f'{label}_elasticity_pricing.pdf',format='pdf');plt.close(fig)
+    pd.DataFrame(curve_rows).to_csv(target/'mean_curves.csv',index=False)
+    main=frame[(frame.estimator=='stein')&(frame.phi.isna()|(frame.phi==main_phi))]
+    main.to_csv(target/'main_text_comparison.csv',index=False)
+    write_json_atomic(target/'historical.json',dict(mean_profit=float(historical['historical_profit'].mean()),
+        mean_acceptance=float(historical['historical_acceptance'].mean()),mean_price=float(logged.mean()),
+        support_quantiles=[.05,.95],support_interval=support.tolist(),elasticity_cuts=cuts.tolist(),main_phi=main_phi))
+    write_json_atomic(output/'collection.json',dict(status='complete',completed=len(frame),new_optimization=False,
+        contract=file_record(output/'contract.json'),inputs=records,
+        outputs=[file_record(p) for p in sorted(target.rglob('*')) if p.is_file()]))
+    print(main.to_string(index=False),flush=True)
+
+
 def report(output):
     output = Path(output)
     c = _read(output/"contract.json")

@@ -62,3 +62,29 @@ The `report/` subfolder is the current deliverable. Submit the thin worker
 optimize (array 0-49, max concurrency 3), and report. Numerical sources freeze
 after prepare. Supporting thesis targets are the real-data subsection of
 `chapters/12-01-generali-experiments.tex` and `appendices/experimental-details.tex`.
+
+## December 7 quota recovery and report
+
+The original sweep left 21 complete outputs, two partial outputs and 27 absent
+outputs after the user-reported quota failure. `recover_all_phi_selected.py`
+verified the existing selected allocation for index 16 against the cache, frozen
+band and complete scalar trace; `summary.recovered.json` records the missing
+full history. The original partial files remain unchanged. Index 17 was archived
+with checksums under `scratch-results/all-phi-direct-action-quota-recovery-20261207`.
+Array 32089663 reruns indices 17,20-24,26-29,32-49 with frozen numerical sources.
+Collector 32089877 and appendix update 32090178 follow it. The original collector
+script was copied by Slurm before appendix synchronization was added, so the
+separate synchronization job is needed for this launch only.
+
+`python -m scratch.report_all_phi_progress --output <result> --refresh` validates
+saved allocations, reports incomplete tasks explicitly, and renders the main six
+Stein figures plus all-phi tables. `--refresh` archives the previous report with
+checksums. The main figures have been visually checked and inserted into the
+thesis; tables explicitly mark pending results. Original numerical sources and
+contract remain pinned at 29893fb; reporting-only commits do not change them.
+
+The main phi is the best seed within the architecture having lowest mean
+previous-year OLS test RMSE: architecture 128-128-16 (60.574265 +/- 0.003068),
+seed 2 (60.571441). The lowest individual score among all twelve is 64-64-16
+seed 0 (60.447348), a distinct selection rule. Keep the pinned main phi and make
+this distinction explicit. Pricing outcomes do not select the representation.

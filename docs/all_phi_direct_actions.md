@@ -45,7 +45,8 @@ vectors. Follow the inherited three-concurrent-GPU limit.
 The user selected previous-year OLS predictive test RMSE as the main-text criterion,
 giving `mlp-128-128-16-seed-2`. This is descriptive selection on an inspected test
 set. Pricing results do not select phi. All main pricing plots use Stein results;
-first-order comparisons and the remaining maps belong in the appendix. Historical
+the remaining maps belong in the appendix. Per the latest user instruction,
+first-order comparisons are private numerical references and stay outside the draft. Historical
 support diagnostics use the fixed logged-action 5th/95th quantiles, globally and
 within fixed smooth-acceptance elasticity tertiles. They are descriptive and do
 not establish joint covariate-action coverage. Real counterfactual profit is unknown.
@@ -71,16 +72,19 @@ verified the existing selected allocation for index 16 against the cache, frozen
 band and complete scalar trace; `summary.recovered.json` records the missing
 full history. The original partial files remain unchanged. Index 17 was archived
 with checksums under `scratch-results/all-phi-direct-action-quota-recovery-20261207`.
-Array 32089663 reruns indices 17,20-24,26-29,32-49 with frozen numerical sources.
-Collector 32089877 and appendix update 32090178 follow it. The original collector
+Array 32089663 completed retries for indices 17,20-24,26-29,32-49 with frozen numerical sources.
+Collector 32089877 and appendix update 32090178 completed. The original collector
 script was copied by Slurm before appendix synchronization was added, so the
 separate synchronization job is needed for this launch only.
 
 `python -m scratch.report_all_phi_progress --output <result> --refresh` validates
 saved allocations, reports incomplete tasks explicitly, and renders the main six
-Stein figures plus all-phi tables. `--refresh` archives the previous report with
+Stein figures, five appendix figures, and all-phi tables. `--refresh` archives the previous report with
 checksums. The main figures have been visually checked and inserted into the
-thesis; tables explicitly mark pending results. Original numerical sources and
+thesis; all 25 Stein results and all 50 numerical allocations are now available.
+The draft appendix uses Stein only; `first_order_reference_tables.tex` and
+`comparison.csv` retain first-order comparisons for the user. No numerical
+source, fitted model, cached curve or selected action changed. Original numerical sources and
 contract remain pinned at 29893fb; reporting-only commits do not change them.
 
 The main phi is the best seed within the architecture having lowest mean
@@ -88,3 +92,11 @@ previous-year OLS test RMSE: architecture 128-128-16 (60.574265 +/- 0.003068),
 seed 2 (60.571441). The lowest individual score among all twelve is 64-64-16
 seed 0 (60.447348), a distinct selection rule. Keep the pinned main phi and make
 this distinction explicit. Pricing outcomes do not select the representation.
+
+The completed appendix has one three-criterion comparison and four compact
+2-by-3 pricing-distribution figures (one architecture per figure, OLS/WLS rows
+and seed columns). `appendix_histogram_coordinates.csv` records all 720 bins;
+`stein_desiderata.csv` records the 24 lower-endpoint allocations. Superseded
+Generali draft protocols were replaced by the current protocol; their text is
+preserved with its hash under `scratch-results/all-phi-direct-action-validation/superseded-appendix/`.
+The earlier experiment artifacts and contracts remain unchanged.

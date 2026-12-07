@@ -13,7 +13,11 @@ and no phi-corrected naive arm. No phi or curve retraining. See
 `docs/all_phi_direct_actions.md`. Local numerical commits are authorized.
 Preserve previous frozen worktrees and output contracts. The thesis real-data
 section and experiment appendix are authorized targets; keep existing colors
-and use compact horizontal Matplotlib figures.
+and use compact horizontal Matplotlib figures. The sweep is complete: 49 full
+archives plus one independently recovered selected allocation. The current
+report has six main and five appendix vector PDFs. Per the latest user
+instruction, first-order comparisons remain private numerical references in
+result files and are excluded from the real-data draft and appendix.
 
 ## Direct-action comparison (2026-12-06)
 

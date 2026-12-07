@@ -1,5 +1,23 @@
 # Agent Instructions
 
+## Current synthetic target-supremum round (2026-12-07)
+
+The user approved 200 repetitions, coverage over the 1,000 independent fixed
+optimization covariates and every real action, and the compact Generali figure
+style. The full 35-dimensional total-degree-three feature map represents the
+quartic pair's cubic residual exactly. Use
+`manifests/synthetic-manuscript-target-supremum.json` and
+`docs/synthetic_target_supremum.md`; the protocol extends the existing
+polynomial-residual manifest family. Numerical sources are frozen at `65c2c69`.
+Pilot job 32127601 supplies repetition 0: 132.1 seconds numerical work,
+175 seconds Slurm elapsed, 600636 KiB peak memory. All 15,000 saved actions
+have gap bounds at most 1e-6, with no unresolved checks; an independent audit
+matches 6,000 exhaustive bootstrap fibers. Keep this repetition in the run.
+Reporters and audits may change independently of frozen numerical sources.
+Results are shared `results/synthetic-manuscript-target-supremum/`.
+The older five Generali branches are published as stacked PRs #204--#208;
+leave them open for the user to review and merge.
+
 ## Dataset roles and input audit (2026-12-05)
 
 This section supersedes older dataset-path and alias descriptions below.

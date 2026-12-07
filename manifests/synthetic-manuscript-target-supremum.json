@@ -1,0 +1,83 @@
+{
+  "kind": "wild_bootstrap_envelopes",
+  "study_mode": "polynomial_residual",
+  "protocol": "thesis_target_supremum",
+  "name": "synthetic-manuscript-target-supremum",
+  "band_target": "residual",
+  "transfer": "asymmetric",
+  "n": 5000,
+  "degree": 3,
+  "evaluation_contexts": 1000,
+  "repetitions": 200,
+  "repetitions_per_task": 1,
+  "functions": {
+    "model": "shifted_quartic",
+    "shift": 0.2,
+    "quartic_coefficient": 6.25,
+    "predictor_offset": 0.05
+  },
+  "design": {
+    "logging": "gaussian",
+    "jitter_sd": 0.2
+  },
+  "noise": {
+    "central_sd": 0.1,
+    "outside_sd": 1.0,
+    "high_fraction": 0.05,
+    "homoskedastic": "match_design_average_variance"
+  },
+  "noise_settings": [
+    "homoskedastic",
+    "random_high_variance",
+    "high_leverage_variance"
+  ],
+  "kappas": [
+    1,
+    1.5,
+    2,
+    3
+  ],
+  "target": {
+    "contexts": "independent_fixed",
+    "actions": "real_line"
+  },
+  "bootstrap": {
+    "B": 999,
+    "delta": 0.05,
+    "multipliers": "rademacher",
+    "residuals": "raw",
+    "calibration": "target_supremum"
+  },
+  "seeds": {
+    "contexts": 202612021,
+    "actions": 202612022,
+    "profile": 202612023,
+    "observations": 202612024,
+    "method": 202612025
+  },
+  "optimizer": {
+    "method": "first_order",
+    "step_rule": "l-bfgs-b",
+    "starts": [
+      -0.5,
+      0,
+      0.5
+    ],
+    "t_steps": 300,
+    "gradient_tolerance": 1e-08,
+    "ftol": 1e-14,
+    "global_gap_tolerance": 1e-06
+  },
+  "reporting": {
+    "quadrature_points": 64
+  },
+  "launch": {
+    "mode": "slurm",
+    "array": "repetition",
+    "array_max_parallel": 8,
+    "partition": "mit_preemptable",
+    "cpus_per_task": 1,
+    "memory": "4G",
+    "time": "02:00:00"
+  }
+}

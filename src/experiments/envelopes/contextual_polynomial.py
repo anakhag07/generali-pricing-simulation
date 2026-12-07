@@ -14,26 +14,33 @@ from experiments.offline_bootstrap_math import strict_conjunction_empty
 from .quadratic import VARIABLE, nonnegative_on_real_line
 
 
-def synthetic_parameters(x):
+def synthetic_parameters(x, *, quartic=False):
     """Return the fixed contextual center and discrepancy slope."""
     x = np.asarray(x)
+    if quartic:
+        return x[..., 0], np.zeros(x.shape[:-1])
     return .1 + x @ np.array([.2, -.15, .1]), .8+.15*x[..., 0]+.1*x[..., 1]*x[..., 2]
 
 
-def synthetic_values(x, actions):
+def synthetic_values(x, actions, *, quartic=False):
     """Evaluate truth, fixed predictor and residual at arbitrary real actions."""
-    mu, b = synthetic_parameters(x)
+    mu, b = synthetic_parameters(x, quartic=quartic)
     r = np.asarray(actions)-mu
+    if quartic:
+        truth = -r*r-6.25*r**4
+        residual = -.6*r+1.5*r*r-5*r**3
+        return truth, truth-residual, residual
     return -r*r, -.8*r*r+b*r, -.2*r*r-b*r
 
 
 class TotalDegreeBasis:
     """Affine-rescaled monomials spanning the unchanged total-degree space."""
 
-    def __init__(self, x, actions, degree):
+    def __init__(self, x, actions, degree, *, quartic=False):
         if type(degree) is not int or not 0 <= degree <= 5:
             raise ValueError('Require degree in 0..5.')
-        mu, _ = synthetic_parameters(x)
+        self.quartic = quartic
+        mu, _ = synthetic_parameters(x, quartic=quartic)
         z = np.column_stack((x, np.asarray(actions)-mu))
         self.degree = degree
         self.center, self.scale = z.mean(axis=0), z.std(axis=0)
@@ -44,7 +51,7 @@ class TotalDegreeBasis:
 
     def evaluate(self, x, actions):
         """Return the full total-degree design, including the intercept."""
-        mu, _ = synthetic_parameters(x)
+        mu, _ = synthetic_parameters(x, quartic=self.quartic)
         z = (np.column_stack((x, np.asarray(actions)-mu))-self.center)/self.scale
         return np.prod(z[:, None, :]**self.powers[None, :, :], axis=2)
 
@@ -170,9 +177,9 @@ def positive_conjunction_empty(coefficients, interval=None):
     return bool(strict_conjunction_empty(exact)), True
 
 
-def fiber_coverage(b, fitted, squared, support):
+def fiber_coverage(b, fitted, squared, support, *, quartic=False):
     """Check actual residual and transferred function coverage on R and support."""
-    truth = np.array([0., -b, -.2])
+    truth = np.array([0., -.6, 1.5, -5.]) if quartic else np.array([0., -b, -.2])
     error = pol.polysub(truth, fitted)
     deficit = pol.polysub(pol.polymul(error, error), squared)
     out, refinements = [], 0
@@ -192,11 +199,18 @@ def fiber_coverage(b, fitted, squared, support):
 class FiberObjective(Objective):
     """Negative mean over separate scalar actions, with exact branch derivatives."""
 
-    def __init__(self, b, fitted=None, squared=None, *, oracle=False):
+    def __init__(self, b, fitted=None, squared=None, *, oracle=False, quartic=False):
         self.b = np.asarray(b)
         self.fitted, self.squared, self.oracle = fitted, squared, oracle
+        self.quartic = quartic
 
     def values(self, r):
+        if self.quartic:
+            u = np.asarray(r) if self.oracle else np.asarray(r)-.2
+            value = -u*u-6.25*u**4+(0. if self.oracle else .05)
+            if self.fitted is not None:
+                value -= evaluate_fibers(self.fitted, self.squared, r)[2]
+            return value
         if self.oracle:
             return -np.asarray(r)**2
         value = -.8*np.asarray(r)**2+self.b*r
@@ -205,6 +219,15 @@ class FiberObjective(Objective):
         return value
 
     def derivatives(self, r):
+        if self.quartic:
+            u = np.asarray(r) if self.oracle else np.asarray(r)-.2
+            derivative = -2*u-25*u**3
+            if self.fitted is not None:
+                h, w, _, _ = evaluate_fibers(self.fitted, self.squared, r)
+                dh = pol.polyval(r, pol.polyder(self.fitted.T), tensor=False)
+                dv = pol.polyval(r, pol.polyder(self.squared.T), tensor=False)
+                derivative -= np.where(w-h > 0, dv/(2*w)-dh, 0.)
+            return derivative
         if self.oracle:
             return -2*np.asarray(r)
         derivative = -1.6*np.asarray(r)+self.b
@@ -233,27 +256,31 @@ def solve_fibers(objective, start, settings):
     return actions, summary
 
 
-def _gap_check(b, h, v, value, tolerance):
-    nominal = np.array([0., b, -.8])
+def _nominal_coefficients(b, quartic):
+    return np.array([0., .6, -2.5, 5., -6.25]) if quartic else np.array([0., b, -.8])
+
+
+def _gap_check(b, h, v, value, tolerance, *, quartic=False):
+    nominal = _nominal_coefficients(b, quartic)
     level = float(np.nextafter(value+tolerance, np.inf))
     first = pol.polysub(nominal, [level])
     second = pol.polyadd(first, h)
     return positive_conjunction_empty([first, second, pol.polysub(pol.polymul(second, second), v)])
 
 
-def _additional_starts(b, h, v, lo, hi):
-    nominal = np.array([0., b, -.8])
+def _additional_starts(b, h, v, lo, hi, *, quartic=False):
+    nominal = _nominal_coefficients(b, quartic)
     derivative = pol.polyder(pol.polyadd(nominal, h))
     stationary = pol.polysub(4*pol.polymul(pol.polymul(derivative, derivative), v),
                             pol.polymul(pol.polyder(v), pol.polyder(v)))
     kink = pol.polysub(pol.polymul(h, h), v)
-    roots = np.r_[_roots(stationary)[0], _roots(kink)[0], b/1.6, lo, hi]
+    roots = np.r_[_roots(stationary)[0], _roots(kink)[0], .2 if quartic else b/1.6, lo, hi]
     return roots[(roots >= lo) & (roots <= hi)]
 
 
-def optimize_lower(b, fitted, squared, settings):
+def optimize_lower(b, fitted, squared, settings, *, quartic=False):
     """Optimize with repository endpoints and enclose each global supremum."""
-    objective = FiberObjective(b, fitted, squared)
+    objective = FiberObjective(b, fitted, squared, quartic=quartic)
     actions, attempts = None, []
     selected_success = np.zeros(len(b), dtype=bool)
     for start in settings['starts']:
@@ -265,34 +292,38 @@ def optimize_lower(b, fitted, squared, settings):
     values = objective.values(actions)
     center = b/1.6
     radius = np.sqrt(np.maximum(0., (b*b/3.2-values)/.8))
+    if quartic:
+        center = np.full(len(b), .2)
+        difference = np.maximum(0., .05-values)
+        radius = np.sqrt(2*difference/(1+np.sqrt(1+25*difference)))
     intervals = np.column_stack((center-radius, center+radius))
     gaps, refined = np.full(len(b), np.nan), 0
     repairs = []
     for i in range(len(b)):
         try:
-            okay, refinement = _gap_check(b[i], fitted[i], squared[i], values[i], settings['global_gap_tolerance'])
+            okay, refinement = _gap_check(b[i], fitted[i], squared[i], values[i], settings['global_gap_tolerance'], quartic=quartic)
             refined += refinement
             if not okay:
-                scalar = FiberObjective(b[i:i+1], fitted[i:i+1], squared[i:i+1])
+                scalar = FiberObjective(b[i:i+1], fitted[i:i+1], squared[i:i+1], quartic=quartic)
                 # Roots propose starts only: every retained action is an actual repository endpoint.
-                for start in _additional_starts(b[i], fitted[i], squared[i], *intervals[i]):
+                for start in _additional_starts(b[i], fitted[i], squared[i], *intervals[i], quartic=quartic):
                     candidate, trace = solve_fibers(scalar, start, settings)
                     val = scalar.values(candidate)[0]
                     repairs.append({'context': i, 'start': float(start), 'action': float(candidate[0]), **trace})
                     if val > values[i]:
                         actions[i], values[i], selected_success[i] = candidate[0], val, trace['success']
-                okay, refinement = _gap_check(b[i], fitted[i], squared[i], values[i], settings['global_gap_tolerance'])
+                okay, refinement = _gap_check(b[i], fitted[i], squared[i], values[i], settings['global_gap_tolerance'], quartic=quartic)
                 refined += refinement
             if okay:
                 gaps[i] = settings['global_gap_tolerance']
             else:
                 # A reference upper value, not a replacement optimizer action.
-                low, high = 0., max(0., b[i]**2/3.2-values[i])+settings['global_gap_tolerance']
+                low, high = 0., max(0., (.05 if quartic else b[i]**2/3.2)-values[i])+settings['global_gap_tolerance']
                 for _ in range(40):
                     if high-low <= settings['global_gap_tolerance']:
                         break
                     mid = (low+high)/2
-                    bounded, _ = _gap_check(b[i], fitted[i], squared[i], values[i], mid)
+                    bounded, _ = _gap_check(b[i], fitted[i], squared[i], values[i], mid, quartic=quartic)
                     if bounded:
                         high = mid
                     else:

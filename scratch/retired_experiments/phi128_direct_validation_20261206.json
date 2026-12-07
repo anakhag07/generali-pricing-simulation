@@ -1,0 +1,46 @@
+{
+  "all_selected_feasible": true,
+  "artifacts": [
+    {
+      "bytes": 2097,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/phi128-direct-action-validation/slurm-31963698.out",
+      "sha256": "66569587bc57cf79d976b37ab1702f40bfbcfe271afb3881dc3184d6695be2e2"
+    },
+    {
+      "bytes": 10897,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/phi128-direct-action-validation/tests.xml",
+      "sha256": "fb91d3dfd04efc24d565aefd54e22196c4322387848fc0b4bb9e26b11a4d91bd"
+    },
+    {
+      "bytes": 912,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/phi128-direct-action-validation/run_budget_check.sh",
+      "sha256": "8b92efa98a8ffc22f7b67c394df8194f53b2a6a2b245c01e2bc2381ff353aff8"
+    },
+    {
+      "bytes": 4297,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/phi128-direct-action-validation/cpu-demo/planted_logistic_base__20261206_154613/summary.json",
+      "sha256": "a6954a770e88b337f019c28c200448e7e155b792f077d2f5cb34e66e846d87fd"
+    },
+    {
+      "bytes": 224,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/phi128-direct-action-validation/cpu-demo/planted_logistic_base__20261206_154613/plots/optimization/steps.csv",
+      "sha256": "84ef9c5dcb7eb73151ed36ab70b3e54b01b33bdb172c9521b02938a951a5953d"
+    }
+  ],
+  "cpu_demo": "passed",
+  "focused_tests": "80 passed",
+  "full_thesis_build": "passed with four existing unresolved app:scb references",
+  "gpu_derivative_checks": "20000 rows passed",
+  "numerical_data_unchanged_after_layout": true,
+  "pdf_open_and_text_bounds": "passed",
+  "pdf_visual_inspection": "passed",
+  "source_commit": "49d6d24",
+  "source_snapshot_hashes": "passed",
+  "status": "passed",
+  "thesis_appendix_build": "passed",
+  "thesis_source": {
+    "bytes": 33102,
+    "path": "/home/anakhag/projects/generali-pricing/MEng-Thesis/appendices/experimental-details.tex",
+    "sha256": "1fc3e8309f949b8400bb220540d73ba14818f95e05f3726c1d00ce678d24669e"
+  }
+}

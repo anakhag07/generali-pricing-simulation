@@ -1,5 +1,87 @@
 # Agent Instructions
 
+## All-phi main-text comparison (2026-12-06)
+
+The user authorized all twelve frozen previous-year phi maps on the SAME 20,000
+optimization customers and matched spline cache, plus 4,999 calibration rows.
+Use `scratch/generali_all_phi_direct_actions.json` through the existing manuscript
+entry point. Compare base naive and OLS/WLS lower endpoints using first-order
+references and value-only action-space Stein differences. Main-text figures use
+Stein; select the main phi by previous-year OLS predictive RMSE, independently of
+pricing outcomes. Keep the 88% floor, [-10%,+20%] bounds, exact seed pairing,
+and no phi-corrected naive arm. No phi or curve retraining. See
+`docs/all_phi_direct_actions.md`. Local numerical commits are authorized.
+Preserve previous frozen worktrees and output contracts. The thesis real-data
+section and experiment appendix are authorized targets; keep existing colors
+and use compact horizontal Matplotlib figures. The sweep is complete: 49 full
+archives plus one independently recovered selected allocation. The current
+report has six main and five appendix vector PDFs. Per the latest user
+instruction, first-order comparisons remain private numerical references in
+result files and are excluded from the real-data draft and appendix.
+
+## Direct-action comparison (2026-12-06)
+
+The latest user request replaces the proposed shared-policy run with one price
+variable per customer while retaining the 88% portfolio acceptance constraint.
+Use the existing manuscript entry point's `phi128-matched-spline` revision,
+one frozen 128-128-16 seed-2 map, and the new matched spline cache. Run only
+base naive and OLS/WLS lower-bound objectives; the user explicitly excluded
+phi-corrected naive. No representation training or spline fitting. See
+`docs/phi128_direct_actions.md`. This supersedes the older as-is artifact and
+shared-policy instructions for this new comparison only; retain their outputs.
+
+## Previous-year MLP downstream optimization (2026-12-06)
+
+The user authorized the two supplied acceptance artifacts as-is, including the
+wrapper's different embedded trees and original sparse cache/fallback behavior.
+Use the existing `--manuscript-mlp` entry point with revision
+`previous-year-mlp-acceptance`. The new study uses all 12 frozen previous-year
+maps, fresh OLS/full-design WLS heads on 4,999 held-out calibration rows, and the
+exact earlier 20,000 optimization covariates. Do not retrain phi or rebuild
+smoothing curves. Only a study-local in-memory SciPy coefficient compatibility
+repair is authorized; keep the wrapper out of the runtime registry.
+The 48 calibrated solves plus two naive baselines use identical numerical floor,
+bounds, optimizer settings and paired random streams. GPU evaluation of arbitrary
+MLP depths must account for U at encoded column 10, before categorical one-hot
+columns. Source snapshots freeze after prepare; preserve this checkout while
+jobs are queued or running. See `docs/previous_year_mlp_optimization.md`,
+MATH §7.24c and the shared `previous-year-mlp-acceptance` deliverables directory.
+
+## Previous-year MLP representation study
+
+The user explicitly confirmed `Y_G_Loss` is observed loss. The new
+`previous-year-mlp` revision trains and assesses phi exclusively on the 2022
+previous-year data, preserving its existing 80/20 memberships. Do not load either
+2023 dataset or reuse an old phi for this study. The fixed supplied calibration-XGB
+model files only construct the base profit prediction at logged actions.
+The four tanh stacks are 16→16, 64→64→16, 128→128→16 and 256→256→128→16,
+each at three seeds. Fit GPU JAX losses through the repository L-BFGS-B optimizer;
+all feature maps have sixteen learned columns plus intercept. Internal validation
+is carved from training only. Matched OLS/full-design WLS readouts also use only
+previous-year training responses; no confidence bands are inferred from these
+non-independent readouts. The user requested ranking by observed test error:
+label this descriptive model selection, not a fresh test assessment of its winner.
+Use the existing residual entry point's `--previous-year-mlp`/stage interface and
+`scratch/generali_previous_year_mlp.json`; see MATH 7.20a and the residual-basis
+study guide. Results are shared `results/glm-spline-profit-dispersion/previous-year-mlp/`.
+Historical completed contracts and the separate calibration/optimization work
+remain unchanged. New numerical sources must stay frozen after preparation.
+
+The twelve GPU fits completed under numerical commit `761f39d` and Slurm array
+`31841803`. Best mean test OLS RMSE is 60.574 ± 0.003 (initialization SD) for
+128→128→16; 64→64→16 has slightly lower MAE. Capacity gains are modest.
+All runs use validation early stopping, not certified neural convergence.
+The eligible split is 147,675 train / 36,907 test, with 132,907 neural-fit and
+14,768 internal-validation rows. All twelve maps remain available for downstream
+comparisons; no calibration or optimized-action performance has been measured.
+`scratch/verify_previous_year_mlp.py` audits saved hashes, splits, checkpoints,
+prediction replay, metrics, leverage and vector PDFs without fitting. The report
+and `verification.json`/`execution.json` are in the result folder. Pilot/demo
+archives are indexed by `scratch/retired_experiments/previous_year_mlp_validation_20261205.json`.
+The additional training-loss PDF and its provenance JSON live at the result root.
+`scratch/plot_previous_year_mlp_training_loss.py` replays the twelve histories;
+the frozen numerical sources and original report stay unchanged.
+
 ## Dataset roles and input audit (2026-12-05)
 
 This section supersedes older dataset-path and alias descriptions below.
@@ -21,8 +103,8 @@ held-out, none previous-year). Its probability columns are acceptance then churn
 raw XGB classifiers return churn then acceptance. Cached inference currently fails
 on serialized SciPy interpolator compatibility; independent saved-coefficient
 analysis is diagnostic, not verified wrapper inference. Keep it out of the runtime
-registry. The previous-year `Y_G_Loss` uses decimal commas and has unverified
-observed/predicted provenance. The reproducible driver is
+registry. The previous-year `Y_G_Loss` uses decimal commas; the user subsequently
+confirmed it is observed loss (see the new study above). The reproducible driver is
 `scratch/audit_calibration_inputs.py`; the single deliverables folder is shared
 `results/calibration-inputs-eda/`. See `docs/calibration_inputs_eda.md`.
 
@@ -32,8 +114,8 @@ The requested previous-year 80/20 split is in that folder's `previous-year-split
 `phi_previous_year_train_test` PCG64 stream owns only this membership. Original
 cells and input bytes are preserved; assignments and hashes are saved. Use inner
 validation within train to select phi; reserve test for final assessment.
-No new phi or policy has been trained. The optimization cohort and previous-year
-loss provenance remain unresolved. The current manuscript adapter still pins
+The original input audit trained no phi or policy; the subsequent phi study is
+documented above. The optimization cohort remains unresolved. The current manuscript adapter still pins
 the old MLP hash; the workflow/missing-work audit is in the input EDA guide.
 
 The December 2 synthetic counterpart is `manifests/synthetic-manuscript-weighting.json`,

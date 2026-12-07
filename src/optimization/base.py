@@ -5,7 +5,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any, Callable
 
 import numpy as np
-from scipy.optimize import NonlinearConstraint, minimize
+from scipy.optimize import Bounds, NonlinearConstraint, minimize
+from scipy.sparse import csr_matrix
 
 from objective.base import Objective
 from objective.utils import _mean_action
@@ -59,6 +60,10 @@ class Optimization:
         gradient_rng: np.random.Generator | None = None,
         rng: np.random.Generator | None = None,
         minimize_fn: MinimizeFn = minimize,
+        parameter_bounds: tuple[Any, Any] | None = None,
+        objective_hess: Callable | None = None,
+        acceptance_hess: Callable | None = None,
+        sparse_constraint_jacobian: bool = False,
     ) -> None:
         """Configure SciPy-based optimization over theta.
 
@@ -86,6 +91,10 @@ class Optimization:
             gradient_rng: Random number generator for stochastic gradient perturbations.
             rng: Backward-compatible fallback RNG used when stream-specific RNGs are omitted.
             minimize_fn: SciPy minimize function (for testing).
+            parameter_bounds: Optional lower/upper parameter bounds, kept feasible.
+            objective_hess: Optional Hessian callback of the minimized objective.
+            acceptance_hess: Optional Hessian callback of multiplier times acceptance.
+            sparse_constraint_jacobian: Represent the portfolio constraint sparsely.
         """
         if perturbation_space not in {"theta", "u"}:
             raise ValueError("perturbation_space must be 'theta' or 'u'.")
@@ -109,6 +118,12 @@ class Optimization:
         self.gradient_rng = gradient_rng if gradient_rng is not None else fallback_rng
         self.rng = self.gradient_rng
         self._minimize_fn = minimize_fn
+        self.parameter_bounds = parameter_bounds
+        self.objective_hess = objective_hess
+        self.acceptance_hess = acceptance_hess
+        self.sparse_constraint_jacobian = bool(sparse_constraint_jacobian)
+        if (objective_hess is not None or acceptance_hess is not None or sparse_constraint_jacobian) and algorithm != STEP_RULE_TRUST_CONSTR:
+            raise ValueError("Hessian and sparse constraint options require trust-constr.")
 
         if hasattr(x_samples, "iloc") and hasattr(x_samples, "columns"):
             x_arr = x_samples.reset_index(drop=True).copy()
@@ -220,18 +235,25 @@ class Optimization:
             floor = acceptance_floor()
             if floor is None:
                 raise ValueError("step_rule='trust-constr' requires objective.acceptance_floor.")
+            curvature = {} if self.acceptance_hess is None else {"hess": self.acceptance_hess}
+            def jacobian(values):
+                array = np.atleast_2d(values)
+                return csr_matrix(array) if self.sparse_constraint_jacobian else array
             if callable(getattr(self.objective, "constraint_margin", None)):
+                if self.acceptance_hess is not None:
+                    raise ValueError("Acceptance Hessian cannot be used with a custom constraint margin.")
                 return NonlinearConstraint(
                     fun=lambda theta_vec: np.asarray([constraint_margin_fn(theta_vec)], dtype=float),
                     lb=np.asarray([0.0], dtype=float),
                     ub=np.asarray([np.inf], dtype=float),
-                    jac=lambda theta_vec: np.atleast_2d(constraint_margin_grad_fn(theta_vec)),
+                    jac=lambda theta_vec: jacobian(constraint_margin_grad_fn(theta_vec)),
                 )
             return NonlinearConstraint(
                 fun=lambda theta_vec: np.asarray([mean_acceptance_fn(theta_vec)], dtype=float),
                 lb=np.asarray([floor], dtype=float),
                 ub=np.asarray([np.inf], dtype=float),
-                jac=lambda theta_vec: np.atleast_2d(mean_acceptance_grad_fn(theta_vec)),
+                jac=lambda theta_vec: jacobian(mean_acceptance_grad_fn(theta_vec)),
+                **curvature,
             )
 
         def trust_constr_callback(theta_vec: np.ndarray, state: Any | None = None) -> bool:
@@ -391,7 +413,16 @@ class Optimization:
                 "method": scipy_method(self.algorithm),
                 "options": options,
             }
+            if self.parameter_bounds is not None:
+                low, high = [np.broadcast_to(np.asarray(v, dtype=float), theta0.shape) for v in self.parameter_bounds]
+                if np.any(low >= high) or np.any(theta0 < low) or np.any(theta0 > high):
+                    raise ValueError("Invalid parameter bounds or infeasible starting parameters.")
+                minimize_kwargs["bounds"] = Bounds(low, high, keep_feasible=True)
             if self.algorithm == STEP_RULE_TRUST_CONSTR:
+                if self.objective_hess is not None:
+                    minimize_kwargs["hess"] = self.objective_hess
+                if self.sparse_constraint_jacobian:
+                    options["sparse_jacobian"] = True
                 if acceptance_floor() is not None:
                     minimize_kwargs["constraints"] = [trust_constr_constraint()]
                 minimize_kwargs["callback"] = trust_constr_callback

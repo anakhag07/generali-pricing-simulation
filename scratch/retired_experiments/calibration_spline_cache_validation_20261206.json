@@ -1,0 +1,17 @@
+{
+  "focused_tests": "21 passed in 6.75 s",
+  "command": "pytest -q tests/data/test_full_monotone_spline_cache.py tests/scripts/test_previous_year_mlp_optimization.py tests/scripts/test_build_full_monotone_spline_cache.py",
+  "cpu_demo": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/calibration-spline-cache-validation/cpu-demo/planted_logistic_base__20261206_151922/summary.json",
+      "bytes": 4292,
+      "sha256": "862f1a7e4a80def80bbad6a81cf3fbb95177f2774f4099da340ea77d1972db23"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/calibration-spline-cache-validation/cpu-demo/planted_logistic_base__20261206_151922/plots/optimization/steps.csv",
+      "bytes": 224,
+      "sha256": "84ef9c5dcb7eb73151ed36ab70b3e54b01b33bdb172c9521b02938a951a5953d"
+    }
+  ],
+  "role": "Cache validation and repository two-step CPU demo; no scientific policy results"
+}

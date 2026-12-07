@@ -60,6 +60,17 @@ instead of creating temporary package directories; see `AGENTS.md`.
 
 ### Residual-heteroskedastic studies
 
+The current main-text Generali comparison extends direct customer prices to all
+twelve frozen previous-year maps, using the matched spline cache, OLS/WLS, and
+first-order/Stein estimators. See [the protocol](docs/all_phi_direct_actions.md)
+and `scratch/generali_all_phi_direct_actions.json`.
+
+The previous-year MLP downstream comparison reuses the manuscript MLP entry point
+to compare twelve frozen maps with OLS/WLS and the two supplied acceptance artifacts
+on the same 20,000 covariates. It includes two naive baselines, a GPU parity/timing
+gate, and saved-policy cross-evaluation. See the
+[protocol and launch stages](docs/previous_year_mlp_optimization.md).
+
 The first December 2 synthetic manuscript round runs the correctly specified
 three-context total-degree model with matched OLS/full-design WLS, variance-matched
 noise, independent fixed evaluation contexts, continuous polynomial coverage,
@@ -194,8 +205,22 @@ prepare, pilot, optimize and report stages on the existing diagnostic entry poin
 
 The residual-basis study compares affine, quadratic, cubic and frozen learned
 MLP features with a shared 40/40/20 split and unchanged 20k policy optimization.
+The separate [previous-year GPU MLP revision](docs/generali_residual_basis_study.md#previous-year-only-gpu-mlp-comparison)
+uses only the saved previous-year 80/20 partition and compares four larger tanh
+architectures at fixed feature dimension, with three seeds and matched training-only
+OLS/WLS heads. Use `--previous-year-mlp scratch/generali_previous_year_mlp.json`
+and `--previous-year-mlp-stage prepare|pilot|train|report` through the same entry
+point. It does not use the 2023 calibration dataset or run policy optimization.
+All twelve GPU fits completed; 128→128→16 has the lowest mean test OLS RMSE
+(60.574 ± 0.003 across initialization seeds). All maps and comparison PDFs are
+in shared `results/glm-spline-profit-dispersion/previous-year-mlp/`.
+That folder's `training_loss_curves.pdf` shows all twelve saved training histories;
+`scratch/plot_previous_year_mlp_training_loss.py` generates it without refitting.
+Use `scratch/verify_previous_year_mlp.py <result-folder>` to audit saved outputs
+without training. The study guide explains the small capacity gains and the
+separate downstream calibration/optimization work.
 See [the study protocol](docs/generali_residual_basis_study.md) for execution and
-checkpointing through the existing diagnostic entry point. The `_trimmed.json`
+checkpointing through the existing diagnostic entry point. The historical `_trimmed.json`
 configuration repeats the study after the ten-record exclusion sensitivity
 analysis while preserving original split and multiplier coordinates.
 The `_interactions.json` configuration fits only `[1,x,a,xa]`, then adds

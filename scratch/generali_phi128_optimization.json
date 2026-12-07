@@ -1,0 +1,20 @@
+{
+  "family": "glm-spline-profit-dispersion",
+  "revision": "phi128-matched-spline",
+  "parent": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance",
+  "spline_cache": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/calibration-xgb-spline-cache",
+  "phi": "mlp-128-128-16-seed-2",
+  "include_corrected_naive": false,
+  "kappa": 1.5,
+  "bootstrap": {"count": 1999, "delta": 0.05, "calibration": "coefficient_ellipsoid"},
+  "acceptance_floor": 0.88,
+  "action_bounds": [-0.1, 0.2],
+  "initial_action": 0.08,
+  "optimizer": {
+    "algorithm": "trust-constr", "estimator": "first_order",
+    "decision_variables": "one_price_action_per_customer",
+    "curvature": "exact_sparse_diagonal", "max_steps": 500,
+    "grad_norm_tol": 0.00000001, "initial_constr_penalty": 1.0
+  },
+  "slurm": {"partition": "mit_normal_gpu", "time_limit": "01:00:00", "cpus_per_task": 4, "mem": "32G"}
+}

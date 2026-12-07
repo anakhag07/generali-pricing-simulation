@@ -1,0 +1,63 @@
+{
+  "family": "glm-spline-profit-dispersion",
+  "revision": "phi128-matched-spline",
+  "parent": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance",
+  "spline_cache": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/calibration-xgb-spline-cache",
+  "include_corrected_naive": false,
+  "kappa": 1.5,
+  "bootstrap": {
+    "count": 1999,
+    "delta": 0.05,
+    "calibration": "coefficient_ellipsoid"
+  },
+  "acceptance_floor": 0.88,
+  "action_bounds": [
+    -0.1,
+    0.2
+  ],
+  "initial_action": 0.08,
+  "optimizer": {
+    "algorithm": "trust-constr",
+    "estimator": "first_order",
+    "decision_variables": "one_price_action_per_customer",
+    "curvature": "exact_sparse_diagonal",
+    "max_steps": 5000,
+    "grad_norm_tol": 1e-08,
+    "initial_constr_penalty": 1.0,
+    "stein_max_steps": 500,
+    "sigma": 0.005,
+    "n_grad_samples": 50,
+    "pilot_steps": 10
+  },
+  "slurm": {
+    "partition": "mit_normal_gpu",
+    "time_limit": "02:00:00",
+    "cpus_per_task": 4,
+    "mem": "32G"
+  },
+  "phis": [
+    "mlp-128-128-16-seed-0",
+    "mlp-128-128-16-seed-1",
+    "mlp-128-128-16-seed-2",
+    "mlp-16-16-seed-0",
+    "mlp-16-16-seed-1",
+    "mlp-16-16-seed-2",
+    "mlp-256-256-128-16-seed-0",
+    "mlp-256-256-128-16-seed-1",
+    "mlp-256-256-128-16-seed-2",
+    "mlp-64-64-16-seed-0",
+    "mlp-64-64-16-seed-1",
+    "mlp-64-64-16-seed-2"
+  ],
+  "main_phi": "mlp-128-128-16-seed-2",
+  "estimators": [
+    "first_order",
+    "stein"
+  ],
+  "pilot_sigmas": [
+    0.001,
+    0.005,
+    0.01
+  ],
+  "pilot_runtime_limit_seconds": 6600
+}

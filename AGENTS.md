@@ -1,5 +1,15 @@
 # Agent Instructions
 
+## Semisynthetic full-size pilot (2026-12-07)
+
+The user approved the explicit fitted functions and requested the full-size
+timing pilot, not bulk production. See docs/semisynthetic_target_supremum.md and
+manifests/semisynthetic-manuscript-target-supremum.json. Keep numerical sources
+frozen after prepare. Use the repository optimizer for every reported allocation;
+the invertible acceptance-coordinate parameterization preserves the direct-price
+feasible set. Report feasibility, gradient termination, and independently bounded
+global gaps separately. Preserve all existing studies and frozen inputs.
+
 ## All-phi main-text comparison (2026-12-06)
 
 The user authorized all twelve frozen previous-year phi maps on the SAME 20,000

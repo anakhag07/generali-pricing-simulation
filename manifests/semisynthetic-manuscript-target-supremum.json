@@ -1,0 +1,19 @@
+{
+  "name": "semisynthetic-mlp-target-supremum",
+  "functions": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/semisynthetic-mlp-target-supremum/function-preview/functions.json",
+  "calibration_source": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset-calibration-split.csv",
+  "output": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/semisynthetic-mlp-target-supremum/run",
+  "n": 5000,
+  "N": 20000,
+  "p": 4,
+  "repetitions": 200,
+  "bootstrap": {"B": 999, "delta": 0.05, "order_statistic": 950, "multipliers": "rademacher", "residuals": "raw", "calibration": "target_supremum"},
+  "kappas": [1, 1.5, 2, 3],
+  "noise_settings": ["homoskedastic", "random_high_variance", "high_leverage_variance"],
+  "seeds": {"assignment": 20261207041, "observations": 20261207042, "multipliers": 20261207043},
+  "optimizer": {"algorithm": "trust-constr", "estimator": "first_order", "coordinates": "one_acceptance_probability_per_customer_invertible_to_price", "max_steps": 5000, "gtol": 1e-11, "xtol": 1e-13, "barrier_tol": 1e-13, "initial_barrier_parameter": 1e-5, "initial_barrier_tolerance": 1e-5, "start_price": 0.08, "global_gap_tolerance": 1e-6},
+  "acceptance_floor": 0.88,
+  "action_bounds": [-0.10, 0.20],
+  "certificate": {"fiber_tolerance": 1e-7, "max_rounds": 28},
+  "slurm": {"partition": "mit_preemptable", "cpus_per_task": 1, "memory": "8G", "pilot_time": "04:00:00", "proposed_concurrency": 8}
+}

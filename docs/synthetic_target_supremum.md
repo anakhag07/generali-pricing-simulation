@@ -127,3 +127,26 @@ finite-difference derivatives and repository oracle/nominal recovery.
 Time one full repetition on a compute node before submitting the remaining
 199. Record per-stage runtime, numerical fallback counts, memory and
 projected elapsed time at the actual array concurrency.
+
+## Measured timing and launch
+
+Numerical sources are frozen at `65c2c69`. Full-size pilot job 32127601
+completed repetition 0 in 132.1 numerical seconds (175 seconds Slurm elapsed,
+600636 KiB peak memory). All 15,000 selected actions have certified gaps at
+most 1e-6, with no unresolved coverage/gap checks. The independent audit
+matched 6,000 exhaustive bootstrap fibers; safe upper-bound pruning skipped
+97.3% of fiber root calculations on average. The pilot remains repetition 0.
+
+Array 32128621 runs repetitions 1--199 with eight concurrent one-CPU workers,
+4 GiB memory and a 15-minute scheduler limit per repetition. The pilot projects
+55 minutes of scientific work at full concurrency, or about 73 minutes using
+its full job elapsed time; plan for 1--1.5 hours plus queue/preemption delays.
+Collector/audit job 32128708 follows successful completion of the array.
+The current result folder is `results/synthetic-manuscript-target-supremum/`;
+`execution.json` records the measured estimate and scheduler settings.
+
+The completed code checks comprise 33 focused tests, the repository CPU demo,
+an end-to-end small smoke and its three visually checked vector PDFs, plus
+the full-sized pilot audit. Reporting and validation companions do not alter
+the frozen numerical source contract. The initial Generali stack is separately
+published as PRs #204--#208 for user review and merge.

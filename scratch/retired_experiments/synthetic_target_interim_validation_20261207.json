@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "report_source": {
+    "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-target-supremum/src/experiments/envelopes/target_reporting.py",
+    "bytes": 18866,
+    "sha256": "1ce735d64c50753d6954088e71dee1b2fd1da9cd49543252e84df6e932620b6b"
+  },
+  "entry_point": {
+    "path": "/home/anakhag/projects/generali-pricing/worktrees/feature-synthetic-target-supremum/scratch/report_synthetic_target_interim.py",
+    "bytes": 761,
+    "sha256": "08483f89381a39d137eb2de46b3f6c57bb74224cca113b6b733dd074b30c8aec"
+  },
+  "tests": "3 focused reporting tests passed; actual first-100 report generated successfully",
+  "numerical_sources": "All current numerical source hashes match the frozen contract",
+  "pdfs": "Four one-page vector PDFs opened and visually inspected in memory for clipping, overlap, labels and recorded-data agreement; no raster files saved",
+  "artifacts": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/RESULTS.txt",
+      "bytes": 993,
+      "sha256": "c9330beed86313c86ff6df6c1c2f6a23228f7b15f000b69b9ccce5f0ab998508"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/figure_provenance.json",
+      "bytes": 1920,
+      "sha256": "8b61e18f1d923a996156f801f08608917a9674e52cf0b550ede1eaae64192b5c"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/figures/paired_regret_difference_vs_kappa.pdf",
+      "bytes": 20114,
+      "sha256": "164f61e5acee26add77626a620a0127b53e7a2da1f67290e49f64b80b3845cad"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/figures/representative_bands.pdf",
+      "bytes": 54415,
+      "sha256": "ba37b7061b6a633539c251fb32d007e549e305f6e1c13acf39684fbae4d746a9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/figures/simultaneous_coverage_vs_kappa.pdf",
+      "bytes": 20393,
+      "sha256": "fe8929fa3c620af6c225f1d6c2ca0b41182b4c425a6a925478709c2b4dfbddfe"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/figures/true_regret_vs_kappa.pdf",
+      "bytes": 19035,
+      "sha256": "879db5a563ba5385e20eb0158f7268fd0826a9ad75deb2361a01a35a0cc67f4e"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/main_panel_data.csv",
+      "bytes": 10945,
+      "sha256": "cf6a4bc720567541f96913f755b283a62952e5ebaa81a6f9ed40aab309f04c02"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/paired_comparisons.csv",
+      "bytes": 8525,
+      "sha256": "a5acf19213b04461805d9e263567d9f4379f315848d984b999769db87adf6eaa"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/per_repetition_metrics.csv",
+      "bytes": 466262,
+      "sha256": "295296bb6e8ebb31536323408bbbf025761ab3eef72d77ab7af26f0b1813b2c9"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/representative_band_coordinates.csv",
+      "bytes": 206795,
+      "sha256": "55648a53fa6c966615e0beb92c700c6b93267b13b874a91cdf4c5aba14c58456"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/representative_saved_actions.csv",
+      "bytes": 311,
+      "sha256": "ee41a40f0f89adb6d405b3e2963f767b79f4853731445d5e30ce0364cfcc1701"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/summary.csv",
+      "bytes": 10945,
+      "sha256": "cf6a4bc720567541f96913f755b283a62952e5ebaa81a6f9ed40aab309f04c02"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/results/synthetic-manuscript-target-supremum/interim-report/summary.json",
+      "bytes": 62941,
+      "sha256": "b72fcc5316b2b5d9e939e22c2814fc051bef415327d225067f31625d74f5766a"
+    }
+  ],
+  "cpu_demo": "main.py planted_logistic_base, NumPy, first_order and stein_difference, 128 observations, two steps: passed",
+  "demo_artifacts": [
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-target-supremum-validation/interim-report-demo/planted_logistic_base__20261207_174855/plots/optimization/steps.csv",
+      "bytes": 374,
+      "sha256": "cd2f73f4dc1617c7b86c089d88b9b0cc933409142e25a118840180d0b0616b49"
+    },
+    {
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/synthetic-target-supremum-validation/interim-report-demo/planted_logistic_base__20261207_174855/summary.json",
+      "bytes": 5465,
+      "sha256": "c3cb65546757a82fd13af8e5ceb371554c6829bde0bfcb11411cab93bd92d451"
+    }
+  ]
+}

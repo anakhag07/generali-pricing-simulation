@@ -28,7 +28,7 @@ def coverage_summary(events):
             'unresolved': unknown, 'successes': success, 'denominator': total}
 
 
-def collect_target(project):
+def collect_target(project, *, interim_repetitions=None):
     """Verify immutable artifacts, aggregate repetitions, and render three PDFs."""
     project = Path(project)
     contract = read_json(project/'contract.json')
@@ -36,8 +36,23 @@ def collect_target(project):
         if file_record(rec['path']) != rec:
             raise ValueError('Corrupt prepared input or numerical snapshot.')
     p = contract['contract']['manifest']
+    count = p['repetitions'] if interim_repetitions is None else interim_repetitions
+    if type(count) is not int or not 1 <= count <= p['repetitions']:
+        raise ValueError('Invalid repetition count.')
+    interim = interim_repetitions is not None
+    if interim and count == p['repetitions']:
+        raise ValueError('Use the ordinary collector for the complete run.')
+    destination = project/'interim-report' if interim else project
+    if interim:
+        # A fixed initial prefix avoids selecting whichever tasks finished fastest.
+        if destination.exists():
+            raise FileExistsError('Archive the previous interim report before replacing it.')
+        for index in range(count):
+            if not (project/'repetitions'/f'rep-{index:03d}.json').exists():
+                raise ValueError('The requested fixed repetition prefix is incomplete.')
+        destination.mkdir()
     rows, records = [], []
-    for index in range(p['repetitions']):
+    for index in range(count):
         path = project/'repetitions'/f'rep-{index:03d}.json'
         record = read_json(path)
         if record['contract_sha256'] != contract['sha256'] or record['arrays'] != file_record(record['arrays']['path']):
@@ -49,13 +64,13 @@ def collect_target(project):
     data = pd.DataFrame(rows)
     if data.duplicated(['repetition', 'noise', 'method']).any():
         raise ValueError('Duplicate method/repetition record.')
-    data.to_csv(project/'per_repetition_metrics.csv', index=False)
+    data.to_csv(destination/'per_repetition_metrics.csv', index=False)
     metrics = ['regret', 'width_at_truth', 'critical', 'mean_gap_upper', 'max_gap_upper',
                'mean_regret_bound', 'solver_success_fraction', 'seconds', 'calibration_seconds']
     events = ['transferred_global', 'residual_global']
     summary, paired = [], []
     for (noise, method), group in data.groupby(['noise', 'method'], sort=False):
-        if set(group.repetition) != set(range(p['repetitions'])):
+        if set(group.repetition) != set(range(count)):
             raise ValueError('Missing repetition in a comparison.')
         row = {'noise': noise, 'method': method, 'kappa': None if method == 'ols' else float(method[4:]),
                'repetitions': len(group)}
@@ -89,8 +104,8 @@ def collect_target(project):
         paired.append(comparison)
     summary = pd.DataFrame(summary)
     comparisons = pd.DataFrame(paired)
-    summary.to_csv(project/'summary.csv', index=False)
-    comparisons.to_csv(project/'paired_comparisons.csv', index=False)
+    summary.to_csv(destination/'summary.csv', index=False)
+    comparisons.to_csv(destination/'paired_comparisons.csv', index=False)
     payload = {'config': p, 'rows': summary.to_dict('records'), 'repetition_records': records,
         'source_contract': file_record(project/'contract.json'),
         'coverage_domain': f'All {p["evaluation_contexts"]} independent fixed optimization covariates and all real actions.',
@@ -100,10 +115,15 @@ def collect_target(project):
         'max_global_gap': float(data.max_gap_upper.max()),
         'unresolved_gaps': int(data.unresolved_gaps.sum()),
         'unresolved_coverage_contexts': int(data.unresolved_coverage_contexts.sum()),
-        'covered_bound_failures': int(summary.covered_bound_failures.sum())}
-    write_json_atomic(project/'summary.json', _json_finite(payload))
-    render_target(project, summary)
-    lines = [f'Completed {p["repetitions"]} paired repetitions; conditional on the fixed calibration and optimization cohorts.',
+        'covered_bound_failures': int(summary.covered_bound_failures.sum()),
+        'report_status': 'interim' if interim else 'complete',
+        'included_repetitions': list(range(count)), 'planned_repetitions': p['repetitions']}
+    write_json_atomic(destination/'summary.json', _json_finite(payload))
+    label = f'Interim: first {count} of {p["repetitions"]} repetitions' if interim else None
+    render_target(project, summary, output_dir=destination, status_label=label)
+    if interim:
+        render_paired_regret(destination, comparisons, p, label)
+    lines = [f'{label or f"Completed {count} paired repetitions"}; conditional on the fixed calibration and optimization cohorts.',
         f'Maximum certified global-gap upper bound: {payload["max_global_gap"]:.8g}.',
         f'Unresolved gaps: {payload["unresolved_gaps"]}; unresolved coverage contexts: {payload["unresolved_coverage_contexts"]}.',
         f'Covered regret-bound failures: {payload["covered_bound_failures"]}.',
@@ -114,11 +134,13 @@ def collect_target(project):
         lines.append(f'{noise}: paired WLS-minus-OLS regret at kappa=1.5: {row.regret_mean:.8g}, '
                      f'95% MC interval [{row.regret_ci_low:.8g}, {row.regret_ci_high:.8g}].')
     lines.append('Coverage estimates assess this design and these prespecified thresholds; they do not establish exact finite-sample or population-covariate coverage.')
-    (project/'RESULTS.txt').write_text('\n'.join(lines)+'\n')
+    if interim:
+        lines.append('Interim inspection only: these Monte Carlo intervals are not adjusted for repeated looks; production continues to all 200 prespecified repetitions.')
+    (destination/'RESULTS.txt').write_text('\n'.join(lines)+'\n')
     return payload
 
 
-def render_target(project, summary=None):
+def render_target(project, summary=None, *, output_dir=None, status_label=None):
     """Replay saved metrics, calibrated curves and repository actions only."""
     import matplotlib
     matplotlib.use('Agg')
@@ -131,7 +153,8 @@ def render_target(project, summary=None):
         raise ValueError('Restore the pinned query source before rendering.')
     p = contract['contract']['manifest']
     summary = pd.read_csv(project/'summary.csv') if summary is None else summary
-    out = project/'figures'
+    destination = project if output_dir is None else Path(output_dir)
+    out = destination/'figures'
     out.mkdir(exist_ok=True)
     plots = []
     with plt.rc_context({'figure.titlesize': 16, 'axes.titlesize': 14, 'axes.labelsize': 12,
@@ -165,8 +188,11 @@ def render_target(project, summary=None):
                     ax.axhline(0, color=REFERENCE_COLOR, linestyle=':', label='Oracle')
                 ax.set(xlabel=r'Leverage threshold $\kappa$', ylabel=ylabel, title=NOISE_TITLES[noise], xticks=p['kappas'])
             axes[0].legend()
-            if metric == 'regret':
-                fig.suptitle('Nominal regret = 0.05')
+            title = 'Nominal regret = 0.05' if metric == 'regret' else None
+            if status_label:
+                title = status_label+(' • '+title if title else '')
+            if title:
+                fig.suptitle(title)
             fig.savefig(out/filename, format='pdf')
             plt.close(fig)
             plots.append(file_record(out/filename))
@@ -181,6 +207,8 @@ def render_target(project, summary=None):
         truth = -grid**2-6.25*grid**4
         predictor = -(grid-.2)**2-6.25*(grid-.2)**4+.05
         fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True, constrained_layout=True)
+        if status_label:
+            fig.suptitle(status_label+' • Bands from repetition 0')
         coordinates, actions = [], []
         for j, (ax, index) in enumerate(zip(axes, state['example_indices'])):
             ax.plot(grid, truth, color='black', label='Truth')
@@ -218,13 +246,42 @@ def render_target(project, summary=None):
         fig.savefig(path, format='pdf')
         plt.close(fig)
         plots.append(file_record(path))
-    pd.DataFrame(coordinates).to_csv(project/'representative_band_coordinates.csv', index=False)
-    pd.DataFrame(actions).to_csv(project/'representative_saved_actions.csv', index=False)
-    summary.to_csv(project/'main_panel_data.csv', index=False)
-    write_json_atomic(project/'figure_provenance.json', {'figures': plots,
+    pd.DataFrame(coordinates).to_csv(destination/'representative_band_coordinates.csv', index=False)
+    pd.DataFrame(actions).to_csv(destination/'representative_saved_actions.csv', index=False)
+    summary.to_csv(destination/'main_panel_data.csv', index=False)
+    write_json_atomic(destination/'figure_provenance.json', {'figures': plots, 'status_label': status_label,
         'source': file_record(__file__), 'contract': file_record(project/'contract.json'),
         'style': 'Compact Generali style, OLS C0 blue, WLS #86002d, gray references; vector PDFs only.',
         'examples': 'Repetition 0, high variance at high leverage, kappa=1.5; calibration covariates are illustrative, outside the coverage target.'})
 
 
-__all__ = ['collect_target', 'render_target', 'coverage_summary']
+def render_paired_regret(destination, comparisons, config, status_label):
+    """Show the matched WLS-minus-OLS regret contrast without selecting actions."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    destination = Path(destination)
+    with plt.rc_context({'figure.titlesize': 16, 'axes.titlesize': 14, 'axes.labelsize': 12,
+        'xtick.labelsize': 10, 'ytick.labelsize': 10, 'legend.fontsize': 10}):
+        fig, axes = plt.subplots(1, 3, figsize=(10, 3.5), constrained_layout=True, sharey=True)
+        for ax, noise in zip(axes, config['noise_settings']):
+            rows = comparisons[(comparisons.contrast == 'WLS minus OLS') & (comparisons.noise == noise)].copy()
+            rows['kappa'] = rows.method.str.removeprefix('wls-').astype(float)
+            rows = rows.sort_values('kappa')
+            mean = rows.regret_mean.to_numpy()
+            ax.errorbar(rows.kappa, mean, yerr=np.vstack((mean-rows.regret_ci_low, rows.regret_ci_high-mean)),
+                        color=WLS_COLOR, marker='s', markersize=4, label='Paired difference')
+            ax.axhline(0., color=REFERENCE_COLOR, linestyle=':', label='Equal regret')
+            ax.set(xlabel=r'Leverage threshold $\kappa$', ylabel='WLS minus OLS true regret',
+                   title=NOISE_TITLES[noise], xticks=config['kappas'])
+        axes[0].legend()
+        fig.suptitle(status_label+' • Negative values favor WLS')
+        path = destination/'figures/paired_regret_difference_vs_kappa.pdf'
+        fig.savefig(path, format='pdf')
+        plt.close(fig)
+    provenance = read_json(destination/'figure_provenance.json')
+    provenance['figures'].append(file_record(path))
+    write_json_atomic(destination/'figure_provenance.json', provenance)
+
+
+__all__ = ['collect_target', 'render_target', 'render_paired_regret', 'coverage_summary']

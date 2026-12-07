@@ -150,3 +150,32 @@ an end-to-end small smoke and its three visually checked vector PDFs, plus
 the full-sized pilot audit. Reporting and validation companions do not alter
 the frozen numerical source contract. The initial Generali stack is separately
 published as PRs #204--#208 for user review and merge.
+
+## Interim review and scheduler recovery
+
+The December 7 interim report uses the fixed first 100 repetitions (indices
+0--99), rather than whichever jobs finish fastest. Reproduce with
+`python scratch/report_synthetic_target_interim.py <project> --repetitions 100`.
+It writes a separate `interim-report/` containing the three main figures,
+an additional paired WLS-minus-OLS regret figure, and their numerical data.
+Archive an existing interim report before refreshing it. The original contract
+and planned 200 repetitions remain unchanged. Monte Carlo intervals at this
+interim inspection are exploratory and are not adjusted for repeated looks.
+
+At kappa=1.5, the first 100 repetitions give 67.3% lower mean true regret for
+WLS when high variance aligns with high leverage; regret is 8.8% higher under
+homoskedastic noise and 16.3% higher with randomly located high variance.
+The aligned setting has OLS/WLS simultaneous coverage 97%/99%; this does not
+establish a coverage improvement. All 1.5 million selected interim actions
+have saved global-gap upper bounds at most 1e-6, with no unresolved checks or
+covered regret-bound failures. The representative calibration slices are
+illustrative; coverage and regret use the independent optimization cohort.
+
+Original array task 121 timed out without an experiment output; Slurm recorded
+0.104 CPU seconds and 16,688 KiB peak memory. Retry array 32140866 repeats only
+that missing index, preserving the frozen numerical source and random streams,
+with a 30-minute limit and node1330 excluded. It completed in 2m33s. Collector
+32128708 now depends on `afterany:32128621,afterok:32140866`, so the original
+timeout cannot permanently block collection. Its strict 200-repetition checks
+still reject missing or incompatible results. Scheduler history and status are
+recorded in the result folder's mutable `execution.json` companion.

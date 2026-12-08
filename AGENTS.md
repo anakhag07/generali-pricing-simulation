@@ -18,9 +18,11 @@ the accepted finite-gap reporting policy.
 
 The user approved the explicit fitted functions, completed the full-size timing
 pilot, and subsequently authorized overnight production once necessary
-permissions were addressed. Validation array 32171195 runs repetitions 1-4;
-a numerical audit gate releases repetitions 5-199 at concurrency 16, followed
-by automatic collection. See launch/execution.json under the shared result root
+permissions were addressed. Validation array 32171195 completed repetitions 1-4.
+The approved gate is released; production array 32178926 runs repetitions 5-199
+at concurrency 16, followed by collector 32178983. The additional accuracy-policy
+companion is frozen at 4411e34 and all 25 focused tests plus the CPU demo pass.
+See launch/execution.json under the shared result root
 for all job IDs and dependencies. See docs/semisynthetic_target_supremum.md and
 manifests/semisynthetic-manuscript-target-supremum.json. Keep numerical sources
 frozen after prepare. Use the repository optimizer for every reported allocation;

@@ -205,4 +205,8 @@ mean predicts roughly 3.5 hours for the remaining 195 repetitions at concurrency
 16, plus about 20 minutes for collection. Using the slowest validation time gives
 about 6.6 hours before collection. Plan for roughly 4-7 hours plus queue and
 preemption; retain these measured bounds rather than only the original pilot
-estimate. Current replacement job IDs are in launch/execution.json.
+estimate. Replacement production array 32178926 runs repetitions 5-199 at
+concurrency 16; collector 32178983 follows after any array outcome. The policy
+companion is frozen at 4411e34. All 25 focused tests and the CPU demo pass.
+The approved execution gate was released after checking all 75 saved allocations
+and their immutable audit records. Current job records are in launch/execution.json.

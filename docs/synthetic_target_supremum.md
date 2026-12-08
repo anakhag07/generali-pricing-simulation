@@ -1,5 +1,32 @@
 # Main-text synthetic experiment plan
 
+## Completed deliverables
+
+All 200 paired repetitions and collector/audit 32128708 completed successfully.
+The current result root contains the three final vector figures, numerical
+panel data, paired comparisons, and `verification.json`. All three million
+optimization actions have saved global-gap upper bounds at most 1e-6, with no
+unresolved checks or covered regret-bound failures. At kappa=1.5, WLS reduces
+mean regret by 66.8% when high variance aligns with high leverage; regret
+increases by 8.6% under homoskedastic noise and 11.4% with random high variance.
+OLS/WLS coverage is respectively 96.5%/96.5%, 94.5%/94.0%, and 94.5%/97.0%.
+The paired coverage-difference interval includes zero in the aligned setting.
+
+The final writeup replaces the synthetic section of
+`MEng-Thesis/chapters/12-01-generali-experiments.tex`, with matching details in
+`appendices/experimental-details.tex`. Its three regenerated figures and
+source/data hashes are under the thesis's
+`figures/12-01-generali-experiments/synthetic-target-supremum/`.
+The chapter, full thesis and appendix build; the existing four unresolved
+theory-appendix references in the full thesis are unrelated to this edit.
+All numerical sources and original experiment contracts remain unchanged.
+
+The superseded first-100 interim report is archived with checksums at shared
+`scratch-results/synthetic-target-supremum-interim-20261207/index.json`.
+The older quadratic draft text and thesis figure copies are archived at
+`scratch-results/synthetic-target-supremum-thesis-replacement-20261207/index.json`.
+Its original result folder remains intact.
+
 ## Question and design
 
 At a fixed calibration design, does leverage weighting preserve simultaneous coverage on the optimization covariates, and does it reduce true decision regret when high-variance observations also have high leverage? Use one fully synthetic experiment with three noise assignments. The main comparison is between the two heteroskedastic assignments, which have identical noise scales on different rows.

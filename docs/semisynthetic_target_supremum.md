@@ -1,11 +1,12 @@
-# Semisynthetic target-supremum pilot
+# Semisynthetic target-supremum experiment
 
 The user approved the fitted functions in the shared function-preview artifact
 and requested a full-size timing pilot before production. The pilot uses 5,000
 fixed calibration pairs, 20,000 fixed optimization customers, 999 Rademacher
 draws, three matched-variance noise assignments, and OLS plus kappa 1/1.5/2/3.
-It is repetition zero of a proposed 200-repetition study if its final contract
-is retained. Only the pilot is authorized for launch in this turn.
+It is repetition zero of the 200-repetition study. The user subsequently
+authorized overnight production once all necessary permissions were in place.
+The frozen pilot contract is retained without any numerical-source changes.
 
 The premium function is P(x)=the current premium in euros. Use action a and
 the thesis's g=f-fhat, phi, beta-star, tilde-beta_W and transferred endpoints.
@@ -87,7 +88,9 @@ once. Slurm elapsed is 994 seconds, queue delay 221 seconds, and peak memory
 1,021,660 KiB. At eight workers, four validation repetitions followed by the
 remaining 195 project 6 hours 23 minutes of compute. Budget 8-9 hours plus queue
 and preemption after a 30% allowance, and update from the validation repetitions.
-Recommended resources are one CPU and 4 GiB per worker. Production is not launched.
+Recommended resources are one CPU and 4 GiB per worker. The subsequent overnight
+launch uses sixteen workers; the eight-worker estimate above is retained as
+the original pilot projection.
 
 The independent audit is workspace `outputs/semisynthetic-pilot-audit.py`;
 evidence is the shared result root's `pilot-audit.json` and `launch/execution.json`.
@@ -96,3 +99,62 @@ fits, continuous statistics (including critical draws over every target customer
 and all saved allocations. Maximum statistic discrepancy is 1.27e-13; allocation
 values replay exactly. Numerical source and input hashes match. Reporting-only
 updates do not change the frozen sources or completed artifacts.
+
+## Overnight production authorization and safeguards (2026-12-08 UTC)
+
+The user authorized overnight execution and asked that all required permissions
+be addressed before leaving the run unattended. Slurm submission/status and
+quota checks are approved. The partition permits 1,024 CPUs and 256 submitted
+jobs per user; this experiment requests at most sixteen CPUs and 64 GiB total
+for its workers. There were no other live user jobs at the resource check.
+Home usage was 183 GiB, below the 195 GiB soft / 200 GiB hard limits; remaining
+outputs are projected at approximately 2-3 GiB. Existing simulation_env and
+local inputs suffice for workers, audits, and PDF collection.
+
+The five methods are OLS plus WLS at kappa 1, 1.5, 2, and 3. WLS uses
+w_i=min(1,(kappa*p/n)/h_i), with full-design leverage h_i. All methods fit the
+same fixed four-column ReLU representation; there are no five neural networks
+or hidden-layer training runs. ReLU evaluation is cheap, while its nonsmooth
+hinges can affect solver termination. The 1e-11 gradient tolerance was chosen
+conservatively for the 1e-6 objective-gap target; it is not a statistical
+requirement and does not itself certify that objective gap. Retain the audited
+settings for this run; the speedup is increased concurrency, not a changed
+function, number of repetitions, bootstrap size, or optimizer tolerance.
+
+Validation array 32171195 runs repetitions 1-4. A separate audit gate checks
+repetitions 0-4 and the interrupted-result resume test before releasing the
+195-task production array (5-199, concurrency 16). The final collector is
+scheduled after any production-array outcome so partial failures are recorded.
+Invalid dependencies cancel dependent production rather than leaving it waiting
+indefinitely. Workers request one CPU, 4 GiB, four hours, and Slurm requeue;
+completed method artifacts are reused after restart. Exact job IDs and scheduler
+dependencies are recorded in the shared launch/execution.json.
+
+The numerical sources remain aa38f40. New operational companions are
+scratch/run_semisynthetic_repetition.sh, scratch/collect_semisynthetic_experiment.sh,
+scratch/semisynthetic_production.py, and scratch/semisynthetic_reporting.py.
+Their separate production-contract.json pins source hashes and the original
+numerical contract. Every bulk worker checks the passed validation gate and
+operational hashes before entering the frozen runner. Nineteen focused tests,
+the CPU demo, original pilot replay, and interrupted-result resume check pass.
+The three report PDFs were rendered and visually checked using repetition zero;
+that development preview is archived under scratch-results and is not a
+200-repetition result.
+
+The collector independently regenerates responses/multiplier signs, checks
+heads and bootstrap refits, evaluates selected bootstrap suprema over all
+20,000 customers using the independent Gram formulation, replays every saved
+allocation, and recomputes every objective-gap certificate. Coverage failures
+are retained as observations; unresolved events remain in the denominator.
+The nominal reference's unresolved gap is retained as a separate limitation.
+The three clearly labeled semisynthetic PDFs cover simultaneous coverage, true
+regret, and the prespecified median/99th-percentile calibration examples. Their
+box-only illustrative solutions use the repository optimizer, are explicitly
+distinguished from portfolio allocations, and have their own saved gap bounds.
+Paired WLS-minus-OLS regret comparisons and figure coordinates are saved as CSV.
+
+At pilot speed, thirteen production waves take approximately 3 hours 12 minutes;
+adding the validation wave gives 3 hours 26 minutes. Allow roughly 20 minutes
+for full certificate replay and collection. A 4-5 hour planning window excludes
+queue/preemption and is updated from validation timings. No additional user
+approval or external service is required in this dependency chain.

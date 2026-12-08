@@ -2,13 +2,23 @@
 
 ## Semisynthetic full-size pilot (2026-12-07)
 
-The user approved the explicit fitted functions and requested the full-size
-timing pilot, not bulk production. See docs/semisynthetic_target_supremum.md and
+The user approved the explicit fitted functions, completed the full-size timing
+pilot, and subsequently authorized overnight production once necessary
+permissions were addressed. Validation array 32171195 runs repetitions 1-4;
+a numerical audit gate releases repetitions 5-199 at concurrency 16, followed
+by automatic collection. See launch/execution.json under the shared result root
+for all job IDs and dependencies. See docs/semisynthetic_target_supremum.md and
 manifests/semisynthetic-manuscript-target-supremum.json. Keep numerical sources
 frozen after prepare. Use the repository optimizer for every reported allocation;
 the invertible acceptance-coordinate parameterization preserves the direct-price
 feasible set. Report feasibility, gradient termination, and independently bounded
 global gaps separately. Preserve all existing studies and frozen inputs.
+The numerical sources remain aa38f40. New operational/audit/report companions
+have their own source-hash contract and may not be changed while jobs use them.
+Keep the original 200 repetitions, 999 draws, five methods, three noises, and
+1e-11 gradient / 1e-6 objective-gap targets. Label all new outputs and jobs as
+the semisynthetic experiment. No additional permission is anticipated for the
+submitted dependency chain; numerical failures must remain visible.
 
 ## All-phi main-text comparison (2026-12-06)
 

@@ -166,7 +166,43 @@ The first 45 completed validation arms contain six gap-target misses, up to
 passes. Its four misses come from retaining earlier feasible iterates under the
 1e-12 margin; saved final iterates have passing gaps, but official outputs remain
 unchanged. The user has been asked whether to proceed unchanged with accuracy
-flags retained, or hold for the original 1e-6 target. This choice is pending;
-the original gate remains strict and prevents bulk launch on these misses.
-All execution permissions are resolved. No numerical or operational source
-has changed since its respective freeze.
+flags retained, or hold for the original 1e-6 target. The user subsequently
+approved proceeding unchanged with the flags retained. The original strict
+gate failed and cancelled its bulk array; its audit and the partial report
+are preserved with checksums in scratch-results/semisynthetic-strict-gate-20261208/.
+All execution permissions are resolved. No original numerical or operational
+source has changed since its respective freeze.
+
+## Approved continuation with accuracy flags
+
+The user explicitly said "you can proceed" after the explanation of the
+numerical gap bounds. All five initial repetitions now have completed audits:
+75 allocations are feasible and replay correctly; eight gap bounds exceed
+1e-6, with maximum 3.1798051e-6 euros per customer. The gradient tolerance,
+solver, saved-iterate selection, gap target, functions and scientific sample
+sizes remain unchanged. The target becomes a reported accuracy diagnostic
+rather than an execution-blocking condition, as explicitly approved.
+
+The reported gap is the certificate's upper bound on the best feasible objective
+minus the objective at the saved feasible prices. It can reflect certificate
+looseness as well as optimization inaccuracy. Solver gradient/step convergence
+is a different diagnostic. For calibrated arms the optimized objective is the
+cohort-mean transferred lower endpoint; true-profit regret is measured separately.
+
+New companion scratch/semisynthetic_accuracy_policy.py verifies the completed
+strict audit and its artifacts, then releases the execution gate with every
+accuracy flag retained. The original gate is preserved separately. Its final
+collector wrapper runs the frozen collector and accepts a nonzero exit only
+when all 200 repetitions pass replay and the sole unresolved checks are finite
+gap-target misses. Missing work, altered artifacts, infeasibility or unknown
+coverage still fail. report/execution-status.json distinguishes execution
+completion from the accuracy status retained in verification.json and the CSVs.
+The additional source/approval contract is launch/accuracy-reporting-policy.json;
+aa38f40 numerical sources and fb2591e operational sources remain unchanged.
+
+Validation repetition times range from 7 to 31 minutes. Their five-repetition
+mean predicts roughly 3.5 hours for the remaining 195 repetitions at concurrency
+16, plus about 20 minutes for collection. Using the slowest validation time gives
+about 6.6 hours before collection. Plan for roughly 4-7 hours plus queue and
+preemption; retain these measured bounds rather than only the original pilot
+estimate. Current replacement job IDs are in launch/execution.json.

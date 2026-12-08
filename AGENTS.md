@@ -2,13 +2,19 @@
 
 ## Semisynthetic full-size pilot (2026-12-07)
 
-The subsequent validation has small certified gap-target misses (up to 3.01e-6
-among the first 45 completed validation arms; all feasible). The user has been
-asked whether to continue the unchanged frozen protocol with explicit accuracy
-flags or hold for tighter gaps; no answer has arrived yet. Keep bulk behind
-the existing gate. Do not silently relax it or change frozen sources. Execution
-permissions are already resolved. Evidence is launch/validation-early-audit.json
-and launch/execution.json in the shared semisynthetic result folder.
+The user explicitly approved proceeding with the unchanged frozen protocol
+while reporting all finite gap-target misses. All five initial repetitions
+passed independent replay and all 75 allocations are feasible; eight exceed
+the 1e-6 target, with maximum bound 3.18e-6. Keep the target and every flag
+visible, but do not block execution merely on those finite accuracy flags.
+Missing work, failed checksums/replay, infeasibility and unresolved coverage
+still fail. The separate scratch/semisynthetic_accuracy_policy.py companion
+implements this authorized execution policy; its source hashes and the user's
+approval are recorded in launch/accuracy-reporting-policy.json. It preserves
+both original frozen source sets and the strict audit. The original blocked
+chain is historical; current replacement job IDs are in launch/execution.json.
+Execution permissions are already resolved; do not request approval again for
+the accepted finite-gap reporting policy.
 
 The user approved the explicit fitted functions, completed the full-size timing
 pilot, and subsequently authorized overnight production once necessary

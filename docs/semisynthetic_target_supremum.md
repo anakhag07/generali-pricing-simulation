@@ -210,3 +210,23 @@ concurrency 16; collector 32178983 follows after any array outcome. The policy
 companion is frozen at 4411e34. All 25 focused tests and the CPU demo pass.
 The approved execution gate was released after checking all 75 saved allocations
 and their immutable audit records. Current job records are in launch/execution.json.
+
+## Completed study
+
+Array 32178926 and collector 32178983 completed all 200 repetitions and 3,000
+calibrated portfolio allocations. Every allocation is feasible. All independent
+replay and integrity checks pass; no repetitions or coverage events are unresolved.
+The execution status is complete_with_accuracy_flags, as explicitly authorized.
+There are 502 gap bounds above 1e-6, with maximum 8.822531e-5 euros per customer;
+median, 95th and 99th percentiles are 7.529e-7, 3.381e-6 and 1.439e-5.
+Termination counts are 2,290 gtol, 678 xtol and 32 solver-budget stops. Preserve
+these diagnostics separately from feasibility and execution completion.
+
+The remaining 195-repetition production phase plus collection took 5h39m48s
+from the first worker start. The collector took 25m49s. Every one of the 196
+production/collector Slurm tasks completed successfully under the approved policy.
+All three final PDFs were opened and visually checked. The report/ directory
+contains the full metrics, paired contrasts, figure coordinates and provenance,
+verification.json and execution-status.json. launch/completion-verification.json
+and launch/production-slurm-accounting.json record completion evidence. All three
+source contracts were rechecked unchanged. No thesis edits were made.

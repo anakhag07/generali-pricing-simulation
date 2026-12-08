@@ -1,5 +1,17 @@
 # Agent Instructions
 
+## Completed semisynthetic experiment (2026-12-08)
+
+Array 32178926 and collector 32178983 completed: 200 repetitions, 3,000 feasible
+calibrated allocations, no missing repetitions, integrity failures or unresolved
+coverage. All 502 numerical gap-target misses are retained under the explicit
+user-approved policy; maximum bound is 8.822531e-5 euros per customer. Solver
+termination is distinct: 2,290 gtol, 678 xtol, 32 budget stops. The current shared
+report/ contains three visually checked PDFs and full CSV/audit outputs.
+See launch/completion-verification.json and launch/production-slurm-accounting.json.
+Production plus collection took 5h39m48s from first worker start. Preserve all
+three source contracts (aa38f40, fb2591e, 4411e34) and completed artifacts.
+
 ## Semisynthetic full-size pilot (2026-12-07)
 
 The user explicitly approved proceeding with the unchanged frozen protocol

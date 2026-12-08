@@ -2,6 +2,14 @@
 
 ## Semisynthetic full-size pilot (2026-12-07)
 
+The subsequent validation has small certified gap-target misses (up to 3.01e-6
+among the first 45 completed validation arms; all feasible). The user has been
+asked whether to continue the unchanged frozen protocol with explicit accuracy
+flags or hold for tighter gaps; no answer has arrived yet. Keep bulk behind
+the existing gate. Do not silently relax it or change frozen sources. Execution
+permissions are already resolved. Evidence is launch/validation-early-audit.json
+and launch/execution.json in the shared semisynthetic result folder.
+
 The user approved the explicit fitted functions, completed the full-size timing
 pilot, and subsequently authorized overnight production once necessary
 permissions were addressed. Validation array 32171195 runs repetitions 1-4;

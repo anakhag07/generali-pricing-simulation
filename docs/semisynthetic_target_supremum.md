@@ -158,3 +158,15 @@ adding the validation wave gives 3 hours 26 minutes. Allow roughly 20 minutes
 for full certificate replay and collection. A 4-5 hour planning window excludes
 queue/preemption and is updated from validation timings. No additional user
 approval or external service is required in this dependency chain.
+
+### New validation accuracy flags
+
+The first 45 completed validation arms contain six gap-target misses, up to
+3.00082e-6, with all allocations feasible. Independent replay of repetition 4
+passes. Its four misses come from retaining earlier feasible iterates under the
+1e-12 margin; saved final iterates have passing gaps, but official outputs remain
+unchanged. The user has been asked whether to proceed unchanged with accuracy
+flags retained, or hold for the original 1e-6 target. This choice is pending;
+the original gate remains strict and prevents bulk launch on these misses.
+All execution permissions are resolved. No numerical or operational source
+has changed since its respective freeze.

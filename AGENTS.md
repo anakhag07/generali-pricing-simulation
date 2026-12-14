@@ -1,5 +1,53 @@
 # Agent Instructions
 
+## Completed semisynthetic experiment (2026-12-08)
+
+Array 32178926 and collector 32178983 completed: 200 repetitions, 3,000 feasible
+calibrated allocations, no missing repetitions, integrity failures or unresolved
+coverage. All 502 numerical gap-target misses are retained under the explicit
+user-approved policy; maximum bound is 8.822531e-5 euros per customer. Solver
+termination is distinct: 2,290 gtol, 678 xtol, 32 budget stops. The current shared
+report/ contains three visually checked PDFs and full CSV/audit outputs.
+See launch/completion-verification.json and launch/production-slurm-accounting.json.
+Production plus collection took 5h39m48s from first worker start. Preserve all
+three source contracts (aa38f40, fb2591e, 4411e34) and completed artifacts.
+
+## Semisynthetic full-size pilot (2026-12-07)
+
+The user explicitly approved proceeding with the unchanged frozen protocol
+while reporting all finite gap-target misses. All five initial repetitions
+passed independent replay and all 75 allocations are feasible; eight exceed
+the 1e-6 target, with maximum bound 3.18e-6. Keep the target and every flag
+visible, but do not block execution merely on those finite accuracy flags.
+Missing work, failed checksums/replay, infeasibility and unresolved coverage
+still fail. The separate scratch/semisynthetic_accuracy_policy.py companion
+implements this authorized execution policy; its source hashes and the user's
+approval are recorded in launch/accuracy-reporting-policy.json. It preserves
+both original frozen source sets and the strict audit. The original blocked
+chain is historical; current replacement job IDs are in launch/execution.json.
+Execution permissions are already resolved; do not request approval again for
+the accepted finite-gap reporting policy.
+
+The user approved the explicit fitted functions, completed the full-size timing
+pilot, and subsequently authorized overnight production once necessary
+permissions were addressed. Validation array 32171195 completed repetitions 1-4.
+The approved gate is released; production array 32178926 runs repetitions 5-199
+at concurrency 16, followed by collector 32178983. The additional accuracy-policy
+companion is frozen at 4411e34 and all 25 focused tests plus the CPU demo pass.
+See launch/execution.json under the shared result root
+for all job IDs and dependencies. See docs/semisynthetic_target_supremum.md and
+manifests/semisynthetic-manuscript-target-supremum.json. Keep numerical sources
+frozen after prepare. Use the repository optimizer for every reported allocation;
+the invertible acceptance-coordinate parameterization preserves the direct-price
+feasible set. Report feasibility, gradient termination, and independently bounded
+global gaps separately. Preserve all existing studies and frozen inputs.
+The numerical sources remain aa38f40. New operational/audit/report companions
+have their own source-hash contract and may not be changed while jobs use them.
+Keep the original 200 repetitions, 999 draws, five methods, three noises, and
+1e-11 gradient / 1e-6 objective-gap targets. Label all new outputs and jobs as
+the semisynthetic experiment. No additional permission is anticipated for the
+submitted dependency chain; numerical failures must remain visible.
+
 ## All-phi main-text comparison (2026-12-06)
 
 The user authorized all twelve frozen previous-year phi maps on the SAME 20,000

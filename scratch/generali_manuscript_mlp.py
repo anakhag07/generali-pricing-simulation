@@ -305,6 +305,12 @@ def run_manuscript_mlp(args, argv):
     """Use the existing residual-study launcher for explicit MLP study stages."""
     config_path, output = args.manuscript_mlp.resolve(), args.output_dir.resolve()
     config = _read(config_path)
+    if config.get("revision") == "phi128-matched-spline":
+        from scratch.generali_phi128_optimization import run
+        return run(args, argv, config, config_path, output)
+    if config.get("revision") == "previous-year-mlp-acceptance":
+        from scratch.generali_previous_year_mlp_optimization import run
+        return run(args, argv, config, config_path, output)
     stage = args.manuscript_mlp_stage
     if stage == "report":
         from scratch.plot_generali_manuscript_mlp import report

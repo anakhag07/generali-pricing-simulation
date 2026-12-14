@@ -1,0 +1,31 @@
+{
+  "family": "glm-spline-profit-dispersion",
+  "revision": "previous-year-mlp",
+  "dataset": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/dataset-heldout-prev-year.csv",
+  "split_manifest": "/home/anakhag/projects/generali-pricing/results/calibration-inputs-eda/previous-year-split/manifest.json",
+  "models": {
+    "acceptance": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models/calibration-xgb/acceptance_model_xgb_calib_split.pkl",
+    "loss": "/home/anakhag/projects/generali-pricing/generali-pricing-simulation/src/data/models/calibration-xgb/financial_loss_model_xgb_calib_split.pkl"
+  },
+  "loss_provenance": "User explicitly confirmed Y_G_Loss is observed loss.",
+  "seed_root": 20261205,
+  "replicates": [0, 1, 2],
+  "architectures": [[16, 16], [64, 64, 16], [128, 128, 16], [256, 256, 128, 16]],
+  "validation_fraction_of_train": 0.1,
+  "kappa": 1.5,
+  "training": {
+    "algorithm": "l-bfgs-b",
+    "activation": "tanh",
+    "dtype": "float64",
+    "weight_decay": 0.0001,
+    "max_steps": 1500,
+    "grad_norm_tol": 0.000001,
+    "ftol": 0.0000000001,
+    "validation_interval": 25,
+    "patience_checks": 8,
+    "minimum_validation_improvement": 0.00001,
+    "wall_seconds": 3300
+  },
+  "pilot_steps": 25,
+  "slurm": {"partition": "mit_normal_gpu", "gres": "gpu:l40s:1", "time_limit": "01:00:00", "cpus_per_task": 4, "mem": "32G"}
+}

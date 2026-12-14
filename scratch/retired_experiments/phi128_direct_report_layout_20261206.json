@@ -1,0 +1,48 @@
+{
+  "reason": "PDF text bounding box extends beyond left page edge; regenerate with standard tight_layout, without changing data or selected iterates",
+  "original": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/phi128-smoothed-direct-actions-floor88/feasible-allocations",
+  "archive": "/home/anakhag/projects/generali-pricing/scratch-results/phi128-direct-action-validation/first-report-layout",
+  "files": [
+    {
+      "relative_path": "comparison.csv",
+      "sha256": "dc673fc376b3e79622a27bc0e9a09c13132498f93fcc444574b94f5072b7ffdd",
+      "bytes": 1068
+    },
+    {
+      "relative_path": "naive.npz",
+      "sha256": "1f25b827b5734a86e6b753ab4f6f22537fa2fecedca19b83f153e049f99d22ee",
+      "bytes": 486171
+    },
+    {
+      "relative_path": "lower-ols.npz",
+      "sha256": "17226ac84e74379522d4638d319debc7afb13d0e0f473e49432c2e818b6f7ecc",
+      "bytes": 1393139
+    },
+    {
+      "relative_path": "lower-wls-kappa-1.5.npz",
+      "sha256": "7e62b6389b5c4c61f791a44c125c31e89583631d0da75fadac8f32c81925a4ac",
+      "bytes": 1392254
+    },
+    {
+      "relative_path": "pricing_coordinates.csv",
+      "sha256": "4fb3c3e3cf497d91cc4b3e8284965175d4393ab3298d14f7f783c4136e39a0bf",
+      "bytes": 1742094
+    },
+    {
+      "relative_path": "pricing_comparison.pdf",
+      "sha256": "9b10083b1a54f8ccaf5c37eaaa4d1162786f3ccd6855463d0d1cb9cfffbf970e",
+      "bytes": 65555
+    },
+    {
+      "relative_path": "RESULTS.txt",
+      "sha256": "45cbe43c474ff3cf10b2515b3ff66ab4cd5cdf2587c6069f4b910deea8983cb0",
+      "bytes": 1078
+    },
+    {
+      "relative_path": "verification.json",
+      "sha256": "9bf4446da3a4e5d69b62159afab3205914a7efa2ab2b66f4da51637947487274",
+      "bytes": 5173
+    }
+  ],
+  "report_source_commit": "f8a8f43"
+}

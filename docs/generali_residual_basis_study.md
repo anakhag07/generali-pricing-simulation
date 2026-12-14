@@ -1,5 +1,164 @@
 # Generali residual-basis comparison
 
+## Previous-year-only GPU MLP comparison
+
+The new revision `previous-year-mlp` is separate from the historical experiments
+below. Its only data source is `dataset-heldout-prev-year.csv`. The user explicitly
+confirmed `Y_G_Loss` is observed loss. The fixed supplied calibration-XGB model
+pair constructs predicted profit at logged actions; no 2023 dataset or old
+learned representation is loaded. The target is observed profit minus that
+prediction, consistent with MATH section 7.20a. The supplied smoothing wrapper
+is not used.
+
+Keep the existing 148,922/37,231 outer train/test assignment (seed 20261205).
+Apply complete-case eligibility inside those memberships, giving 147,675 training
+and 36,907 test rows. Do not trim action tails. Ten percent of eligible training
+rows form an internal validation pool; all numerical preprocessing and category
+dictionaries are fitted on the remaining neural-fit pool. The nine categorical
+fields include district, as in the supplied XGB schema; the other ten covariates
+are numeric, with action supplied explicitly. Preserve whitespace category codes
+and encode unseen categories with a separate indicator. No outcomes/IDs/lookahead
+premium are inputs to phi.
+
+Compare tanh stacks 16→16, 64→64→16, 128→128→16 and 256→256→128→16, each at
+three initializations. All have sixteen learned features plus an intercept.
+Train standardized-residual MSE with weight-only L2 penalty 1e-4 using JAX float64
+GPU gradients through the repository L-BFGS-B solver. The common cap is 1,500
+iterations, gtol 1e-6 and ftol 1e-10. Check validation MSE every 25 accepted
+iterations; stop after eight checks without at least 1e-5 improvement in scaled
+MSE. Save the best validation iterate and report the actual solver status.
+A cap, early stopping, or xtol/ftol termination does not establish a neural optimum.
+
+The named `previous-year-mlp:internal-validation` seed is shared across candidates.
+Each architecture/replicate has its own named initialization stream under root
+20261205. There is no minibatch, dropout or bootstrap randomness in this round.
+Initialization seeds affect network training only, never the data partition.
+
+After freezing phi, fit matched OLS and full-design leverage WLS (kappa 1.5)
+readouts on the entire eligible outer training pool. Also score the original
+neural head. These are training-only predictive readouts, not calibration bands;
+reusing training responses here is explicit. All error comparisons use the same
+outer test rows. Report RMSE, MAE, bias and R2, train/test differences, each seed,
+feature conditioning/leverage and solver outcomes. Rank architectures by mean
+test OLS RMSE across seeds. This is the requested descriptive test selection;
+the winner does not have a fresh post-selection test score. Calibration and
+downstream optimization are deferred and their outcomes cannot be inferred here.
+
+### Completed comparison
+
+All twelve L40S fits completed under numerical commit
+`761f39d8784785e92c6e6e5e14d186c2a3bc0731`, Slurm array `31841803`.
+The table uses a training-only OLS readout on each frozen phi. Errors are in
+profit units; the spread is initialization standard deviation across three runs,
+not a confidence interval or variation across data splits.
+
+| Hidden layers | Parameters | Test RMSE, mean ± SD | Test MAE | Test R2 |
+|---|---:|---:|---:|---:|
+| 16→16 | 27,953 | 60.857 ± 0.072 | 33.043 | 0.1882 |
+| 64→64→16 | 115,873 | 60.638 ± 0.242 | 32.854 | 0.1941 |
+| 128→128→16 | 239,905 | 60.574 ± 0.003 | 32.902 | 0.1958 |
+| 256→256→128→16 | 543,393 | 60.679 ± 0.024 | 32.946 | 0.1930 |
+
+The 128→128→16 representation has the lowest mean test RMSE and the smallest
+initialization spread. Its RMSE improvement is modest: 0.283 (0.47%) relative
+to 16→16, and 0.064 (0.10%) relative to 64→64→16. The 64→64→16 model has the
+lowest mean MAE. Increasing capacity to the largest network does not improve
+the aggregate metrics. These comparisons use one fixed split and three seeds;
+they do not establish a statistically distinct population winner.
+
+The zero-correction baseline has test RMSE 68.956, and predicting the previous-year
+training mean gives 67.546. Thus the best representation reduces RMSE by about
+10.3% relative to the training-mean baseline. Its train/test OLS RMSE is
+58.376/60.574. The matched WLS readout gives test RMSE 60.571, essentially the
+same predictive performance in this comparison. The neural head gives 60.610.
+
+All twelve fits ended by the specified validation patience rule, selecting
+iteration 75 or 100 and stopping at 275 or 300. The saved `success=false`
+records validation early stopping rather than numerical convergence. Histories
+show validation error rising after its minimum while training loss continues
+to fall. No run hit the 1,500-step or wall-time cap.
+
+All maps have finite, full-rank 17-column downstream designs. Full-design WLS
+passes its leverage bound, but the worst-direction information-retention
+diagnostic for the winning architecture ranges from 0.031 to 0.095. This is
+not a fraction of retained rows. Predictive RMSE alone therefore does not
+establish good calibration-band geometry or optimization performance. Retain
+all twelve maps for those independent comparisons; do not infer counterfactual
+accuracy from logged-action test performance.
+
+### Reproduction and artifacts
+
+The existing diagnostic entry point now supports
+`--previous-year-mlp scratch/generali_previous_year_mlp.json` with stages
+`prepare|pilot|train|report`. Implementation is the companion
+`scratch/generali_previous_year_mlp.py`; no historical configuration changes.
+Results belong in shared `results/glm-spline-profit-dispersion/previous-year-mlp/`.
+Prepare and train on compute nodes for consistent source-path provenance.
+
+```bash
+source /orcd/software/core/001/pkg/miniforge/24.3.0-0/etc/profile.d/conda.sh
+conda activate simulation_env
+python scratch/plot_generali_profit_residuals.py \
+  --previous-year-mlp scratch/generali_previous_year_mlp.json \
+  --previous-year-mlp-stage prepare --launch slurm \
+  --output-dir /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/previous-year-mlp
+```
+
+After preparation finishes, run `pilot` for 25 iterations of the largest network.
+Then use `train --array --array-max-parallel 3`, which submits one architecture/
+replicate per L40S GPU job and a dependent collector. `report --launch local`
+only replays saved arrays and requires a fresh report destination. Completed
+outputs are immutable; interruptions retain checkpoints and need an explicitly
+recorded restart. A GPU job allocation is checked before fitting. Source/input
+hashes, preprocessing, split positions, scalar heads, full network parameters,
+test predictions and exact solver metadata are retained for downstream reuse.
+
+For deployment, use the shared `preprocessing.json` and a task's
+`representation.npz` together. `transform(raw_frame, preprocessing)` applies
+the saved raw-covariate/action transform; `frozen_features(theta, X, widths)`
+returns the intercept and sixteen tanh features. The OLS/WLS representation is
+`(features - feature_mean) / feature_scale`; multiply by `beta_ols` or `beta_wls`
+only when replaying the previous-year predictive readout. The temporary neural
+head uses the unnormalized features and `beta_network`. Later independent
+calibration must fit its own coefficients on the frozen representation.
+The saved map is a learned representation, not a ranking of original covariate
+importance. All predictive checks here are at logged actions; performance under
+optimized actions needs the separate downstream experiment.
+
+The current report lives in the result folder's `report/`: `RESULTS.txt`,
+`metrics_by_architecture.csv`, `metrics_per_seed.csv`,
+`paired_test_mse_differences.csv`, `baseline_metrics.csv`, `summary.json`, and
+the vector PDFs `test_residual_errors_by_architecture.pdf` and
+`internal_validation_learning_curves.pdf`. `tasks/<architecture-and-seed>/`
+holds every representation, prediction array and solver history. Preparation
+was job `31839953`, the timing pilot `31841141`, and the dependent collector
+`31841823`. `execution.json` records the package versions, scheduler settings
+and final accounting. The pilot and CPU demo are preserved under shared
+`scratch-results/previous-year-mlp-validation/`, with hashes/restoration paths
+in `scratch/retired_experiments/previous_year_mlp_validation_20261205.json`.
+
+The additional `training_loss_curves.pdf` at the result root plots the saved
+penalized training objective for all twelve runs, including iterations after
+the validation-selected checkpoint. It uses standardized targets and the L2
+weight penalty, so its vertical scale is neither MAE nor profit-unit MSE.
+Reproduce with `python scratch/plot_previous_year_mlp_training_loss.py <result-folder>`
+after archiving any existing copy. `training_loss_curves_provenance.json` records
+the source, input and PDF hashes; the original report artifacts remain intact.
+
+After activating `simulation_env`, independently audit the saved run with:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scratch/verify_previous_year_mlp.py \
+  /home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/previous-year-mlp
+```
+
+This checks all input/source/artifact hashes, disjoint split membership, selected
+validation checkpoints, 512-row saved-map replay for every run, every reported
+test metric, the WLS leverage bound and vector-PDF integrity, without training
+or optimizing. The original 26 focused tests and CPU demo passed before the
+numerical source freeze. Preserve that source checkout and snapshot for replay;
+later documentation and verification additions do not change the numerical run.
+
 ## Saved feature maps used by the November 2 diagnostics
 
 The exact learned spline/XGBoost residual map is in shared

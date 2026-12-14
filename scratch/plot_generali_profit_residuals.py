@@ -593,6 +593,8 @@ def main(argv=None):
     parser.add_argument("--heldout-ols", type=Path, help="Supplied held-out CSV/model OLS and paired constrained Stein setup.")
     parser.add_argument("--manuscript-mlp", type=Path, help="Frozen November 2 MLP with matched OLS/WLS and separate optimization covariates.")
     parser.add_argument("--manuscript-mlp-stage", choices=("prepare", "pilot", "optimize", "evaluate", "report"))
+    parser.add_argument("--previous-year-mlp", type=Path, help="Previous-year-only GPU MLP representation comparison.")
+    parser.add_argument("--previous-year-mlp-stage", choices=("prepare", "pilot", "train", "report"))
     parser.add_argument("--naive-optimization", type=Path, help="Calibration-XGB manuscript setup without residual fitting or bands.")
     parser.add_argument("--naive-stage", choices=("prepare", "optimize", "report", "prepare-pilot", "pilot", "report-pilot", "policy-distributions", "elasticity-distributions"),
                         help="Explicit manuscript operation; report only replays saved arrays.")
@@ -614,6 +616,19 @@ def main(argv=None):
     add_launch_args(parser)
     parser.set_defaults(array_max_parallel=2)
     args = parser.parse_args(argv)
+    if args.previous_year_mlp or args.previous_year_mlp_stage:
+        if (not args.previous_year_mlp or not args.previous_year_mlp_stage or any((
+                args.manuscript_mlp, args.manuscript_mlp_stage, args.naive_optimization, args.naive_stage,
+                args.heldout_ols, args.heldout_stage, args.replay, args.slide_report,
+                args.fit_wild_linear, args.fit_wild_bases, args.optimize_wild, args.render_wild,
+                args.explore_wild, args.render_wild_slices, args.explore, args.split_churn,
+                args.trim_actions, args.render_weighted_outside, args.mlp_actions, args.mlp_lower_bands,
+                args.mlp_norm_bands, args.mlp_heldout_residuals, args.wild_action_bounds,
+                args.wild_elasticity)) or args.central_fraction != 1 or args.wild_elasticity_reference is not None):
+            raise ValueError("--previous-year-mlp requires its stage and no other analysis mode.")
+        from scratch.generali_previous_year_mlp import run_previous_year_mlp
+        run_previous_year_mlp(args, list(sys.argv[1:] if argv is None else argv))
+        return
     if args.manuscript_mlp or args.manuscript_mlp_stage:
         if (not args.manuscript_mlp or not args.manuscript_mlp_stage or any((
                 args.naive_optimization, args.naive_stage, args.heldout_ols, args.heldout_stage,

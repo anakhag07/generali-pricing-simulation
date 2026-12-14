@@ -1,0 +1,63 @@
+{
+  "cpu_demo": [
+    {
+      "bytes": 224,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-validation/cpu-demo/planted_logistic_base__20261205_211417/plots/optimization/steps.csv",
+      "sha256": "c09e3493a3857b65c316d93a3b43a2c71c144a4406858f68b5b75c9d18f3bfc7"
+    },
+    {
+      "bytes": 4283,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-validation/cpu-demo/planted_logistic_base__20261205_211417/summary.json",
+      "sha256": "493d8751891ef234f13f5feb712fb2e0449a2f83979c49c8f28568a94d746feb"
+    }
+  ],
+  "focused_tests": "26 passed before source freeze; see execution.json for environment note.",
+  "live_work_check": "Pilot job 31841141 completed; final array task uses tasks/ and prepared.npz, not pilot/.",
+  "numerical_commit": "761f39d8784785e92c6e6e5e14d186c2a3bc0731",
+  "pilot_log": {
+    "bytes": 431,
+    "path": "/home/anakhag/projects/generali-pricing/results/slurm/previous-year-mlp-pilot-31841141.out",
+    "sha256": "59d15f4eb973c9c6a5776bd375ecd9bd78ca42822c8e36a8c099b42813da99a1"
+  },
+  "reason": "Completed timing-only GPU pilot archived; training tasks use prepared arrays and do not read pilot artifacts.",
+  "recorded_at_utc": "2026-12-06T02:49:28.269880+00:00",
+  "relocations": [
+    {
+      "archived": {
+        "bytes": 4157388,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-validation/gpu-pilot/mlp-256-256-128-16-seed-0/checkpoint.npz",
+        "sha256": "e16b5bce59b3852998d312dd75ebf0579f1596bc458da856568275f1d6c514fb"
+      },
+      "original": {
+        "bytes": 4157388,
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/previous-year-mlp/pilot/mlp-256-256-128-16-seed-0/checkpoint.npz",
+        "sha256": "e16b5bce59b3852998d312dd75ebf0579f1596bc458da856568275f1d6c514fb"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 597,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-validation/gpu-pilot/mlp-256-256-128-16-seed-0/summary.json",
+        "sha256": "46400a89b02b7bddae87314bf170b94e14f15234bdff2957d8487a049fc0e2ea"
+      },
+      "original": {
+        "bytes": 597,
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/previous-year-mlp/pilot/mlp-256-256-128-16-seed-0/summary.json",
+        "sha256": "46400a89b02b7bddae87314bf170b94e14f15234bdff2957d8487a049fc0e2ea"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 561,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-validation/gpu-pilot/mlp-256-256-128-16-seed-0/training_history.csv",
+        "sha256": "beea958d500fa0edf73e5dac3c49ef861409357c503b2ff41bf911f6df24a757"
+      },
+      "original": {
+        "bytes": 561,
+        "path": "/home/anakhag/projects/generali-pricing/results/glm-spline-profit-dispersion/previous-year-mlp/pilot/mlp-256-256-128-16-seed-0/training_history.csv",
+        "sha256": "beea958d500fa0edf73e5dac3c49ef861409357c503b2ff41bf911f6df24a757"
+      }
+    }
+  ],
+  "restore": "Restore each original path from its archived counterpart for historical pilot replay; preserve original contents."
+}

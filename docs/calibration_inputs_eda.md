@@ -1,5 +1,13 @@
 # Generali input roles and EDA — 2026-12-05
 
+**Subsequent user clarification:** `Y_G_Loss` is observed loss. The uncertainty
+described in the original audit below records what the files alone established
+at audit time; it is not evidence that this target was replaced by predictions.
+The new [previous-year-only MLP study](generali_residual_basis_study.md#previous-year-only-gpu-mlp-comparison)
+uses this clarification to form observed-profit residuals. Its training,
+validation and test rows all come from the previous-year file; the 2023
+calibration dataset is reserved for later independent work.
+
 The newly supplied previous-year CSV contains **2022 policy starts**, not 2023
 starts. Nearly all policies end in 2023. It has no explicit prediction columns:
 the filename alone does not establish that predictions were exported, or whether
@@ -43,8 +51,9 @@ files; they do not themselves filter rows or fit phi.
   `dummy_id`. Its source row semantics are not otherwise established.
 - `Y_G_Loss` uses decimal commas. The audit parses that column explicitly after
   semicolon-separated CSV loading, without modifying the input. All 186,153
-  values parse; their mean is 143.099 and median is 123.003. Do not interpret
-  these as verified observed-outcome summaries until provenance is supplied.
+  values parse; their mean is 143.099 and median is 123.003. Their observed-loss
+  provenance was unresolved in the original audit and was subsequently confirmed
+  by the user, as recorded above.
 - Missing values occur in driving-license years (880), age (846), vehicle age
   (677), district (6), upcoming premium (5), and `U` (5). There are 184,582 rows
   with complete model covariates and `U`. Whitespace category values are counted

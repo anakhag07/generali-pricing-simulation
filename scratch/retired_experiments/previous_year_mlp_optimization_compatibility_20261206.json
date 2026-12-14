@@ -1,0 +1,79 @@
+{
+  "fix": "Explicit item() conversion, otherwise identical wrapper dispatch. Full20k native/cache/wrapper parity passed at logged prices and two off-bound probes; all200 coefficients replayed.",
+  "jobs": {
+    "array": 31880605,
+    "collector": 31880629,
+    "pilot": 31880597,
+    "prepare": 31880574
+  },
+  "live_work": "Preparation failed and dependent GPU jobs canceled; no contract/optimization artifacts exist. Retrying after old collector finishes prevents concurrent report writes.",
+  "log": {
+    "bytes": 2732,
+    "path": "/home/anakhag/projects/generali-pricing/results/slurm/prev-phi-prepare-31880574.out",
+    "sha256": "410553ef50412e3348e88a3ad7ef8987eab0967d80583ba91b614cb58f8390e5"
+  },
+  "reason": "Preparation stopped at cached-wrapper NumPy 2 scalar conversion before calibration or optimization. Exact raw response caches retained for diagnostics.",
+  "relocations": [
+    {
+      "archived": {
+        "bytes": 14649070,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/incomplete-preparation/supplied_curves.json",
+        "sha256": "e0634d7d429ab29761064fa4516558468d034a8c2e8cb7b1d738db3f1450b326"
+      },
+      "original": {
+        "bytes": 14649070,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance/supplied_curves.json",
+        "sha256": "e0634d7d429ab29761064fa4516558468d034a8c2e8cb7b1d738db3f1450b326"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 19840128,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/incomplete-preparation/responses/raw_xgb/intervals.npy",
+        "sha256": "ea1d3d3f855aa286959c67c055b34f7c1765034d060ae2e01f6f7bf5e5ec8c2a"
+      },
+      "original": {
+        "bytes": 19840128,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance/responses/raw_xgb/intervals.npy",
+        "sha256": "ea1d3d3f855aa286959c67c055b34f7c1765034d060ae2e01f6f7bf5e5ec8c2a"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 2217009,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/incomplete-preparation/responses/raw_xgb/native.json",
+        "sha256": "866ea31c50582ad708b06b8a38561f361c411b9a4108d787fe542d15958f38d0"
+      },
+      "original": {
+        "bytes": 2217009,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance/responses/raw_xgb/native.json",
+        "sha256": "866ea31c50582ad708b06b8a38561f361c411b9a4108d787fe542d15958f38d0"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 2146343,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/incomplete-preparation/responses/raw_xgb/state.npz",
+        "sha256": "fb0076db589bf04dd582bd4a7aa973d6b768e986f304ed548a7e19232909585a"
+      },
+      "original": {
+        "bytes": 2146343,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance/responses/raw_xgb/state.npz",
+        "sha256": "fb0076db589bf04dd582bd4a7aa973d6b768e986f304ed548a7e19232909585a"
+      }
+    },
+    {
+      "archived": {
+        "bytes": 19520128,
+        "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/incomplete-preparation/responses/supplied_smoothed/intervals.npy",
+        "sha256": "d262361e7581ae9f615bdbb387dd88e8317ca22e815f54dbfd71436d10aa78b0"
+      },
+      "original": {
+        "bytes": 19520128,
+        "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance/responses/supplied_smoothed/intervals.npy",
+        "sha256": "d262361e7581ae9f615bdbb387dd88e8317ca22e815f54dbfd71436d10aa78b0"
+      }
+    }
+  ],
+  "tests": "74 passed after compatibility correction"
+}

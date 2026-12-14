@@ -1,0 +1,28 @@
+{
+  "fix": "Use SLURM_SUBMIT_DIR inside the Slurm worker; checked with a worker copy in /tmp.",
+  "jobs": {
+    "array": 31880119,
+    "collector": 31880176,
+    "pilot": 31880104,
+    "prepare": 31880055
+  },
+  "log": {
+    "bytes": 123,
+    "path": "/home/anakhag/projects/generali-pricing/results/slurm/prev-phi-prepare-31880055.out",
+    "sha256": "d13500e17e4ef2da4892c11f6a860771b6a3ea71d31fa776869e6c26c6052996"
+  },
+  "reason": "Slurm copies workers into its spool directory; BASH_SOURCE-derived cwd was incorrect. Preparation failed before loading inputs, no scientific outputs were generated; GPU pilot/array canceled automatically.",
+  "relocation": {
+    "archived": {
+      "bytes": 2716,
+      "path": "/home/anakhag/projects/generali-pricing/scratch-results/previous-year-mlp-optimization-validation/failed-launch/execution.json",
+      "sha256": "2d75a96103efe6e08a862ee32867958e69aa6e213ad934a9408dc850721e4241"
+    },
+    "original": {
+      "bytes": 2716,
+      "path": "/home/anakhag/projects/generali-pricing/results/manuscript-generali-results/previous-year-mlp-acceptance/launch/execution.json",
+      "sha256": "2d75a96103efe6e08a862ee32867958e69aa6e213ad934a9408dc850721e4241"
+    }
+  },
+  "scientific_sources_changed": false
+}

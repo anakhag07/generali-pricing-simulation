@@ -3,6 +3,13 @@
 Pricing simulation and black-box optimization demo with pluggable objectives,
 policies, and gradient estimators. More detailed docs can be viewed [here](https://anakhag07.github.io/generali-pricing-simulation/index.html).
 
+The current synthetic round uses the [quartic target-supremum protocol](docs/synthetic_target_supremum.md):
+5,000 calibration rows, 1,000 independent fixed optimization covariates, all
+35 total-degree-three features, and 200 paired repetitions. Its configuration
+is `manifests/synthetic-manuscript-target-supremum.json`; the existing manifest
+runner handles execution and saved-array collection. The earlier contextual
+synthetic results and their frozen contracts are retained.
+
 ## Quickstart
 
 ```bash

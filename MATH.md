@@ -2717,6 +2717,61 @@ objective/constraint action-Stein streams at sigma .01 with m=50. Exact tanh
 formulas and native XGB split-interval responses apply off grid, including
 Gaussian probes outside the policy bounds. Display grids never select actions.
 
+
+### 7.24c Quartic synthetic target-supremum protocol
+
+For r=a-x1, the new fixed predictor is the shifted truth plus 0.05:
+
+$$
+f=-r^2-6.25r^4,\qquad \widehat f=0.6r-2.5r^2+5r^3-6.25r^4,
+\qquad g=-0.6r+1.5r^2-5r^3.
+$$
+
+All total-degree-at-most-three monomials in the three covariates and action
+(including the intercept) span this residual exactly (p=35). The invertible
+coordinate change to r and affine rescaling preserve that entire space.
+QR geometry and raw-residual weighted Rademacher refits are as in 7.24b.
+The calibration statistic is now the supremum of |P|/sqrt(D) across the
+independent fixed optimization cohort and all real actions, not the
+coefficient-ellipsoid norm. Here P is cubic and D is the positive degree-six
+squared query norm. Stationary nonzero ratios satisfy
+
+$$
+2P'D-PD'=0.
+$$
+
+The degree-eight terms cancel. Include both tail limits and constant ratios.
+For a fiber mapping M, write S=M-transpose G-inverse M. Cauchy--Schwarz
+bounds the squared ratio by c-transpose S-inverse c, where c=M-transpose d
+is the bootstrap numerator coefficient vector. This bound may skip a fiber
+only when it cannot exceed an already evaluated lower bound for that same
+bootstrap draw. An upward numerical margin protects pruning. Root and
+sign checks concern the saved floating coefficients, not an interval
+analysis of all QR roundoff.
+
+The transferred lower envelope is the minimum of the predictor and the
+predictor plus fitted residual minus radius. Its derivative uses the active
+branch, exactly as in 7.24b. For a returned lower value L0, improving actions
+satisfy |r-0.2| <= sqrt(z), with
+
+$$
+z=\frac{2(0.05-L_0)}{1+\sqrt{1+25(0.05-L_0)}}.
+$$
+
+This follows from L <= fhat = 0.05-(r-0.2)^2-6.25(r-0.2)^4.
+To rule out a value above v, let F=fhat-v and H=F+ghat. The improvement
+set is the strict conjunction F>0, H>0, H-squared-radius-squared>0.
+The existing polynomial sign-cell checks certify its emptiness. Algebraic
+candidates only initialize additional repository solves. Report numerical
+global gaps separately from solver stopping flags.
+
+At the true comparator r=0, regret is rhat-squared+6.25*rhat-to-the-fourth.
+On the simultaneous transferred coverage event for every optimization
+covariate and real action, each regret is at most the full band width at
+r=0 plus that customer's certified gap. The bootstrap guarantee is
+conditional on both cohorts and their fixed assignments; empirical coverage
+uses one joint indicator per response/multiplier repetition. Unknown checks
+remain in the denominator and produce lower/upper coverage bounds.
 ### 7.24c Previous-year frozen features and supplied acceptance comparison
 
 For each of the twelve previous-year maps $\phi_j(x,u)$, retain all network,

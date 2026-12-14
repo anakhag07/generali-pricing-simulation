@@ -29,7 +29,7 @@ from .polynomial import (AdditivePolynomial, PolynomialFeatureBand, polynomial_f
 
 def load_polynomial_manifest(path, payload):
     """Validate the explicit first-stage scientific contract before sampling."""
-    if payload.get('protocol') == 'thesis_contextual':
+    if payload.get('protocol') in ('thesis_contextual', 'thesis_target_supremum'):
         from .contextual_study import load_contextual_manifest
         return load_contextual_manifest(path, payload)
     from .wild_study import WildEnvelopeManifest
@@ -418,7 +418,7 @@ def _collect_with_band_status(project, collector):
 
 def build_polynomial_launch_plan(manifest, *, runs_root=None, force=False):
     """Reuse the family launcher, preserving completed repetitions and solver endpoints."""
-    if manifest.payload.get('protocol') == 'thesis_contextual':
+    if manifest.payload.get('protocol') in ('thesis_contextual', 'thesis_target_supremum'):
         from .contextual_study import build_contextual_launch_plan
         return build_contextual_launch_plan(manifest, runs_root=runs_root, force=force)
     if force:
